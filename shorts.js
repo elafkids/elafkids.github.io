@@ -31,6 +31,7 @@ for (let i = 1; i < VIDEOS.length; i++) {
 const likes = JSON.parse(localStorage.getItem('ek-likes') || '{}');
 let soundWanted = true;
 let cur = -1;
+let playAttempt = 0;
 
 function slideH(){ return feed.clientHeight || 600; }
 
@@ -53,9 +54,12 @@ function showSlide(i){
     pv.src = v.short;
     pv.load();
   }
+  const attempt = ++playAttempt;
   pv.muted = !soundWanted;
   pv.play().then(() => { soundic.innerHTML = pv.muted ? soundOff : soundOn; })
          .catch(() => {
+           // a newer slide switched src mid-play: drop this stale attempt
+           if (attempt !== playAttempt) return;
            pv.muted = true;
            pv.play().then(() => { soundic.innerHTML = soundOff; }).catch(()=>{});
          });

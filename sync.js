@@ -2,7 +2,7 @@
 EK.acct = JSON.parse(localStorage.getItem('ek-acct') || 'null');
 EK.kids = JSON.parse(localStorage.getItem('ek-kids') || '[]');
 EK.activeKid = localStorage.getItem('ek-active-kid') || '';
-const SYNC_KEYS = ['likes', 'hist', 'pos', 'later', 'pls', 'viewed'];
+const SYNC_KEYS = ['likes', 'hist', 'pos', 'later', 'pls', 'viewed', 'parent'];
 let pushT = null, pullDone = false;
 
 async function acctFetch(path, opts = {}, retried) {

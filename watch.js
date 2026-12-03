@@ -1,8 +1,12 @@
 const id = new URLSearchParams(location.search).get('v') || VIDEOS[0].id;
 const v = VIDEOS.find(x => x.id === id) || VIDEOS[0];
 const idx = VIDEOS.indexOf(v);
+if (window.EK && EK.pAllowed && !EK.pAllowed(v)) {
+  document.querySelector('.ek-wrap').innerHTML = '<div class="ek-empty" style="padding:60px 20px">الفيديو ده مش متاح من إعدادات ولي الأمر 🛡️</div>';
+  throw new Error('blocked by parental controls');
+}
 document.title = `${v.title} - إيلاف كيدز`;
-const others = VIDEOS.filter(x => x.id !== v.id);
+const others = VIDEOS.filter(x => x.id !== v.id && (!window.EK.pAllowed || EK.pAllowed(x)));
 const liked = !!EK.likes[id];
 const autoNext = localStorage.getItem('ek-autonext') !== 'off';
 

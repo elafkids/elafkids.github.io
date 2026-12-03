@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الرقابة الأبوية - إيلاف كيدز</title>
+<meta name="theme-color" content="#ff5d73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23ff5d73'/><path d='M40 30l28 20-28 20z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=21">
+</head>
+<body data-page="parent">
+<header class="ek-header">
+  <button class="ek-iconbtn" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <a class="ek-logo" href="index.html">
+    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    <span>إيلاف <span class="t-kids">كيدز</span></span>
+  </a>
+  <button class="ek-iconbtn" id="themebtn" aria-label="الوضع الليلي" style="margin-inline-start:auto"></button>
+</header>
+<main class="ek-wrap">
+
+  <div class="st-card" id="pGate">
+    <h1>🛡️ الرقابة الأبوية</h1>
+    <div class="st-sub" id="pGateSub">الصفحة دي لولي الأمر بس. اكتب بين كود من 4 أرقام عشان تدخل الإعدادات.</div>
+    <div class="st-field">
+      <label id="pGateLabel">البين كود</label>
+      <input type="password" id="pGatePin" inputmode="numeric" maxlength="8" placeholder="••••" dir="ltr">
+    </div>
+    <div class="st-field" id="pGatePin2Wrap" style="display:none">
+      <label>تأكيد البين كود</label>
+      <input type="password" id="pGatePin2" inputmode="numeric" maxlength="8" placeholder="••••" dir="ltr">
+    </div>
+    <button class="st-btn" id="pGateGo">ادخل</button>
+    <div class="st-msg" id="pGateMsg"></div>
+  </div>
+
+  <div id="pPanel" style="display:none">
+    <div class="st-card">
+      <h1>🛡️ إعدادات ولي الأمر</h1>
+      <div class="st-sub" id="pSummary"></div>
+
+      <div class="st-field">
+        <label>الفئة العمرية للمحتوى</label>
+        <select id="pAge">
+          <option value="">كل الأعمار</option>
+          <option value="2-4">2-4 سنين</option>
+          <option value="5-8">5-8 سنين</option>
+          <option value="9-12">9-12 سنة</option>
+        </select>
+        <div class="st-hint">لو مختار طفل من صفحة حسابي، سن الطفل هو اللي بيتطبق.</div>
+      </div>
+
+      <div class="st-field">
+        <label>مدة المشاهدة اليومية</label>
+        <select id="pLimit">
+          <option value="0">من غير حد</option>
+          <option value="15">15 دقيقة</option>
+          <option value="30">30 دقيقة</option>
+          <option value="60">60 دقيقة</option>
+        </select>
+        <div class="st-hint" id="pUsageToday"></div>
+      </div>
+
+      <div class="st-field">
+        <label>وقت النوم</label>
+        <div class="p-bedrow">
+          <button class="ek-pill" id="pBedBtn"><span class="ek-switch" id="pBedSw"></span> مفعّل</button>
+          <input type="time" id="pBedFrom"> <span>إلى</span> <input type="time" id="pBedTo">
+        </div>
+      </div>
+
+      <div class="st-field p-toggles">
+        <button class="ek-pill" id="pAutoplayBtn"><span class="ek-switch"></span> التشغيل التلقائي للفيديو اللي بعده</button>
+        <button class="ek-pill" id="pShortsBtn"><span class="ek-switch"></span> السماح بمشاهدة الشورتس</button>
+        <button class="ek-pill" id="pApprovedBtn"><span class="ek-switch"></span> عرض المحتوى المعتمد بس</button>
+      </div>
+
+      <button class="st-btn" id="pSaveBtn">احفظ الإعدادات 💾</button>
+      <div class="st-msg" id="pMsg"></div>
+      <button class="ek-pill" id="pChangePin" style="margin-top:10px">غيّر البين كود</button>
+    </div>
+
+    <div class="st-card">
+      <h1>اعتماد وحظر الفيديوهات 🎬</h1>
+      <div class="st-sub">المحظور مش هيظهر خالص. لما تفعّل "المحتوى المعتمد بس"، هيظهر المعتمد بس.</div>
+      <div id="pVidList"></div>
+    </div>
+  </div>
+</main>
+<script src="data.js?v=21"></script>
+<script src="ui.js?v=21"></script>
+<script src="sync.js?v=21"></script>
+<script src="catalog.js?v=21"></script>
+<script src="parent.js?v=21"></script>
+<script src="parent-settings.js?v=21"></script>
+</body>
+</html>

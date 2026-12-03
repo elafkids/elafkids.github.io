@@ -59,7 +59,7 @@ function render(){
   const term = q.value.trim();
   if (view === 'playlists') { renderPlaylists(); return; }
   if (view === 'playlist') { renderPlaylist(params.get('id')); return; }
-  let list = VIDEOS;
+  let list = (window.EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS);
   let emptyMsg = 'مفيش حدوتة بالاسم ده.. جرّب اسم تاني 🌙';
   if (view === 'favs') {
     list = list.filter(v => EK.likes[v.id]);

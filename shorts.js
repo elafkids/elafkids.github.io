@@ -1,6 +1,6 @@
-// One <video> element reused for every short: on iPhone Safari a media
-// element stays sound-blessed once the user touches the page, so reusing it
-// keeps sound ON across scrolls instead of re-muting each new video.
+// One <video> element in a sticky stage inside the scroll feed: native
+// snap-scroll does the swiping (no gesture hijacking), and the single
+// element stays sound-blessed on iPhone after the first touch.
 const feed = document.getElementById('shorts');
 const pv = document.getElementById('pv');
 const sblur = document.getElementById('sblur');
@@ -20,14 +20,19 @@ likeic.innerHTML = heart;
 shareic.innerHTML = shareSvg;
 soundic.innerHTML = soundOn;
 
-// scroll spacers that give the snap points
-feed.innerHTML = VIDEOS.map(v => `<section class="ek-spacer" data-id="${v.id}"></section>`).join('');
+// spacers AFTER the sticky stage: scrollTop = i * slideH shows video i
+for (let i = 1; i < VIDEOS.length; i++) {
+  const s = document.createElement('section');
+  s.className = 'ek-spacer';
+  s.dataset.id = VIDEOS[i].id;
+  feed.appendChild(s);
+}
 
 const likes = JSON.parse(localStorage.getItem('ek-likes') || '{}');
 let soundWanted = true;
 let cur = -1;
 
-function slideH(){ return feed.scrollHeight / VIDEOS.length; }
+function slideH(){ return feed.clientHeight || 600; }
 
 function paintLike(){
   const id = VIDEOS[cur].id;
@@ -51,14 +56,13 @@ function showSlide(i){
   pv.muted = !soundWanted;
   pv.play().then(() => { soundic.innerHTML = pv.muted ? soundOff : soundOn; })
          .catch(() => {
-           // browser still blocking unmuted autoplay: play muted, the next
-           // touch anywhere unmutes (same element stays blessed after that)
            pv.muted = true;
            pv.play().then(() => { soundic.innerHTML = soundOff; }).catch(()=>{});
          });
 }
 function currentIndex(){
-  return Math.min(VIDEOS.length - 1, Math.max(0, Math.round(feed.scrollTop / slideH())));
+  const h = slideH();
+  return Math.min(VIDEOS.length - 1, Math.max(0, Math.round(feed.scrollTop / h)));
 }
 let scrollT;
 feed.addEventListener('scroll', () => {
@@ -66,23 +70,8 @@ feed.addEventListener('scroll', () => {
   scrollT = setTimeout(() => showSlide(currentIndex()), 60);
 }, {passive:true});
 
-// the fixed stage covers the scroll feed, so drive the feed's scrolling
-// from stage gestures ourselves (touch + wheel)
-const stage = document.getElementById('stage');
-let tY = null, tS = 0;
-stage.addEventListener('touchstart', e => { tY = e.touches[0].clientY; tS = feed.scrollTop; }, {passive:true});
-stage.addEventListener('touchmove', e => {
-  if (tY === null) return;
-  feed.scrollTop = tS + (tY - e.touches[0].clientY);
-}, {passive:true});
-stage.addEventListener('touchend', () => { tY = null; }, {passive:true});
-stage.addEventListener('wheel', e => { feed.scrollTop += e.deltaY; }, {passive:true});
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'PageDown') feed.scrollTop += slideH();
-  if (e.key === 'ArrowUp' || e.key === 'PageUp') feed.scrollTop -= slideH();
-});
-
-// any real touch/click un-mutes the single player if the browser blocked it
+// any real touch/click un-mutes the player if the browser blocked sound;
+// the element is reused for every short, so it stays unmuted from then on
 function unlock(){
   if (!soundWanted) return;
   if (pv.muted) { pv.muted = false; pv.play().catch(()=>{}); soundic.innerHTML = soundOn; }

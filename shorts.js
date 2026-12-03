@@ -7,7 +7,7 @@ const soundOff = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3
 feed.innerHTML = VIDEOS.map(v => `
   <section class="ek-slide" data-id="${v.id}">
     <div class="blur" style="background-image:url('${v.thumb}')"></div>
-    <video src="${v.short}" poster="${v.thumb}" loop playsinline muted preload="none"></video>
+    <video src="${v.short}" poster="${v.thumb}" loop playsinline preload="none"></video>
     <div class="ek-smeta">
       <div class="st">${v.title}</div>
       <div class="ss">إيلاف كيدز · ${v.cat}</div>
@@ -15,16 +15,48 @@ feed.innerHTML = VIDEOS.map(v => `
     </div>
     <div class="ek-rail">
       <button class="ek-rbtn like" type="button"><span class="ic">${heart}</span><span class="lb">حبيتها</span></button>
-      <button class="ek-rbtn sound" type="button"><span class="ic">${soundOff}</span><span class="lb">الصوت</span></button>
+      <button class="ek-rbtn sound" type="button"><span class="ic">${soundOn}</span><span class="lb">الصوت</span></button>
       <button class="ek-rbtn share" type="button"><span class="ic">${shareIc}</span><span class="lb">شير</span></button>
     </div>
   </section>`).join('');
 
 const likes = JSON.parse(localStorage.getItem('ek-likes') || '{}');
 const slides = [...feed.querySelectorAll('.ek-slide')];
+let soundWanted = true;          // user preference within this visit; starts ON
+let soundBlocked = false;        // true while the browser is blocking unmuted autoplay
+
+function activeVideo(){
+  return slides.map(s => s.querySelector('video'))
+    .find(v => !v.paused && v.readyState > 0) || null;
+}
+function setSoundIcon(vid){
+  const btn = vid.closest('.ek-slide').querySelector('.sound .ic');
+  btn.innerHTML = (vid.muted ? soundOff : soundOn);
+}
+// Try to play a slide's video WITH sound; if the browser blocks unmuted
+// autoplay, play muted and unmute on the first gesture anywhere.
+function playWithSound(vid){
+  vid.muted = !soundWanted;
+  vid.play().then(() => setSoundIcon(vid)).catch(() => {
+    vid.muted = true;
+    soundBlocked = true;
+    vid.play().then(() => setSoundIcon(vid)).catch(()=>{});
+  });
+}
+// First gesture anywhere on the page unlocks sound if the browser blocked it.
+function unlockSound(){
+  if (!soundBlocked || !soundWanted) return;
+  const vid = activeVideo();
+  if (vid && vid.muted) { vid.muted = false; setSoundIcon(vid); }
+  soundBlocked = false;
+}
+['touchstart','pointerdown','wheel','keydown'].forEach(ev =>
+  window.addEventListener(ev, unlockSound, {passive:true}));
+feed.addEventListener('scroll', unlockSound, {passive:true});
+
 const io = new IntersectionObserver(es => es.forEach(e => {
   const vid = e.target.querySelector('video');
-  if (e.isIntersecting) { vid.play().catch(()=>{}); }
+  if (e.isIntersecting) { playWithSound(vid); }
   else { vid.pause(); }
 }), {threshold: .6});
 slides.forEach(s => io.observe(s));
@@ -42,9 +74,10 @@ feed.addEventListener('click', e => {
     likeBtn.classList.toggle('liked', likes[k]);
     likeBtn.querySelector('.lb').textContent = likes[k] ? 'بحبها ❤' : 'حبيتها';
   } else if (soundBtn) {
-    vid.muted = !vid.muted;
+    soundWanted = vid.muted;           // toggle: if muted, user now wants sound
+    vid.muted = !soundWanted;
     if (!vid.muted) vid.play().catch(()=>{});
-    soundBtn.querySelector('.ic').innerHTML = vid.muted ? soundOff : soundOn;
+    setSoundIcon(vid);
   } else if (shareBtn) {
     const v = VIDEOS.find(x => x.id === slide.dataset.id);
     const url = location.origin + location.pathname.replace('shorts.html','watch.html') + '?v=' + v.id;

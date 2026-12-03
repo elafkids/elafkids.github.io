@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 /* critical shorts layout - inlined so a cached stylesheet can never break the page */
 .ek-shorts{height:calc(100dvh - 59px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
@@ -63,8 +63,8 @@
     </div>
   </div>
 </main>
-<script src="data.js?v=5"></script>
-<script src="shorts.js?v=5"></script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+<script src="data.js?v=6"></script>
+<script src="shorts.js?v=6"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}));}</script>
 </body>
 </html>

@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
+:root{--barnav-h:calc(62px + env(safe-area-inset-bottom,0px))}
 /* critical shorts layout - inlined so a cached stylesheet can never break the page */
-.ek-shorts{height:calc(100dvh - 59px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.ek-shorts{height:calc(100dvh - 59px - var(--barnav-h));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 .ek-shorts::-webkit-scrollbar{display:none}
-.ek-spacer{height:calc(100dvh - 59px);scroll-snap-align:start;scroll-snap-stop:always}
-.ek-stage{position:sticky;top:0;height:calc(100dvh - 59px);scroll-snap-align:start;z-index:10;background:#0d0d12;display:grid;place-items:center;overflow:hidden}
+.ek-spacer{height:calc(100dvh - 59px - var(--barnav-h));scroll-snap-align:start;scroll-snap-stop:always}
+.ek-stage{position:sticky;top:0;height:calc(100dvh - 59px - var(--barnav-h));scroll-snap-align:start;z-index:10;background:#0d0d12;display:grid;place-items:center;overflow:hidden}
 .ek-stage .blur{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(50px) brightness(.45);transform:scale(1.35)}
-.ek-stage video{position:relative;height:100%;max-width:min(100%,calc((100dvh - 59px)*9/16));aspect-ratio:9/16;cursor:pointer}
+.ek-stage video{position:relative;height:100%;max-width:min(100%,calc((100dvh - 59px - var(--barnav-h))*9/16));aspect-ratio:9/16;cursor:pointer}
 .ek-stage .ek-rail{position:absolute;inset-inline-end:12px;bottom:90px;display:flex;flex-direction:column;gap:18px;z-index:5}
 .ek-stage .ek-smeta{position:absolute;bottom:18px;inset-inline-start:14px;inset-inline-end:76px;color:#fff;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .ek-stage .ek-smeta .st{font-weight:800;font-size:1.05rem}
@@ -63,8 +64,9 @@
     </div>
   </div>
 </main>
-<script src="data.js?v=6"></script>
-<script src="shorts.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="shorts.js?v=7"></script>
+<nav class="ek-barnav dark"><a href="index.html" class="bn-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></a><a href="shorts.html" class="bn-item on"><span class="bn-big"><svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74z"/></svg></span><span>شورتس</span></a></nav>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}));}</script>
 </body>
 </html>

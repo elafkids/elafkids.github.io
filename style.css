@@ -270,3 +270,12 @@ video.ek-mini{position:fixed;inset-inline-end:12px;bottom:calc(var(--barnav-h) +
 .ek-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
 .ek-switch.on{background:var(--ek-red)}
 .ek-switch.on::after{transform:translateX(-14px)}
+
+/* Phase 7: home shelves */
+.ek-shelf{margin:20px 0 30px}
+.ek-shelf-title{font-size:19px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.ek-shelf-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ek-shelf-row::-webkit-scrollbar{height:6px}
+.ek-shelf-row .ek-card{min-width:190px;width:190px;flex:0 0 auto;scroll-snap-align:start}
+.ek-prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.18)}
+.ek-prog i{display:block;height:100%;background:var(--ek-red)}

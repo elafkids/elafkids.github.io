@@ -5,12 +5,13 @@ const params = new URLSearchParams(location.search);
 let cat = params.get('cat') || 'الكل';
 let view = params.get('view') || '';
 
-function card(v){
+function card(v, prog){
   return `<a class="ek-card" href="watch.html?v=${v.id}">
     <div class="ek-thumb">
       <img src="${v.thumb}" alt="${v.title}" loading="lazy">
       ${v.badge ? `<span class="ek-new">${v.badge}</span>` : ''}
       <span class="ek-dur">${v.dur}</span>
+      ${prog != null ? `<div class="ek-prog"><i style="width:${Math.round(prog * 100)}%"></i></div>` : ''}
     </div>
     <div class="ek-cmeta">
       <img class="ek-av" src="${CHANNEL.avatar}" alt="${CHANNEL.name}">
@@ -55,6 +56,41 @@ function renderPlaylist(pid){
     history.replaceState(null, '', 'index.html?view=playlists'); view = 'playlists'; render();
   });
 }
+
+// ---------- Phase 7: home recommendation shelves ----------
+function durSec(v){
+  const p = String(v.dur || '0:0').split(':').map(Number);
+  return p.length === 2 ? p[0] * 60 + p[1] : (p[0] || 0);
+}
+function shelf(icon, title, cards){
+  return `<section class="ek-shelf"><h2 class="ek-shelf-title">${icon} ${title}</h2><div class="ek-shelf-row">${cards}</div></section>`;
+}
+function renderHome(list){
+  const byPub = [...list].sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  const parts = [];
+  // أكمل المشاهدة: started but not finished (watch.js deletes pos when done)
+  const cont = list
+    .filter(v => EK.pos[v.id] && durSec(v) && EK.pos[v.id] / durSec(v) < 0.95)
+    .sort((a, b) => (EK.hist[b.id] || 0) - (EK.hist[a.id] || 0));
+  if (cont.length)
+    parts.push(shelf('▶', 'أكمل المشاهدة', cont.map(v => card(v, EK.pos[v.id] / durSec(v))).join('')));
+  // أحدث مغامرات إيلاف
+  if (byPub.length)
+    parts.push(shelf('🌟', 'أحدث مغامرات إيلاف', byPub.slice(0, 10).map(v => card(v)).join('')));
+  // قصص قد تعجبك: categories the child actually watched or liked
+  const catScore = {};
+  Object.keys(EK.hist).forEach(id => { const v = VIDEOS.find(x => x.id === id); if (v) catScore[v.cat] = (catScore[v.cat] || 0) + 2; });
+  Object.keys(EK.likes).forEach(id => { if (EK.likes[id]) { const v = VIDEOS.find(x => x.id === id); if (v) catScore[v.cat] = (catScore[v.cat] || 0) + 3; } });
+  const topCats = Object.keys(catScore).sort((a, b) => catScore[b] - catScore[a]);
+  if (topCats.length) {
+    const seen = new Set(cont.map(v => v.id));
+    const sugg = byPub.filter(v => topCats.includes(v.cat) && !seen.has(v.id) && !EK.pos[v.id]).slice(0, 10);
+    if (sugg.length)
+      parts.push(shelf('🎈', 'قصص قد تعجبك', sugg.map(v => card(v)).join('')));
+  }
+  grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
+}
+
 function render(){
   const term = q.value.trim();
   if (view === 'playlists') { renderPlaylists(); return; }
@@ -75,6 +111,7 @@ function render(){
     if (!term && cat !== 'الكل') emptyMsg = `قريباً! لسه بنحضّر فيديوهات ${cat} ${CAT_ICONS[cat] || ''}`;
   }
   if (term) list = list.filter(v => v.title.includes(term) || v.desc.includes(term) || v.cat.includes(term));
+  if (!view && cat === 'الكل' && !term) { renderHome(list); return; }
   grid.innerHTML = list.length ? list.map(card).join('') : `<div class="ek-empty">${emptyMsg}</div>`;
 }
 function paintChips(){

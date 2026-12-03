@@ -63,17 +63,17 @@ function slideH(){ return feed.clientHeight || 600; }
 function paintLike(){
   const id = VIDEOS[cur].id;
   document.querySelector('.like').classList.toggle('liked', !!likes[id]);
-  // preload the next short (one ahead, metadata+small buffer)
-  const nxt = VIDEOS[(i + 1) % VIDEOS.length];
-  let pre = document.getElementById('preloader');
-  if (!pre) { pre = document.createElement('video'); pre.id = 'preloader'; pre.muted = true; pre.preload = 'auto'; pre.style.display = 'none'; document.body.appendChild(pre); }
-  if (!pre.src.endsWith(nxt.short)) pre.src = nxt.short;
   likelb.textContent = likes[id] ? 'بحبها ❤' : 'حبيتها';
 }
 function showSlide(i){
   if (i === cur) return;
   cur = i;
   const v = VIDEOS[i];
+  // preload the next short (one ahead)
+  const nxt = VIDEOS[(i + 1) % VIDEOS.length];
+  let pre = document.getElementById('preloader');
+  if (!pre) { pre = document.createElement('video'); pre.id = 'preloader'; pre.muted = true; pre.preload = 'auto'; pre.style.display = 'none'; document.body.appendChild(pre); }
+  if (!pre.src.endsWith(nxt.short)) pre.src = nxt.short;
   sblur.style.backgroundImage = `url('${v.thumb}')`;
   stitle.textContent = v.title;
   ssub.textContent = `إيلاف كيدز · ${v.cat}`;

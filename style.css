@@ -279,3 +279,20 @@ video.ek-mini{position:fixed;inset-inline-end:12px;bottom:calc(var(--barnav-h) +
 .ek-shelf-row .ek-card{min-width:190px;width:190px;flex:0 0 auto;scroll-snap-align:start}
 .ek-prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.18)}
 .ek-prog i{display:block;height:100%;background:var(--ek-red)}
+
+/* Phase 8: TV & big screens */
+@media (min-width:1400px){
+  body{font-size:18px}
+  .ek-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+  .ek-shelf-row .ek-card{min-width:230px;width:230px}
+  .ek-shelf-title{font-size:23px}
+  .ek-watch{max-width:1560px;grid-template-columns:minmax(0,1fr) 420px}
+  .ek-header{padding:14px 28px}
+  .ek-chip{font-size:17px;padding:9px 18px}
+}
+@media (min-width:1900px){
+  body{font-size:20px}
+  .ek-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .ek-shelf-row .ek-card{min-width:260px;width:260px}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ek-teal);outline-offset:2px;border-radius:8px}

@@ -22,6 +22,7 @@ document.getElementById('watch').innerHTML = `
     <div class="ek-actions">
       <button class="ek-pill${liked ? ' liked' : ''}" id="likebtn">${EK_SVG.heart}<span>${liked ? 'في المفضلة' : 'حبيتها'}</span></button>
       <button class="ek-pill" id="sharebtn"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg><span>شير</span></button>
+      <button class="ek-pill" id="speedbtn">⏩<span id="speedlb">السرعة 1x</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
     </div>
     <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}</div>
@@ -62,6 +63,19 @@ document.getElementById('nextbtn').addEventListener('click', () => {
   sw.classList.toggle('on', on);
   localStorage.setItem('ek-autonext', on ? 'on' : 'off');
 });
+
+// playback speed cycler
+const SPEEDS = [1, 1.25, 1.5, 2, 0.5, 0.75];
+document.getElementById('speedbtn').addEventListener('click', () => {
+  const i = (SPEEDS.indexOf(vid.playbackRate) + 1) % SPEEDS.length;
+  vid.playbackRate = SPEEDS[i];
+  document.getElementById('speedlb').textContent = 'السرعة ' + SPEEDS[i] + 'x';
+});
+
+// mini player: video docks to the corner when you scroll past it
+new IntersectionObserver((entries) => {
+  vid.classList.toggle('ek-mini', !entries[0].isIntersecting && !vid.paused);
+}, {threshold: 0.05}).observe(document.querySelector('.ek-stage'));
 
 // history + view count
 vid.addEventListener('play', () => {

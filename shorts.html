@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
 :root{--barnav-h:calc(62px + env(safe-area-inset-bottom,0px))}
 /* critical shorts layout - inlined so a cached stylesheet can never break the page */
@@ -35,6 +35,8 @@
 .ek-stage .ek-rbtn .ic{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center}
 .ek-stage .ek-rbtn svg{width:22px;height:22px;fill:#fff}
 .ek-stage .ek-rbtn.liked .ic{background:#ff5d73}
+.ek-progress{position:absolute;bottom:0;inset-inline:0;height:4px;background:rgba(255,255,255,.22);z-index:6}
+.ek-progress .fill{height:100%;width:0;background:#ff5d73;transition:width .25s linear}
 </style>
 </head>
 <body class="page-shorts" data-page="shorts">
@@ -63,9 +65,9 @@
     </div>
   </div>
 </main>
-<script src="data.js?v=9"></script>
-<script src="ui.js?v=9"></script>
-<script src="shorts.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="ui.js?v=10"></script>
+<script src="shorts.js?v=10"></script>
 <nav class="ek-barnav dark"><a href="index.html" class="bn-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></a><a href="shorts.html" class="bn-item on"><span class="bn-big"><svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74z"/></svg></span><span>شورتس</span></a></nav>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}));}</script>
 </body>

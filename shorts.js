@@ -11,6 +11,17 @@ const likeic = document.getElementById('likeic');
 const likelb = document.getElementById('likelb');
 const soundic = document.getElementById('soundic');
 const shareic = document.getElementById('shareic');
+const stage = document.getElementById('stage');
+stage.insertAdjacentHTML('beforeend',
+  '<div class="ek-progress" id="prog"><div class="fill" id="progfill"></div></div>' +
+  '<div class="ek-heartpop" id="heartpop">❤️</div>' +
+  '<div class="ek-break" id="breakov"><div class="ek-break-card"><div class="bt">ريّح شوية يا بطل 🌟</div><div class="bs">لعبت وتفرجت كتير.. اقفل عينيك دقيقة</div><button class="bk" id="breakok">كمل المشاهدة</button></div></div>');
+const progfill = document.getElementById('progfill');
+document.getElementById('prog').addEventListener('click', (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const ratio = 1 - ((e.clientX - r.left) / r.width); // RTL: right is start
+  if (pv.duration) pv.currentTime = ratio * pv.duration;
+});
 
 const heart = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.2C.3 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.4 3.6 3.7 6.8C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg>';
 const shareSvg = '<svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>';
@@ -30,6 +41,20 @@ for (let i = 1; i < VIDEOS.length; i++) {
 
 const likes = JSON.parse(localStorage.getItem('ek-likes') || '{}');
 let soundWanted = true;
+pv.addEventListener('timeupdate', () => {
+  if (pv.duration) progfill.style.width = (pv.currentTime / pv.duration * 100) + '%';
+});
+// pause when the page is hidden
+document.addEventListener('visibilitychange', () => { if (document.hidden) pv.pause(); });
+// session limit: gentle break every 10 minutes of Shorts
+let breakAt = Date.now() + 10 * 60 * 1000;
+setInterval(() => {
+  if (Date.now() > breakAt && !document.hidden) document.getElementById('breakov').classList.add('show');
+}, 15000);
+document.getElementById('breakok').addEventListener('click', () => {
+  document.getElementById('breakov').classList.remove('show');
+  breakAt = Date.now() + 10 * 60 * 1000;
+});
 let cur = -1;
 let playAttempt = 0;
 
@@ -38,6 +63,11 @@ function slideH(){ return feed.clientHeight || 600; }
 function paintLike(){
   const id = VIDEOS[cur].id;
   document.querySelector('.like').classList.toggle('liked', !!likes[id]);
+  // preload the next short (one ahead, metadata+small buffer)
+  const nxt = VIDEOS[(i + 1) % VIDEOS.length];
+  let pre = document.getElementById('preloader');
+  if (!pre) { pre = document.createElement('video'); pre.id = 'preloader'; pre.muted = true; pre.preload = 'auto'; pre.style.display = 'none'; document.body.appendChild(pre); }
+  if (!pre.src.endsWith(nxt.short)) pre.src = nxt.short;
   likelb.textContent = likes[id] ? 'بحبها ❤' : 'حبيتها';
 }
 function showSlide(i){
@@ -102,6 +132,12 @@ document.querySelector('.share').addEventListener('click', function(){
   else { navigator.clipboard && navigator.clipboard.writeText(url);
     this.querySelector('.lb').textContent = 'اتنسخ!';
     setTimeout(()=>this.querySelector('.lb').textContent='شير', 1500); }
+});
+pv.addEventListener('dblclick', () => {
+  const v = VIDEOS[cur];
+  if (v && !likes[v.id]) { document.querySelector('.like').click(); }
+  const hp = document.getElementById('heartpop');
+  hp.classList.remove('pop'); void hp.offsetWidth; hp.classList.add('pop');
 });
 pv.addEventListener('click', () => { pv.paused ? pv.play() : pv.pause(); });
 

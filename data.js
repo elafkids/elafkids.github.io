@@ -58,3 +58,11 @@ const VIDEOS = [
 const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];
 const CAT_ICONS = {"الكل":"","قصص قبل النوم":"🌙","كارتون":"🎬","أغاني أطفال":"🎵","تعليم الحروف":"🔤","تعليم الأرقام":"🔢","قصص الأنبياء":"🕌","مغامرات":"🌍","رسم وتلوين":"🎨","علوم للأطفال":"🧪","عالم الحيوانات":"🦁","تعليم الإنجليزية":"🇬🇧","قصص إيلاف":"🌟"};
 const CHANNEL = { name: "إيلاف كيدز", avatar: "icon-192.png", tagline: "قصص وأغاني أطفال بالعربية" };
+
+// Live broadcasts: official YouTube live embeds of useful Arabic kids channels (verified active Dec 2026)
+const LIVE = [
+  { id: 'osratouna', name: 'قناة أسرتنا', emoji: '🎈', desc: 'أغاني أطفال أصلية تعليمية بالعربية', yt: 'JQ7mRtfj02I', g: 'linear-gradient(135deg,#ffb6c1,#ff7a9c)' },
+  { id: 'babybus', name: 'بيبي باص عربية', emoji: '🚌', desc: 'أغاني ورسوم أطفال محبوبة', yt: 'M9LgpvgJW74', g: 'linear-gradient(135deg,#ffe08a,#ffb84d)' },
+  { id: 'masha', name: 'ماشا والدب', emoji: '🐻', desc: 'كل الحلقات في بث مستمر', yt: 'S_6wjcgw1mk', g: 'linear-gradient(135deg,#b8e0ff,#7ab8f5)' },
+  { id: 'liachacha', name: 'ليا تشا تشا', emoji: '🎶', desc: 'أغاني أطفال مرحة بالعربية', yt: 'fLYrVGrCj5s', g: 'linear-gradient(135deg,#c9f2c7,#7ed491)' }
+];

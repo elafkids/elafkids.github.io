@@ -4,7 +4,7 @@ const EK = {
   hist: JSON.parse(localStorage.getItem('ek-history') || '{}'),
   pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
   viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
-  save(k) { localStorage.setItem(k, JSON.stringify(this[k])); },
+  save(k) { localStorage.setItem('ek-' + k, JSON.stringify(this[k])); },
   views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
   fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
   relDate(iso) {

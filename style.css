@@ -244,3 +244,12 @@ video.ek-mini{position:fixed;inset-inline-end:12px;bottom:calc(var(--barnav-h) +
 .st-info span{color:var(--ek-muted);font-size:.82rem}
 .st-noth{width:64px;height:44px;display:grid;place-items:center;background:var(--ek-bg);border-radius:8px;flex-shrink:0}
 .ek-pill.danger{color:#c62828;border-color:#f3c2c2}
+
+/* ---------- account / kids ---------- */
+.st-tabs{display:flex;gap:8px;margin-bottom:14px}
+.st-avatars{display:flex;flex-wrap:wrap;gap:8px}
+.st-av{width:52px;height:52px;font-size:1.6rem;border-radius:14px;border:2px solid var(--ek-border);background:var(--ek-bg);cursor:pointer}
+.st-av.on{border-color:var(--ek-red);background:#fff0f2;transform:scale(1.08)}
+.st-kidav{font-size:1.7rem;width:44px;height:44px;display:grid;place-items:center;background:var(--ek-bg);border-radius:12px;flex-shrink:0}
+.st-kidform{border-top:1px dashed var(--ek-border);margin-top:10px;padding-top:14px}
+.ek-pill.on{background:var(--ek-red);color:#fff;border-color:var(--ek-red)}

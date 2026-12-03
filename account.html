@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حسابي - إيلاف كيدز</title>
+<meta name="theme-color" content="#ff5d73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23ff5d73'/><path d='M40 30l28 20-28 20z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=18">
+</head>
+<body data-page="account">
+<header class="ek-top">
+  <button class="ek-iconbtn" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <a class="ek-logo" href="index.html"><span>إيلاف </span><span class="ek-k">كيدز</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+  <span class="ek-topsp"></span>
+  <button class="ek-iconbtn" id="themebtn" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+</header>
+<main class="ek-main">
+  <div id="acctOut" class="st-card" style="display:none">
+    <h1>👪 حساب ولي الأمر</h1>
+    <div class="st-sub">سجّل دخولك عشان تحفظ ملفات أطفالك ومفضلتهم وسجل المشاهدة، وتتزامن بين كل أجهزتك. المشاهدة بدون حساب شغالة عادي.</div>
+    <div class="st-tabs">
+      <button class="ek-pill on" id="tabIn">دخول</button>
+      <button class="ek-pill" id="tabUp">حساب جديد</button>
+    </div>
+    <div class="st-field">
+      <label>الإيميل</label>
+      <input type="email" id="acEmail" autocomplete="email" placeholder="email@example.com" dir="ltr">
+    </div>
+    <div class="st-field">
+      <label>الباسورد</label>
+      <input type="password" id="acPass" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <button class="st-btn" id="acGo">ادخل</button>
+    <div class="st-msg" id="acMsg"></div>
+  </div>
+
+  <div id="acctIn" style="display:none">
+    <div class="st-card">
+      <h1>👪 أهلًا بيك <button class="ek-pill" id="acLogout" style="float:left">خروج</button></h1>
+      <div class="st-sub" id="acHello"></div>
+      <div class="st-sub" id="acSync"></div>
+    </div>
+
+    <div class="st-card">
+      <h1>ملفات الأطفال 🧒</h1>
+      <div class="st-sub">اعمل ملف لكل طفل باسمه وسنه، واختار مين اللي بيتفرج دلوقتي.</div>
+      <div id="kidList"></div>
+      <div class="st-kidform">
+        <div class="st-field">
+          <label>اسم الطفل</label>
+          <input type="text" id="kidName" placeholder="مثال: إيلاف">
+        </div>
+        <div class="st-field">
+          <label>السن</label>
+          <select id="kidAge">
+            <option value="2-4">2-4 سنين</option>
+            <option value="5-8" selected>5-8 سنين</option>
+            <option value="9-12">9-12 سنة</option>
+          </select>
+        </div>
+        <div class="st-field">
+          <label>الصورة</label>
+          <div class="st-avatars" id="kidAvatars"></div>
+        </div>
+        <button class="st-btn" id="kidAdd">ضيف الطفل ➕</button>
+        <div class="st-msg" id="kidMsg"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="data.js?v=18"></script>
+<script src="ui.js?v=18"></script>
+<script src="sync.js?v=18"></script>
+<script src="account.js?v=18"></script>
+</body>
+</html>

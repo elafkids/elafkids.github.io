@@ -14,10 +14,10 @@ function card(v, prog){
       ${prog != null ? `<div class="ek-prog"><i style="width:${Math.round(prog * 100)}%"></i></div>` : ''}
     </div>
     <div class="ek-cmeta">
-      <img class="ek-av" src="${CHANNEL.avatar}" alt="${CHANNEL.name}">
+      <img class="ek-av" src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
       <div>
         <div class="ek-title">${v.title}</div>
-        <div class="ek-sub">${CHANNEL.name} ✓</div>
+        <div class="ek-sub">${chanOf(v).name} ✓</div>
         <div class="ek-sub">${EK.fmtViews(EK.views(v))} مشاهدة · ${EK.relDate(v.published)}</div>
       </div>
     </div>
@@ -91,9 +91,39 @@ function renderHome(list){
   grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
 }
 
+
+// ---------- Phase 9: channels ----------
+function renderChannels(){
+  grid.innerHTML = CHANNELS.map(c => {
+    const n = VIDEOS.filter(v => (v.ch || 'elaf') === c.id).length;
+    return `<a class="ek-card ek-chcard" href="index.html?ch=${c.id}">
+      <div class="ek-chhero"><img src="${c.avatar}" alt="${c.name}"></div>
+      <div class="ek-cmeta"><div>
+        <div class="ek-title">${c.name} ✓</div>
+        <div class="ek-sub">${c.tagline}</div>
+        <div class="ek-sub">${n} فيديو</div>
+      </div></div>
+    </a>`;
+  }).join('') || '<div class="ek-empty">مفيش قنوات لسه</div>';
+}
+function renderChannel(list, cid){
+  const c = CHANNELS.find(x => x.id === cid);
+  if (!c) { grid.innerHTML = '<div class="ek-empty">القناة دي مش موجودة 🤔</div>'; return; }
+  const vids = list.filter(v => (v.ch || 'elaf') === cid)
+    .sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  grid.innerHTML = `<div class="ek-chbanner">
+      <img src="${c.avatar}" alt="${c.name}">
+      <div><div class="ek-chname">${c.name} ✓</div>
+      <div class="ek-sub">${c.desc || c.tagline}</div>
+      <div class="ek-sub">${vids.length} فيديو</div></div>
+    </div>` + (vids.length ? vids.map(v => card(v)).join('') : '<div class="ek-empty">لسه مفيش فيديوهات في القناة دي</div>');
+}
+
 function render(){
   const term = q.value.trim();
   if (view === 'playlists') { renderPlaylists(); return; }
+  if (view === 'channels') { renderChannels(); return; }
+  if (params.get('ch')) { renderChannel((typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS), params.get('ch')); return; }
   if (view === 'playlist') { renderPlaylist(params.get('id')); return; }
   let list = (typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS);
   let emptyMsg = 'مفيش حدوتة بالاسم ده.. جرّب اسم تاني 🌙';

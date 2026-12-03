@@ -20,8 +20,8 @@ document.getElementById('watch').innerHTML = `
     <h1 class="ek-wtitle">${v.title}</h1>
     <div class="ek-wmeta">${EK.fmtViews(EK.views(v))} مشاهدة · ${EK.relDate(v.published)} · ${CAT_ICONS[v.cat] || ''} ${v.cat}</div>
     <div class="ek-chan">
-      <img src="${CHANNEL.avatar}" alt="${CHANNEL.name}">
-      <div><div class="cn">${CHANNEL.name}</div><div class="cs">${CHANNEL.tagline}</div></div>
+      <img src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
+      <div><div class="cn">${chanOf(v).name}</div><div class="cs">${chanOf(v).tagline}</div></div>
     </div>
     <div class="ek-actions">
       <button class="ek-pill${liked ? ' liked' : ''}" id="likebtn">${EK_SVG.heart}<span>${liked ? 'في المفضلة' : 'حبيتها'}</span></button>

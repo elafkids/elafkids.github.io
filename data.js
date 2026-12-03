@@ -57,7 +57,11 @@ const VIDEOS = [
 ];
 const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];
 const CAT_ICONS = {"الكل":"","قصص قبل النوم":"🌙","كارتون":"🎬","أغاني أطفال":"🎵","تعليم الحروف":"🔤","تعليم الأرقام":"🔢","قصص الأنبياء":"🕌","مغامرات":"🌍","رسم وتلوين":"🎨","علوم للأطفال":"🧪","عالم الحيوانات":"🦁","تعليم الإنجليزية":"🇬🇧","قصص إيلاف":"🌟"};
-const CHANNEL = { name: "إيلاف كيدز", avatar: "icon-192.png", tagline: "قصص وأغاني أطفال بالعربية" };
+const CHANNELS = [
+  { id: "elaf", name: "إيلاف كيدز", avatar: "icon-192.png", tagline: "قصص وأغاني أطفال بالعربية", desc: "قناة إيلاف الرسمية: حكايات وأغاني ومغامرات إيلاف الأصلية 🌟" }
+];
+const CHANNEL = CHANNELS[0];
+function chanOf(v) { return CHANNELS.find(c => c.id === (v.ch || 'elaf')) || CHANNELS[0]; }
 
 // Live broadcasts: official YouTube live embeds of useful Arabic kids channels (verified active Dec 2026)
 const LIVE = [

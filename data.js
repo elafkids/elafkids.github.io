@@ -43,15 +43,5 @@ const VIDEOS = [
     dur: "3:40",
     cat: "قصص قبل النوم"
   },
-  {
-    id: "bird",
-    title: "إيلاف والعصفور الصغير",
-    desc: "حدوتة حلوة عن إيلاف وصديقتها العصفور الصغير، عن الرفق بالحيوان.",
-    src: "videos/bird.mp4",
-    short: "shorts/bird-short.mp4",
-    thumb: "thumbs/bird.jpg",
-    dur: "3:25",
-    cat: "قصص قبل النوم"
-  }
 ];
 const CATS = ["الكل", "قصص قبل النوم", "مغامرات", "تعليمي"];

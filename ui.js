@@ -5,7 +5,7 @@ const EK = {
   pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
   viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
   later: JSON.parse(localStorage.getItem('ek-later') || '{}'),
-  pls: JSON.parse(localStorage.getItem('ek-playlists') || '{}'),
+  pls: JSON.parse(localStorage.getItem('ek-pls') || '{}'),
   plsNew(name) { const id = 'p' + Date.now().toString(36); this.pls[id] = { name, vids: [], ts: Date.now() }; this.save('pls'); return id; },
   plsToggle(pid, vid) { const p = this.pls[pid]; if (!p) return false; const i = p.vids.indexOf(vid); if (i >= 0) p.vids.splice(i, 1); else p.vids.push(vid); this.save('pls'); return i < 0; },
   save(k) { localStorage.setItem('ek-' + k, JSON.stringify(this[k])); },

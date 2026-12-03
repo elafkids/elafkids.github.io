@@ -29,6 +29,9 @@ function render(){
   if (view === 'favs') {
     list = list.filter(v => EK.likes[v.id]);
     emptyMsg = 'لسه مفيش حاجة في المفضلة.. دوس ❤️ على أي حدوتة تعجبك';
+  } else if (view === 'later') {
+    list = list.filter(v => EK.later[v.id]);
+    emptyMsg = 'مفيش حاجة محفوظة للمشاهدة لاحقاً.. دوس "شوفها بعدين" على أي حدوتة';
   } else if (view === 'history') {
     list = list.filter(v => EK.hist[v.id]).sort((a, b) => EK.hist[b.id] - EK.hist[a.id]);
     emptyMsg = 'لسه مفيش مشاهدات.. اختار حدوتة وابدأ ▶';
@@ -36,7 +39,7 @@ function render(){
     list = list.filter(v => cat === 'الكل' || v.cat === cat);
     if (!term && cat !== 'الكل') emptyMsg = `قريباً! لسه بنحضّر فيديوهات ${cat} ${CAT_ICONS[cat] || ''}`;
   }
-  if (term) list = list.filter(v => v.title.includes(term));
+  if (term) list = list.filter(v => v.title.includes(term) || v.desc.includes(term) || v.cat.includes(term));
   grid.innerHTML = list.length ? list.map(card).join('') : `<div class="ek-empty">${emptyMsg}</div>`;
 }
 function paintChips(){

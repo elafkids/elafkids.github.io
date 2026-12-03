@@ -4,6 +4,7 @@ const EK = {
   hist: JSON.parse(localStorage.getItem('ek-history') || '{}'),
   pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
   viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
+  later: JSON.parse(localStorage.getItem('ek-later') || '{}'),
   save(k) { localStorage.setItem('ek-' + k, JSON.stringify(this[k])); },
   views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
   fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
@@ -58,6 +59,7 @@ const EK_SVG = {
       '<div class="ek-sdiv"></div>' +
       sitem('index.html?view=favs', EK_SVG.heart, 'المفضلة', false) +
       sitem('index.html?view=history', EK_SVG.clock, 'السجل', false) +
+      sitem('index.html?view=later', '<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg>', 'المشاهدة لاحقاً', false) +
       '<div class="ek-sdiv"></div>' +
       '<div class="ek-side-h">الأقسام</div>' + cats +
     '</aside>');

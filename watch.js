@@ -21,6 +21,7 @@ document.getElementById('watch').innerHTML = `
     </div>
     <div class="ek-actions">
       <button class="ek-pill${liked ? ' liked' : ''}" id="likebtn">${EK_SVG.heart}<span>${liked ? 'في المفضلة' : 'حبيتها'}</span></button>
+      <button class="ek-pill${EK.later[id] ? ' liked' : ''}" id="laterbtn"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg><span>${EK.later[id] ? 'محفوظة' : 'شوفها بعدين'}</span></button>
       <button class="ek-pill" id="sharebtn"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg><span>شير</span></button>
       <button class="ek-pill" id="speedbtn">⏩<span id="speedlb">السرعة 1x</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
@@ -44,6 +45,15 @@ document.getElementById('likebtn').addEventListener('click', function () {
   EK.save('likes');
   this.classList.toggle('liked', !!EK.likes[id]);
   this.querySelector('span').textContent = EK.likes[id] ? 'في المفضلة' : 'حبيتها';
+});
+
+// watch later
+document.getElementById('laterbtn').addEventListener('click', function () {
+  EK.later[id] = !EK.later[id];
+  if (!EK.later[id]) delete EK.later[id];
+  EK.save('later');
+  this.classList.toggle('liked', !!EK.later[id]);
+  this.querySelector('span').textContent = EK.later[id] ? 'محفوظة' : 'شوفها بعدين';
 });
 
 // share a direct link to this video

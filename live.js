@@ -8,6 +8,7 @@ function lcard(c) {
     <div class="ek-thumb ek-lthumb" style="background:${c.g}">
       <span class="ek-lemoji">${c.emoji}</span>
       <span class="ek-live-badge"><span class="dot"></span>مباشر</span>
+      ${c.en ? '<span class="ek-en-badge">English 🔤</span>' : ''}
     </div>
     <div class="ek-cmeta">
       <div>

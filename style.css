@@ -222,3 +222,4 @@ video.ek-mini{position:fixed;inset-inline-end:12px;bottom:calc(var(--barnav-h) +
 .ek-sheet-new{display:flex;gap:8px;margin-top:10px}
 .ek-sheet-new input{flex:1;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ek-border);background:var(--ek-bg);color:var(--ek-text);font-family:inherit;font-size:.95rem}
 .ek-sheet-new button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ek-red);color:#fff;font-size:1.3rem;cursor:pointer;flex-shrink:0}
+.ek-en-badge{position:absolute;bottom:8px;inset-inline-start:8px;background:#3b6fe0;color:#fff;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}

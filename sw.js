@@ -1,6 +1,6 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v5';
+const CACHE = 'elafkids-shell-v6';
 const SHELL = [
   './', './index.html', './watch.html', './shorts.html', './live.html',
   './style.css', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './ui.js',

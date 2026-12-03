@@ -22,6 +22,7 @@ document.getElementById('watch').innerHTML = `
     <div class="ek-actions">
       <button class="ek-pill${liked ? ' liked' : ''}" id="likebtn">${EK_SVG.heart}<span>${liked ? 'في المفضلة' : 'حبيتها'}</span></button>
       <button class="ek-pill${EK.later[id] ? ' liked' : ''}" id="laterbtn"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg><span>${EK.later[id] ? 'محفوظة' : 'شوفها بعدين'}</span></button>
+      <button class="ek-pill" id="plbtn"><svg viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg><span>أضف لقايمة</span></button>
       <button class="ek-pill" id="sharebtn"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg><span>شير</span></button>
       <button class="ek-pill" id="speedbtn">⏩<span id="speedlb">السرعة 1x</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
@@ -55,6 +56,39 @@ document.getElementById('laterbtn').addEventListener('click', function () {
   this.classList.toggle('liked', !!EK.later[id]);
   this.querySelector('span').textContent = EK.later[id] ? 'محفوظة' : 'شوفها بعدين';
 });
+
+// playlists: add-to-playlist bottom sheet
+function closePlSheet() { const s = document.getElementById('plsheet'); if (s) s.remove(); }
+function openPlSheet() {
+  closePlSheet();
+  const ov = document.createElement('div');
+  ov.className = 'ek-sheet-ov'; ov.id = 'plsheet';
+  const rows = Object.keys(EK.pls).sort((a, b) => EK.pls[b].ts - EK.pls[a].ts).map(pid => {
+    const p = EK.pls[pid];
+    const has = p.vids.includes(id);
+    return `<button class="ek-sheet-row" data-pid="${pid}"><span class="ic">${has ? '✅' : '➕'}</span><span>${p.name}</span><span class="ek-muted">${p.vids.length}</span></button>`;
+  }).join('');
+  ov.innerHTML = `<div class="ek-sheet">
+    <div class="ek-sheet-h">أضف لقايمة 📋</div>
+    ${rows || '<div class="ek-empty sm">مفيش قوائم لسه.. اعمل واحدة تحت</div>'}
+    <div class="ek-sheet-new"><input id="plnewname" placeholder="قايمة جديدة..." maxlength="40"><button id="plnewmake" aria-label="اعمل قايمة">＋</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) closePlSheet(); });
+  ov.querySelectorAll('.ek-sheet-row').forEach(b => b.addEventListener('click', () => {
+    EK.plsToggle(b.dataset.pid, id);
+    b.querySelector('.ic').textContent = EK.pls[b.dataset.pid].vids.includes(id) ? '✅' : '➕';
+  }));
+  const mk = ov.querySelector('#plnewmake');
+  const inp = ov.querySelector('#plnewname');
+  mk.addEventListener('click', () => {
+    const n = inp.value.trim(); if (!n) return;
+    const pid = EK.plsNew(n); EK.plsToggle(pid, id);
+    closePlSheet(); openPlSheet();
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') mk.click(); });
+}
+document.getElementById('plbtn').addEventListener('click', openPlSheet);
 
 // share a direct link to this video
 document.getElementById('sharebtn').addEventListener('click', function () {

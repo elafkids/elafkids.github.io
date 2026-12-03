@@ -5,6 +5,9 @@ const EK = {
   pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
   viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
   later: JSON.parse(localStorage.getItem('ek-later') || '{}'),
+  pls: JSON.parse(localStorage.getItem('ek-playlists') || '{}'),
+  plsNew(name) { const id = 'p' + Date.now().toString(36); this.pls[id] = { name, vids: [], ts: Date.now() }; this.save('pls'); return id; },
+  plsToggle(pid, vid) { const p = this.pls[pid]; if (!p) return false; const i = p.vids.indexOf(vid); if (i >= 0) p.vids.splice(i, 1); else p.vids.push(vid); this.save('pls'); return i < 0; },
   save(k) { localStorage.setItem('ek-' + k, JSON.stringify(this[k])); },
   views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
   fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
@@ -62,6 +65,7 @@ const EK_SVG = {
       sitem('index.html?view=favs', EK_SVG.heart, 'المفضلة', false) +
       sitem('index.html?view=history', EK_SVG.clock, 'السجل', false) +
       sitem('index.html?view=later', '<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg>', 'المشاهدة لاحقاً', false) +
+      sitem('index.html?view=playlists', '<svg viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg>', 'قوائم التشغيل', false) +
       '<div class="ek-sdiv"></div>' +
       '<div class="ek-side-h">الأقسام</div>' + cats +
     '</aside>');

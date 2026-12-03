@@ -94,3 +94,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .ek-search input{font-size:.9rem;padding:8px 14px}
   .ek-logo{font-size:1.15rem}
 }
+
+/* ---------- shorts single-player stage ---------- */
+.ek-spacer{height:calc(100dvh - 59px);scroll-snap-align:start;scroll-snap-stop:always}
+.ek-stage{position:fixed;inset-inline:0;top:59px;height:calc(100dvh - 59px);z-index:10;background:#0d0d12;display:grid;place-items:center}
+.ek-stage .blur{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(50px) brightness(.45);transform:scale(1.35)}
+.ek-stage video{position:relative;height:100%;max-width:min(100%,calc((100dvh - 59px)*9/16));aspect-ratio:9/16;cursor:pointer}
+.ek-stage .ek-rail{position:absolute;inset-inline-end:12px;bottom:90px;display:flex;flex-direction:column;gap:18px;z-index:5}
+.ek-stage .ek-smeta{position:absolute;bottom:18px;inset-inline-start:14px;inset-inline-end:76px;color:#fff;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.5)}

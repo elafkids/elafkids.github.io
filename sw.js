@@ -1,6 +1,6 @@
-// Elaf Kids service worker: makes the site installable, caches the app shell.
+// Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v1';
+const CACHE = 'elafkids-shell-v2';
 const SHELL = [
   './', './index.html', './watch.html', './shorts.html',
   './style.css', './data.js', './main.js', './watch.js', './shorts.js',
@@ -23,13 +23,14 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return; // videos: network only
+  // network-first: always prefer fresh content, fall back to cache when offline
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
+    fetch(e.request).then((res) => {
       if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));
       }
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

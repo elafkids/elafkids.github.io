@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body data-page="studio">
 <header class="ek-header">
@@ -54,10 +54,24 @@
       <h1>الفيديوهات المرفوعة 📼</h1>
       <div id="stList"></div>
     </div>
+
+    <div class="st-card">
+      <h1>تغيير الباسورد 🔑</h1>
+      <div class="st-field">
+        <label>الباسورد الجديد</label>
+        <input type="password" id="stNewPass" autocomplete="new-password" placeholder="••••••••">
+      </div>
+      <div class="st-field">
+        <label>تأكيد الباسورد الجديد</label>
+        <input type="password" id="stNewPass2" autocomplete="new-password" placeholder="••••••••">
+      </div>
+      <button class="st-btn" id="stPassBtn">غيّر الباسورد</button>
+      <div class="st-msg" id="stPassMsg"></div>
+    </div>
   </div>
 </main>
-<script src="data.js?v=17"></script>
-<script src="ui.js?v=17"></script>
-<script src="studio.js?v=17"></script>
+<script src="data.js?v=18"></script>
+<script src="ui.js?v=18"></script>
+<script src="studio.js?v=18"></script>
 </body>
 </html>

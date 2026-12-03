@@ -231,3 +231,22 @@ async function loadList() {
 }
 
 boot();
+
+// ---------- change password ----------
+$('stPassBtn').addEventListener('click', async () => {
+  const p1 = $('stNewPass').value, p2 = $('stNewPass2').value;
+  if (p1.length < 8) { $('stPassMsg').textContent = 'الباسورد لازم يكون 8 حروف على الأقل'; return; }
+  if (p1 !== p2) { $('stPassMsg').textContent = 'الباسوردين مش زي بعض ❌'; return; }
+  $('stPassBtn').disabled = true;
+  $('stPassMsg').textContent = 'بنغيّر الباسورد...';
+  try {
+    const res = await api('/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: p1 })
+    });
+    $('stPassMsg').textContent = res.ok ? 'اتغيّر الباسورد ✅ استخدمه في الدخول الجاية' : 'التغيير فشل.. سجّل خروج وادخل تاني وجرّب';
+    if (res.ok) { $('stNewPass').value = ''; $('stNewPass2').value = ''; }
+  } catch (e) { $('stPassMsg').textContent = 'مشكلة في الاتصال.. جرّب تاني'; }
+  $('stPassBtn').disabled = false;
+});

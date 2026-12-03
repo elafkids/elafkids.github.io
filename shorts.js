@@ -66,6 +66,22 @@ feed.addEventListener('scroll', () => {
   scrollT = setTimeout(() => showSlide(currentIndex()), 60);
 }, {passive:true});
 
+// the fixed stage covers the scroll feed, so drive the feed's scrolling
+// from stage gestures ourselves (touch + wheel)
+const stage = document.getElementById('stage');
+let tY = null, tS = 0;
+stage.addEventListener('touchstart', e => { tY = e.touches[0].clientY; tS = feed.scrollTop; }, {passive:true});
+stage.addEventListener('touchmove', e => {
+  if (tY === null) return;
+  feed.scrollTop = tS + (tY - e.touches[0].clientY);
+}, {passive:true});
+stage.addEventListener('touchend', () => { tY = null; }, {passive:true});
+stage.addEventListener('wheel', e => { feed.scrollTop += e.deltaY; }, {passive:true});
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') feed.scrollTop += slideH();
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') feed.scrollTop -= slideH();
+});
+
 // any real touch/click un-mutes the single player if the browser blocked it
 function unlock(){
   if (!soundWanted) return;

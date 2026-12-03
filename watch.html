@@ -6,10 +6,16 @@
 <title>إيلاف كيدز</title>
 <meta name="theme-color" content="#ff5d73">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23ff5d73'/><path d='M40 30l28 20-28 20z' fill='white'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="إيلاف كيدز">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="ek-header">
@@ -25,7 +31,8 @@
 </header>
 <main class="ek-watch" id="watch"></main>
 <footer class="ek-foot">إيلاف كيدز 🎈 حكايات قبل النوم لأجمل إيلاف</footer>
-<script src="data.js?v=4"></script>
-<script src="watch.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="watch.js?v=5"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
 </body>
 </html>

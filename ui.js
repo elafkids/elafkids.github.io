@@ -1,0 +1,78 @@
+// Elaf Kids shared UI: storage helpers, theme toggle, collapsible sidebar
+const EK = {
+  likes: JSON.parse(localStorage.getItem('ek-likes') || '{}'),
+  hist: JSON.parse(localStorage.getItem('ek-history') || '{}'),
+  pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
+  viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
+  save(k) { localStorage.setItem(k, JSON.stringify(this[k])); },
+  views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
+  fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
+  relDate(iso) {
+    const d = (Date.now() - new Date(iso + 'T12:00:00')) / 864e5;
+    if (d < 1) return 'منذ ساعات';
+    if (d < 2) return 'منذ يوم';
+    if (d < 3) return 'منذ يومين';
+    if (d < 7) return 'منذ ' + Math.floor(d) + ' أيام';
+    if (d < 14) return 'منذ أسبوع';
+    if (d < 30) return 'منذ ' + Math.floor(d / 7) + ' أسابيع';
+    return 'منذ ' + Math.floor(d / 30) + ' شهر';
+  }
+};
+
+const EK_SVG = {
+  home: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
+  shorts: '<svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5.2 3.1 1-1.7-4.2-2.5z"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>'
+};
+
+(function () {
+  // ---- theme toggle ----
+  const tbtn = document.getElementById('themebtn');
+  function paintTheme() {
+    if (tbtn) tbtn.innerHTML = document.documentElement.dataset.theme === 'dark' ? EK_SVG.sun : EK_SVG.moon;
+  }
+  if (tbtn) {
+    tbtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('ek-theme', next);
+      paintTheme();
+    });
+  }
+  paintTheme();
+
+  // ---- sidebar ----
+  const page = document.body.dataset.page || '';
+  const sitem = (href, svg, label, on) =>
+    `<a class="ek-sitem${on ? ' on' : ''}" href="${href}">${svg}<span>${label}</span></a>`;
+  const cats = CATS.filter(c => c !== 'الكل')
+    .map(c => `<a class="ek-sitem" href="index.html?cat=${encodeURIComponent(c)}"><span class="si">${CAT_ICONS[c] || ''}</span><span>${c}</span></a>`).join('');
+  document.body.insertAdjacentHTML('beforeend',
+    '<div class="ek-scrim" id="ekscrim"></div>' +
+    '<aside class="ek-side" id="ekside">' +
+      sitem('index.html', EK_SVG.home, 'الرئيسية', page === 'index') +
+      sitem('shorts.html', EK_SVG.shorts, 'شورتس', page === 'shorts') +
+      '<div class="ek-sdiv"></div>' +
+      sitem('index.html?view=favs', EK_SVG.heart, 'المفضلة', false) +
+      sitem('index.html?view=history', EK_SVG.clock, 'السجل', false) +
+      '<div class="ek-sdiv"></div>' +
+      '<div class="ek-side-h">الأقسام</div>' + cats +
+    '</aside>');
+
+  const burger = document.getElementById('burger');
+  const scrim = document.getElementById('ekscrim');
+  function setSB(open) {
+    document.body.classList.toggle('sb-open', open);
+    localStorage.setItem('ek-sb', open ? 'open' : 'closed');
+  }
+  if (burger) burger.addEventListener('click', () => setSB(!document.body.classList.contains('sb-open')));
+  if (scrim) scrim.addEventListener('click', () => setSB(false));
+
+  // default: open on desktop (except the shorts page), closed on mobile
+  const pref = localStorage.getItem('ek-sb');
+  const isDesktop = matchMedia('(min-width:1000px)').matches;
+  if (page !== 'shorts' && (pref ? pref === 'open' : isDesktop)) document.body.classList.add('sb-open');
+})();

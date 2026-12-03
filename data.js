@@ -8,8 +8,11 @@ const VIDEOS = [
     short: "shorts/doctor-short.mp4",
     thumb: "thumbs/doctor.jpg",
     dur: "3:57",
-    cat: "تعليمي",
-    badge: "جديد"
+    cat: "قصص إيلاف",
+    badge: "جديد",
+    age: "٣-٦ سنوات",
+    views: 64,
+    published: "2026-12-03"
   },
   {
     id: "moon",
@@ -20,9 +23,11 @@ const VIDEOS = [
     thumb: "thumbs/moon.jpg",
     dur: "13:32",
     cat: "مغامرات",
-    badge: "جديد"
+    badge: "جديد",
+    age: "٣-٧ سنوات",
+    views: 112,
+    published: "2026-12-03"
   },
-
   {
     id: "magic-city",
     title: "إيلاف ومدينة الألعاب السحرية",
@@ -31,7 +36,10 @@ const VIDEOS = [
     short: "shorts/magic-city-short.mp4",
     thumb: "thumbs/magic-city.jpg",
     dur: "3:58",
-    cat: "مغامرات"
+    cat: "مغامرات",
+    age: "٣-٦ سنوات",
+    views: 38,
+    published: "2026-12-03"
   },
   {
     id: "rabbit",
@@ -41,7 +49,12 @@ const VIDEOS = [
     short: "shorts/rabbit-short.mp4",
     thumb: "thumbs/rabbit.jpg",
     dur: "3:40",
-    cat: "قصص قبل النوم"
-  },
+    cat: "قصص قبل النوم",
+    age: "٢-٥ سنوات",
+    views: 45,
+    published: "2026-12-03"
+  }
 ];
-const CATS = ["الكل", "قصص قبل النوم", "مغامرات", "تعليمي"];
+const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];
+const CAT_ICONS = {"الكل":"","قصص قبل النوم":"🌙","كارتون":"🎬","أغاني أطفال":"🎵","تعليم الحروف":"🔤","تعليم الأرقام":"🔢","قصص الأنبياء":"🕌","مغامرات":"🌍","رسم وتلوين":"🎨","علوم للأطفال":"🧪","عالم الحيوانات":"🦁","تعليم الإنجليزية":"🇬🇧","قصص إيلاف":"🌟"};
+const CHANNEL = { name: "إيلاف كيدز", avatar: "icon-192.png", tagline: "قصص وأغاني أطفال بالعربية" };

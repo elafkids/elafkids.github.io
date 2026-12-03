@@ -92,3 +92,5 @@ chipsEl.addEventListener('click', e => {
 q.addEventListener('input', render);
 paintChips();
 render();
+
+document.addEventListener('ek-catalog', () => { paintChips(); render(); });

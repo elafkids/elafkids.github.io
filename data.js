@@ -70,3 +70,7 @@ const LIVE = [
   { id: 'cocomelon', name: 'كوكوميلون', emoji: '🍉', desc: 'أغاني وكارتون إنجليزي بث مستمر', yt: 'THxaJkN8wf0', g: 'linear-gradient(135deg,#ffe9a8,#ffcf5c)', en: true },
   { id: 'bouncepatrol', name: 'باونس باترول', emoji: '🎤', desc: 'أغاني إنجليزي مرحة: ABC وأرقام', yt: 'mW0O8Vd60Wc', g: 'linear-gradient(135deg,#c8f0ff,#84d4f5)', en: true }
 ];
+
+// Supabase backend (Phase 4 - Elaf Kids Studio). Publishable key: safe in browser, RLS protects writes.
+const SUPA_URL = 'https://eidnwzchfbnyakhpeygb.supabase.co';
+const SUPA_KEY = 'sb_publishable_dJy7br4-peMCS4DvJuvQNg_Dm5YhrLE';

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الستوديو - إيلاف كيدز</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff5d73">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23ff5d73'/><path d='M40 30l28 20-28 20z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body data-page="studio">
+<header class="ek-header">
+  <button class="ek-iconbtn" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <a class="ek-logo" href="index.html">
+    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    <span>إيلاف <span class="t-kids">كيدز</span></span>
+  </a>
+  <button class="ek-iconbtn" id="themebtn" aria-label="الوضع الليلي" style="margin-inline-start:auto"></button>
+</header>
+<main class="ek-wrap">
+  <div class="st-card" id="loginbox" style="display:none">
+    <h1>🎬 ستوديو إيلاف كيدز</h1>
+    <div class="st-sub">لوحة التحكم لرفع وإدارة الفيديوهات — لصاحب القناة بس</div>
+    <div class="st-field"><label>الإيميل</label><input type="email" id="stEmail" autocomplete="username" placeholder="email@example.com"></div>
+    <div class="st-field"><label>الباسورد</label><input type="password" id="stPass" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="st-btn" id="stLogin">ادخل</button>
+    <div class="st-msg" id="stMsg"></div>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="st-card">
+      <h1>🎬 ستوديو إيلاف كيدز <button class="ek-pill" id="stLogout" style="float:left;font-size:.8rem">خروج</button></h1>
+      <div class="st-sub" id="stHello"></div>
+
+      <div class="st-field"><label>الفيديو (MP4)</label><input type="file" id="fVideo" accept="video/*"></div>
+      <div class="st-field"><label>العنوان</label><input type="text" id="fTitle" maxlength="80" placeholder="مثال: إيلاف والقمر المختفي"></div>
+      <div class="st-field"><label>القسم</label><select id="fCat"></select></div>
+      <div class="st-field"><label>الوصف</label><textarea id="fDesc" maxlength="300" placeholder="حدوتة عن..."></textarea></div>
+      <div class="st-field"><label>العمر المناسب</label><input type="text" id="fAge" value="3-8" maxlength="10"></div>
+      <div class="st-field"><label>ملصق (اختياري، مثال: جديد)</label><input type="text" id="fBadge" maxlength="12"></div>
+      <div class="st-field"><label>صورة الغلاف (اختياري — بتتعمل أوتوماتيك من الفيديو)</label><input type="file" id="fThumb" accept="image/*"></div>
+      <div class="st-field"><label>مقطع شورتس (اختياري، MP4 قصير)</label><input type="file" id="fShort" accept="video/*"></div>
+      <button class="st-btn" id="fPub">انشر الفيديو 🚀</button>
+      <div class="st-prog" id="fProgWrap"><div class="fill" id="fProg"></div></div>
+      <div class="st-msg" id="fMsg"></div>
+    </div>
+
+    <div class="st-card">
+      <h1>الفيديوهات المرفوعة 📼</h1>
+      <div id="stList"></div>
+    </div>
+  </div>
+</main>
+<script src="data.js?v=17"></script>
+<script src="ui.js?v=17"></script>
+<script src="studio.js?v=17"></script>
+</body>
+</html>

@@ -380,6 +380,7 @@ const EK_SVG = {
       sitem('shorts.html', EK_SVG.shorts, 'شورتس', page === 'shorts') +
       sitem('live.html', EK_SVG.tv, 'بث مباشر', page === 'live') +
       sitem('world.html', '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4.1 13H8v1a2 2 0 0 0 2 2h1zm6.9-2.5A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 2.9 12.8z"/></svg>', 'عالم إيلاف 🌍', page === 'world') +
+      sitem('bedtime.html', '<svg viewBox="0 0 24 24"><path d="M9 2a10 10 0 1 0 13 13A8 8 0 0 1 9 2z"/></svg>', 'وقت النوم 🌙', page === 'bed') +
       sitem('games.html', '<svg viewBox="0 0 24 24"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', 'الألعاب 🎮', page === 'games') +
       sitem('index.html?view=series', '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm2-4h12v2H6zm14 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-10 9v-6l5 3z"/></svg>', 'المسلسلات 🍿', false) +
       sitem('tv/', '<svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18z"/></svg>', 'وضع التلفزيون 📺', false) +
@@ -413,7 +414,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 78;
+var EK_BUILD = 79;
 (function(){
   function hardRefresh(){
     try{
@@ -476,3 +477,35 @@ var EK_BUILD = 78;
 })();
 
 ;(function(){ function go(){ if (typeof EK !== 'undefined') { EK.paintViews(); EK.loadViews(); setInterval(function(){ EK.paintViews(); }, 1500); } } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
+
+;(function(){
+  var K='ek-bed-end', en=false;
+  try{ en = localStorage.getItem('ek-lang')==='en'; }catch(e){}
+  function T(a,b){ return en?b:a; }
+  var dim, pill, tick;
+  function end(){ try{localStorage.getItem(K)}catch(e){} return +(localStorage.getItem(K)||0); }
+  function stopMedia(){ var m=document.querySelectorAll('video,audio'); for(var i=0;i<m.length;i++){ try{m[i].pause();}catch(e){} } }
+  function good(){
+    stopMedia();
+    var d=document.createElement('div'); d.id='ek-goodnight';
+    d.innerHTML='<div class="gn-moon">🌙</div><h2>'+T('تصبح على خير يا بطل','Good night, little star')+'</h2><p>'+T('وقت النوم خلص. أحلام سعيدة مع إيلاف.','Bedtime is over. Sweet dreams with Elaf.')+'</p><button id="gn-x">'+T('خروج','Close')+'</button>';
+    document.body.appendChild(d);
+    document.getElementById('gn-x').onclick=function(){ d.remove(); };
+    setInterval(stopMedia,2000);
+  }
+  function stop(){ try{localStorage.removeItem(K);}catch(e){} if(dim)dim.remove(); if(pill)pill.remove(); dim=pill=null; clearInterval(tick); }
+  window.EKBed={ start:function(min){ localStorage.setItem(K, String(Date.now()+min*60000)); run(); }, stop:stop, left:function(){ return Math.max(0,end()-Date.now()); } };
+  function run(){
+    var e=end(); if(!e) return;
+    if(e<=Date.now()){ stop(); return; }
+    if(!dim){
+      dim=document.createElement('div'); dim.id='ek-dim'; document.body.appendChild(dim);
+      pill=document.createElement('button'); pill.id='ek-bedpill'; document.body.appendChild(pill);
+      pill.onclick=function(){ location.href='bedtime.html'; };
+    }
+    clearInterval(tick);
+    function t(){ var l=end()-Date.now(); if(l<=0){ stop(); good(); return; } var m=Math.ceil(l/60000); pill.textContent='🌙 '+m+T(' د',' min'); }
+    t(); tick=setInterval(t,5000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();

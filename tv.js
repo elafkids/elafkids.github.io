@@ -380,6 +380,36 @@
     render();
     if (tvTok) pull(false).then(function(ch){ if (ch && !P) render(); });
   }
+
+  // Remote diagnostics: press 0 three times (or the yellow button) to show device info.
+  (function(){
+    var seq = 0, last = 0;
+    function info(){
+      var m = /Chrome\/([\d.]+)/.exec(navigator.userAgent) || [];
+      var sup = function(a, b){ try { return CSS.supports(a, b) ? 'yes' : 'no'; } catch(e){ return '?'; } };
+      var v = document.createElement('video');
+      var lines = [
+        'Elaf Kids TV  build ' + (window.EK_BUILD || '?'),
+        'Chromium ' + (m[1] || '?'),
+        'Screen ' + screen.width + 'x' + screen.height + '  window ' + innerWidth + 'x' + innerHeight + '  dpr ' + devicePixelRatio,
+        'aspect-ratio ' + sup('aspect-ratio', '1/1') + '  flex-gap ' + sup('gap', '1px') + '  inset ' + sup('inset', '0'),
+        'mp4/h264 ' + (v.canPlayType('video/mp4; codecs="avc1.42E01E,mp4a.40.2"') || 'no') + '  hls ' + (v.canPlayType('application/vnd.apple.mpegurl') || 'no'),
+        'online ' + navigator.onLine + '  webOS ' + (window.webOS ? 'api' : (window.PalmSystem ? 'palm' : 'none')),
+        'UA ' + navigator.userAgent
+      ];
+      var d = document.getElementById('tvdiag');
+      if (d) { d.remove(); return; }
+      d = document.createElement('pre'); d.id = 'tvdiag';
+      d.style.cssText = 'position:fixed;left:3%;right:3%;top:8%;z-index:99999;background:rgba(0,0,40,.94);color:#fff;font:26px/1.5 monospace;padding:28px;border-radius:16px;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left';
+      d.textContent = lines.join('\n') + '\n\n(press 0 three times or yellow to close)';
+      document.body.appendChild(d);
+    }
+    document.addEventListener('keydown', function(e){
+      var t = Date.now();
+      if (e.keyCode === 405) { info(); return; }
+      if (e.keyCode === 48 || e.keyCode === 96) { seq = (t - last < 1500) ? seq + 1 : 1; last = t; if (seq >= 3) { seq = 0; info(); } }
+    }, true);
+  })();
   document.addEventListener('ek-catalog', function(){ if (!booted) boot(); else if (!P && (cur.s === 'home' || cur.s === 'all' || cur.s === 'series')) render(); });
   setTimeout(boot, 3500);
   if (navigator.serviceWorker) addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function(){}); });

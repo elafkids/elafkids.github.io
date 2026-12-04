@@ -467,13 +467,13 @@ video::cue{font-family:inherit;font-size:1.15em;line-height:1.35;color:#fff;back
 @media(max-width:520px){.ek-ep-th{flex-basis:118px}.ek-shero-b h1{font-size:1.35rem}.ek-shero-b p{font-size:.82rem}}
 
 /* home hero carousel */
-.ek-hero{container-type:inline-size;position:relative;grid-column:1/-1;border-radius:20px;overflow:hidden;margin:0 0 22px;background:#1d1b4b;box-shadow:0 6px 22px rgba(0,0,0,.2)}
+.ek-hero{container-type:inline-size;position:relative;width:100%;border-radius:0;overflow:hidden;margin:0 0 6px;background:#1d1b4b}
 .ek-grid>.ek-hero{width:100%}
 .hs-track{display:grid}
-.hs-slide{grid-area:1/1;position:relative;opacity:0;pointer-events:none;transition:opacity .6s ease;aspect-ratio:16/9;max-height:62vh;width:100%}
+.hs-slide{grid-area:1/1;position:relative;opacity:0;pointer-events:none;transition:opacity .6s ease;aspect-ratio:16/9;width:100%}
 .hs-slide.on{opacity:1;pointer-events:auto;z-index:1}
 .hs-art,.hs-art img{position:absolute;inset:0;width:100%;height:100%}
-.hs-art img{object-fit:cover;object-position:center 30%;display:block}
+.hs-art img{object-fit:contain;object-position:center;display:block;background:#1d1b4b}
 .hs-txt{position:absolute;z-index:2;inset-inline-start:0;top:0;bottom:0;width:48%;padding:0 4% 0 4%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;color:#fff}
 .hs-txt.baked{justify-content:flex-end;padding-bottom:9%;background:linear-gradient(to top,rgba(20,10,60,.55),transparent 55%);width:100%;align-items:flex-start;padding-inline-start:4%}
 .hs-txt.baked .hs-line{max-width:46%}
@@ -491,7 +491,7 @@ video::cue{font-family:inherit;font-size:1.15em;line-height:1.35;color:#fff;back
 .hs-dots i.on{background:#ff4fa3;transform:scale(1.25)}
 .ek-hero.single .hs-arrow,.ek-hero.single .hs-dots{display:none}
 @container (max-width:700px){
-  .hs-slide{aspect-ratio:auto;max-height:none;display:flex;flex-direction:column}
+  .hs-slide{aspect-ratio:auto;display:flex;flex-direction:column}
   .hs-art{position:relative;inset:auto;aspect-ratio:16/9;flex:0 0 auto}
   .hs-txt,.hs-txt.baked{position:relative;width:auto;inset:auto;padding:14px 16px 28px;background:#1d1b4b;gap:8px}
   .hs-txt:not(.baked){background:#1d1b4b}

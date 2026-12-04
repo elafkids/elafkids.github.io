@@ -168,7 +168,8 @@ function initHero(){
 }
 function renderHome(list){
   const byPub = [...list].sort((a, b) => String(b.published).localeCompare(String(a.published)));
-  const parts = [heroHtml()];
+  const hb = document.getElementById('herobox'); if (hb) hb.innerHTML = heroHtml();
+  const parts = [];
   // أكمل المشاهدة: started but not finished (watch.js deletes pos when done)
   const cont = list
     .filter(v => EK.pos[v.id] && durSec(v) && EK.pos[v.id] / durSec(v) < 0.95)
@@ -258,6 +259,7 @@ function renderSeries(sid, sn){
 
 function render(){
   const term = q.value.trim();
+  { const hb = document.getElementById('herobox'); if (hb) hb.innerHTML = ''; clearInterval(heroTimer); }
   if (view === 'playlists') { renderPlaylists(); return; }
   if (view === 'channels') { renderChannels(); return; }
   if (view === 'series') { renderAllSeries(); return; }

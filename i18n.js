@@ -43,6 +43,7 @@
     'شغّل حكاية': 'Play a story',
     'وريني المسلسلات': 'Show me the series',
     'إيلاف كيدز - قصص أطفال قبل النوم': 'Elaf Kids - Bedtime Stories',
+    'إيلاف كيدز: قصص وفيديوهات تعليمية وألعاب للأطفال، آمنة وبدون إعلانات، بالصوت والصورة.': 'Elaf Kids: educational stories, videos and games for children. Safe, no ads, with sound and picture.',
     'ايلاف كيدز - قصص وفيديوهات تعليم للأطفال': 'Elaf Kids - Educational Stories & Videos for Kids',
     'شورتس - إيلاف كيدز': 'Shorts - Elaf Kids',
     'بث مباشر - إيلاف كيدز': 'Live - Elaf Kids',

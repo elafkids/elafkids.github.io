@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage: tools/transcode.sh videos/<id>.mp4   -> videos/<id>-720.mp4, -480.mp4, -360.mp4 (portrait, H.264/AAC, faststart)
+# Usage: tools/transcode.sh videos/<id>.mp4   -> videos/<id>.mp4 (the 720 top tier; the 1080 original is no longer kept), -480.mp4, -360.mp4 (portrait, H.264/AAC, faststart)
 # Also run tools/subs and seek sprite steps for each new video (see notes). The original file is the 1080p rendition.
 set -e
 f="$1"; base="${f%.mp4}"

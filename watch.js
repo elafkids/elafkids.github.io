@@ -256,7 +256,6 @@ function openReportSheet() {
 // Quality selector
 const QUALITIES = [
   { label: 'تلقائي', value: 'auto', hint: '' },
-  { label: '1080p', value: '1080', hint: 'HD' },
   { label: '720p', value: '720', hint: 'HD' },
   { label: '480p', value: '480', hint: '' },
   { label: '360p', value: '360', hint: '' }
@@ -528,17 +527,17 @@ var EKCC = (function(){
     ov.querySelectorAll('.ek-sheet-row').forEach(function(b){ b.addEventListener('click', function(){ ov.remove(); onPick(rows[+b.dataset.i]); }); });
   }
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
-  var QH = [1080, 720, 480, 360];
+  var QH = [720, 480, 360];
   var hasQ = /^videos\/[^\/]+\.mp4$/.test(v.src || '');
-  function srcFor(h){ return h === 1080 ? v.src : v.src.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
+  function srcFor(h){ return h === 720 ? v.src + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : v.src.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink;
     if (c.saveData) return 360;
     if (!d) return 720;
-    return d >= 4 ? 1080 : d >= 1.5 ? 720 : d >= 0.7 ? 480 : 360;
+    return d >= 1.5 ? 720 : d >= 0.7 ? 480 : 360;
   }
-  var qPref = localStorage.getItem('ek-q') || 'auto', curH = 1080;
-  function wantH(){ return qPref === 'auto' ? autoH() : (+qPref || 720); }
+  var qPref = localStorage.getItem('ek-q') || 'auto', curH = 0;
+  function wantH(){ return qPref === 'auto' ? autoH() : Math.min(+qPref || 720, 720); }
   function setH(h, keep){
     if (!hasQ || h === curH) return;
     var t = keep ? vid.currentTime : 0, was = !vid.paused, rate = vid.playbackRate;
@@ -550,7 +549,7 @@ var EKCC = (function(){
       if (was) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
     });
   }
-  if (hasQ) { var h0 = wantH(); if (h0 !== 1080) setH(h0, false); }
+  if (hasQ) { var h0 = wantH(); setH(h0, false); }
   // ---- English audio (AI voice) synced to the video ----
   var EN_AUDIO = EN_AUDIO_IDS, aud = null, aLang = localStorage.getItem('ek-al') || 'ar';
   function hasA(){ return !!EN_AUDIO[v.id]; }

@@ -125,8 +125,10 @@ pv.addEventListener('click', function(e){
     clearTimeout(tapT); tapT = 0;
     var v = VIDEOS[cur];
     if (v && !likes[v.id]) { document.querySelector('.like').click(); }
-    var hp = document.getElementById('heartpop');
-    hp.classList.remove('pop'); void hp.offsetWidth; hp.classList.add('pop');
+    var h = document.createElement('div'); h.className = 'ek-flyheart'; h.textContent = '\u2764\uFE0F';
+    h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+    h.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg'); h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    document.body.appendChild(h); setTimeout(function(){ h.remove(); }, 1000);
     return;
   }
   tapX = e.clientX; tapY = e.clientY; tapAt = now;

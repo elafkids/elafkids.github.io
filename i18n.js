@@ -82,7 +82,7 @@
     'قصص قد تعجبك': 'Stories You May Like',
     'قريباً! لسه بنحضّر حكايات جديدة': 'Coming soon! We are preparing new stories',
     'قريباً! لسه بنحضّر فيديوهات': 'Coming soon! We are preparing new videos',
-    'المزيد': 'More', 'جديد': 'New', 'مباشر': 'LIVE', 'بثوث تانية': 'Other Streams',
+    'المزيد': 'More', 'جديد': 'New', 'مباشر': 'LIVE', 'بثوث تانية': 'Other Streams', 'قناة مدرستنا': 'Madrasetna Channel', 'قناة وزارة التربية والتعليم الرسمية: دروس ومراجعات': 'Official Ministry of Education channel: lessons and revision', 'مدرستنا الثانوية': 'Madrasetna Secondary', 'قناة مدرستنا للمرحلة الثانوية (التعليم)': 'Madrasetna channel for secondary stage (Ministry of Education)', 'منصة البث المباشر - التعليم': 'Live Streaming Platform - Education', 'قناة منصة البث المباشر الرسمية لوزارة التربية والتعليم': 'Official live-streaming platform channel of the Ministry of Education', 'لو مفيش بث شغال دلوقتي، البث بيبدأ في مواعيد الحصص.': 'If nothing is live now, broadcasts run during lesson times.', 'شاهد آخر الدروس ▶': 'Watch latest lessons ▶',
     'كل البثوث': 'All Streams', 'اختار قناة واتفرج': 'Pick a channel and watch',
     'بث مباشر من قناة': 'Live from channel',
     'قنوات أطفال عربية مفيدة شغالة دلوقتي': 'Useful Arabic kids channels live now',

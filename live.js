@@ -28,8 +28,9 @@ if (!cur) {
   wrap.innerHTML = `
     <a class="ek-lback" href="live.html">→ كل البثوث</a>
     <div class="ek-lplayer">
-      <iframe src="https://www.youtube.com/embed/${cur.yt}?autoplay=1&rel=0" title="${cur.name} - بث مباشر" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="lframe" src="${cur.ch ? 'https://www.youtube.com/embed/live_stream?channel=' + cur.ch + '&autoplay=1&rel=0' : 'https://www.youtube.com/embed/' + cur.yt + '?autoplay=1&rel=0'}" title="${cur.name} - بث مباشر" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
+    ${cur.ch ? `<div class="ek-lnote">لو مفيش بث شغال دلوقتي، البث بيبدأ في مواعيد الحصص. <a class="ek-lalt" href="#" id="lalt">شاهد آخر الدروس ▶</a></div>` : ''}
     <div class="ek-lhead">
       <span class="ek-lava" style="background:${cur.g}">${cur.emoji}</span>
       <div>
@@ -40,3 +41,5 @@ if (!cur) {
     <h2 class="ek-lh2">بثوث تانية 📺</h2>
     <div class="ek-grid ek-lgrid small">${others.map(lcard).join('')}</div>`;
 }
+
+(function(){var a=document.getElementById('lalt');if(a&&cur&&cur.ch){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('lframe').src='https://www.youtube.com/embed?listType=playlist&list=UU'+cur.ch.slice(2)+'&autoplay=1&rel=0';a.style.display='none';});}})();

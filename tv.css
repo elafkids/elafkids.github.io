@@ -103,3 +103,49 @@ body[data-page=tv] .ek-side,body[data-page=tv] .ek-scrim,body[data-page=tv] .ek-
 .tv-bd i.on{background:#fff}
 .tv-top.ov{position:absolute;top:0;left:0;right:0;z-index:6;background:linear-gradient(rgba(10,15,60,.85),rgba(10,15,60,0))}
 .tv-bt{padding-top:7rem}
+
+/* ---------- Elaf Kids Screen Protection ---------- */
+body[data-page=tv] #tv{background:none;z-index:1}
+#tvbg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;background:#101a5c}
+#tvbg .l{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 4s}
+#tvbg .l.on{opacity:1}
+.tv-top{transform:translate(var(--dx,0px),var(--dy,0px));transition:transform 1.5s}
+#tvnight{position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;pointer-events:none;background:rgba(50,22,0,.32);opacity:0;transition:opacity 1.5s}
+#tvnight.on{opacity:1}
+body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
+#tvss,#tvblack,#tvlock,#prpad{position:fixed;top:0;right:0;bottom:0;left:0;display:none;overflow:hidden}
+#tvss{z-index:60;background:#0a0f3c}
+#tvss.on{display:block}
+#tvss .sl{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 6s}
+#tvss .sl.on{opacity:1}
+#tvss .st{position:absolute;font-size:4.4rem;opacity:.85;animation:ekfloat 14s linear infinite}
+#tvss .s1{left:8%;top:100%}#tvss .s2{left:24%;top:100%;animation-duration:18s;animation-delay:-4s}#tvss .s3{left:40%;top:100%;animation-duration:11s;animation-delay:-7s}
+#tvss .s4{left:56%;top:100%;animation-duration:20s;animation-delay:-2s}#tvss .s5{left:70%;top:100%;animation-duration:16s;animation-delay:-9s}#tvss .s6{left:84%;top:100%;animation-duration:12s;animation-delay:-5s}
+#tvss .s7{left:92%;top:100%;animation-duration:22s;animation-delay:-12s}#tvss .s8{left:14%;top:100%;animation-duration:25s;animation-delay:-15s}
+@keyframes ekfloat{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-125vh) rotate(40deg)}}
+#tvss .sbub{position:absolute;left:0;top:0;display:flex;align-items:center;font-weight:800;font-size:3rem;color:#fff;animation:ekroam 90s linear infinite alternate}
+#tvss .sbub i{width:4.4rem;height:4.4rem;border-radius:1.2rem;background:#ff5d73;margin-left:1rem}
+#tvss .sbub em{font-style:normal;color:#ff9ab5}
+@keyframes ekroam{0%{transform:translate(8vw,10vh)}25%{transform:translate(60vw,60vh)}50%{transform:translate(20vw,75vh)}75%{transform:translate(65vw,15vh)}100%{transform:translate(35vw,40vh)}}
+#tvblack{z-index:70;background:#000}
+#tvblack.on{display:block}
+#tvblack .bm{position:absolute;top:45%;left:0;right:0;text-align:center;font-size:3rem;font-weight:800;color:#fff;animation:ekfade 7s forwards}
+@keyframes ekfade{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#tvlock{z-index:80;background:#101a5c}
+#tvlock.on{display:block}
+.lbox{position:absolute;top:50%;left:50%;width:70%;margin-left:-35%;transform:translateY(-50%);text-align:center}
+.lbox .lm{font-size:7rem}.lbox h1{font-size:3.4rem;margin:.4rem 0}.lbox p{font-size:1.8rem;opacity:.9;margin:0 0 2rem}
+#prpad{z-index:90;background:rgba(5,8,40,.94)}
+#prpad.on{display:block}
+.pbox{position:absolute;top:50%;left:50%;width:32rem;margin-left:-16rem;transform:translateY(-50%);text-align:center;direction:rtl}
+.pbox h2{margin:0 0 .4rem;font-size:2.4rem}.pbox p{margin:0 0 .8rem;font-size:1.4rem;opacity:.9}
+.pval{font-size:2.6rem;font-weight:800;letter-spacing:.3rem;height:3.6rem;margin-bottom:.8rem;direction:ltr}
+.pgrid{display:flex;flex-wrap:wrap;direction:ltr}
+.pgrid .pk{width:9.4rem;margin:.3rem;text-align:center;font-size:2rem;box-sizing:border-box}
+.pbox>.pk{margin-top:.6rem;display:inline-block}
+.tv-prot{padding:1rem .6rem 3rem}
+.tv-prot h1{font-size:2.6rem;margin:.6rem 0 1rem}
+.tv-prot .pr{margin-bottom:1.3rem}
+.tv-prot h3{font-size:1.6rem;margin:0 0 .6rem}.tv-prot h3 small{opacity:.8;font-size:1.2rem}
+.tv-prot .tv-btns>*{margin-inline-end:1rem}
+.tv-prot .pn{font-size:1.2rem;opacity:.75}

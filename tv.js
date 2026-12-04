@@ -45,7 +45,7 @@
   function top(tab){
     var t = function(k, label){ return '<div class="tvf tv-tab' + (tab === k ? ' cur' : '') + '" data-key="t:' + k + '" data-act="nav" data-id="' + k + '">' + label + '</div>'; };
     return '<div class="tv-top' + (tab === 'home' ? ' ov' : '') + '"><div class="tv-logo"><i></i><span>إيلاف <em>كيدز</em></span></div>' +
-      t('home', 'الرئيسية') + t('series', 'المسلسلات') + t('all', 'كل الحكايات') + t('pair', tvTok ? 'حسابي' : 'تسجيل الدخول') + '</div>';
+      t('home', 'الرئيسية') + t('series', 'المسلسلات') + t('all', 'كل الحكايات') + t('prot', '🛡️ الحماية') + t('pair', tvTok ? 'حسابي' : 'تسجيل الدخول') + '</div>';
   }
 
   // ---------- screens ----------
@@ -167,7 +167,7 @@
   // ---------- navigation ----------
   var banT = 0;
   function render(){
-    var h = cur.s === 'series' ? seriesList() : cur.s === 'all' ? allList() : cur.s === 'sp' ? seriesPage(cur.a.id, cur.a.n) : cur.s === 'pair' ? pairPage() : home();
+    var h = cur.s === 'series' ? seriesList() : cur.s === 'all' ? allList() : cur.s === 'sp' ? seriesPage(cur.a.id, cur.a.n) : cur.s === 'pair' ? pairPage() : cur.s === 'prot' ? top('prot') + '<div class="tv-main" id="tvmain">' + (window.EKProt ? EKProt.page() : '') + '</div>' : home();
     root.innerHTML = '<div class="tvs">' + h + '</div>';
     clearInterval(banT); var bn = $('#tvban'); if (bn && bn.querySelectorAll('.tv-bs').length > 1) { banT = setInterval(function(){ if (playerOpen() || document.hidden) return; var ss = bn.querySelectorAll('.tv-bs'), dd = bn.querySelectorAll('.tv-bd i'), k = 0, j; for (j = 0; j < ss.length; j++) if (ss[j].classList.contains('on')) k = j; var nx = (k + 1) % ss.length; for (j = 0; j < ss.length; j++) { ss[j].classList.toggle('on', j === nx); dd[j].classList.toggle('on', j === nx); } }, 6000); }
     if (cur.s === 'pair' && !tvTok) startPair(); else stopPair();
@@ -226,13 +226,14 @@
     if (a === 'play') openPlayer(id);
     else if (a === 'series') go('sp', { id: id });
     else if (a === 'season') go('sp', { id: id, n: +el.getAttribute('data-n') }, true);
-    else if (a === 'nav') { stack = []; if (id === 'home') cur = { s: 'home', a: {} }; else if (id === 'series') cur = { s: 'series', a: {} }; else if (id === 'all') cur = { s: 'all', a: {} }; else cur = { s: 'pair', a: {} }; render(); }
+    else if (a === 'nav') { stack = []; if (id === 'home') cur = { s: 'home', a: {} }; else if (id === 'series') cur = { s: 'series', a: {} }; else if (id === 'all') cur = { s: 'all', a: {} }; else if (id === 'prot') cur = { s: 'prot', a: {} }; else cur = { s: 'pair', a: {} }; render(); }
     else if (a === 'skip') { localStorage.setItem('ek-tv-skip', '1'); stack = []; cur = { s: 'home', a: {} }; render(); }
     else if (a === 'unlink') {
       rpc('tv_unlink', { p_token: tvTok }).catch(function(){});
       tvTok = ''; tvMail = ''; localStorage.removeItem('ek-tvtok'); localStorage.removeItem('ek-tvmail'); toast('اتفصل الحساب');
       cur = { s: 'pair', a: {} }; render();
     }
+    else if (a.indexOf('pr-') === 0) { if (window.EKProt) EKProt.act(el); }
     else if (a === 'p-play') { togglePlay(); showOv(); }
     else if (a === 'p-prev') stepEp(-1);
     else if (a === 'p-next') stepEp(1);
@@ -296,7 +297,7 @@
   }
   function showOv(keep){
     var ov = $('#tvov'); if (!ov) return; ov.classList.add('show'); clearTimeout(P && P.hideT);
-    if (P && !keep) P.hideT = setTimeout(function(){ if (P && !P.vid.paused) ov.classList.remove('show'); }, 4500);
+    if (P && !keep) P.hideT = setTimeout(function(){ if (P && !P.vid.paused) ov.classList.remove('show'); }, 5000);
   }
   function ovShown(){ var ov = $('#tvov'); return ov && ov.classList.contains('show'); }
   function togglePlay(){ if (!P) return; if (P.vid.paused) { var p = P.vid.play(); if (p && p.catch) p.catch(function(){}); } else P.vid.pause(); }
@@ -379,6 +380,8 @@
   document.addEventListener('click', function(e){ var el = e.target.closest('#tvplayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
   root.addEventListener('mouseover', function(e){ var el = e.target.closest('.tvf'); if (el && !el.classList.contains('on')) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
   try { if (window.tizen && tizen.tvinputdevice) ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'].forEach(function(k){ try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); } catch (e) {}
+
+  window.EKTV = { render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P; }, closePlayer: function(){ closePlayer(); } };
 
   // ---------- boot ----------
   var booted = false;

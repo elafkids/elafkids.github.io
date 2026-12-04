@@ -425,6 +425,66 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "cc-llama",
+    title: "اللاما والطريق",
+    desc: "لاما فضولية على الطريق، ومغامرة مضحكة من غير كلام.",
+    src: "videos/cc-llama.mp4",
+    short: "videos/cc-llama.mp4",
+    thumb: "thumbs/cc-llama.jpg",
+    dur: "1:14",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Pablo Vazquez, Beorn Leonard, Francesco Siddi (Blender Foundation)", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv" }
+  },
+  {
+    id: "cc-llamigos",
+    title: "اللاما والبطريق",
+    desc: "اللاما كورو والبطريق أوتي في الثلج، ومغامرة مضحكة من غير كلام.",
+    src: "videos/cc-llamigos.mp4",
+    short: "videos/cc-llamigos.mp4",
+    thumb: "thumbs/cc-llamigos.jpg",
+    dur: "2:10",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٤-٨ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Blender Foundation", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm" }
+  },
+  {
+    id: "cc-wingit",
+    title: "القط الطيار",
+    desc: "قط شاطر وكلب كبير في صاروخ صغير، مغامرة مضحكة من غير كلام.",
+    src: "videos/cc-wingit.mp4",
+    short: "videos/cc-wingit.mp4",
+    thumb: "thumbs/cc-wingit.jpg",
+    dur: "3:00",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٤-٨ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Blender Studio", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", src: "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm" }
+  },
+  {
+    id: "cc-foxtale",
+    title: "الثعلب المغرور",
+    desc: "ثعلب مغرور بذيله بيسخر من الباقيين وبيقع في مشكلة. من غير كلام.",
+    src: "videos/cc-foxtale.mp4",
+    short: "videos/cc-foxtale.mp4",
+    thumb: "thumbs/cc-foxtale.jpg",
+    dur: "2:09",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٤-٨ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Doosun Shin", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Tale_-_Official_(2015).webm" }
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

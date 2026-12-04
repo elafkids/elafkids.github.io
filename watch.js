@@ -58,7 +58,7 @@ document.getElementById('watch').innerHTML = `
       <button class="ek-pill" id="qualitybtn">⚙️<span id="qualitylb">الجودة تلقائي</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
     </div>
-    <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}</div>
+    <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}${v.credit ? '<br><br><small style="opacity:.75">🎬 صانع الفيلم: ' + v.credit.by + ' · الترخيص: <a href="' + v.credit.licUrl + '" target="_blank" rel="noopener">' + v.credit.lic + '</a> · <a href="' + v.credit.src + '" target="_blank" rel="noopener">المصدر (Wikimedia Commons)</a></small>' : ''}</div>
     <section class="ek-comments" id="comments">
       <h2 class="ek-ctitle">💬 التعليقات <span id="ccount"></span></h2>
       <div class="ek-cform">

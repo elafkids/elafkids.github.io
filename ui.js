@@ -33,6 +33,98 @@ const EK = {
   }
 };
 
+
+// Tap sounds for interactive elements - kid-friendly audio feedback
+const EK_SOUNDS = {
+  ctx: null,
+  enabled: localStorage.getItem('ek-sounds') !== 'off',
+  
+  init() {
+    if (this.ctx) return;
+    try {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) { /* audio not supported */ }
+  },
+  
+  pop() {
+    if (!this.enabled || !this.ctx) return;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g); g.connect(this.ctx.destination);
+    o.frequency.setValueAtTime(800, this.ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.1);
+    g.gain.setValueAtTime(0.3, this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.15);
+    o.start(); o.stop(this.ctx.currentTime + 0.15);
+  },
+  
+  ding() {
+    if (!this.enabled || !this.ctx) return;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g); g.connect(this.ctx.destination);
+    o.frequency.setValueAtTime(1200, this.ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.2);
+    g.gain.setValueAtTime(0.2, this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
+    o.start(); o.stop(this.ctx.currentTime + 0.25);
+  },
+  
+  whoosh() {
+    if (!this.enabled || !this.ctx) return;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g); g.connect(this.ctx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(300, this.ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(600, this.ctx.currentTime + 0.1);
+    g.gain.setValueAtTime(0.15, this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+    o.start(); o.stop(this.ctx.currentTime + 0.12);
+  },
+  
+  chime() {
+    if (!this.enabled || !this.ctx) return;
+    const notes = [523, 659, 784];
+    notes.forEach((freq, i) => {
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.connect(g); g.connect(this.ctx.destination);
+      o.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.08);
+      g.gain.setValueAtTime(0.15, this.ctx.currentTime + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + i * 0.08 + 0.2);
+      o.start(this.ctx.currentTime + i * 0.08);
+      o.stop(this.ctx.currentTime + i * 0.08 + 0.2);
+    });
+  },
+  
+  toggle() {
+    this.enabled = !this.enabled;
+    localStorage.setItem('ek-sounds', this.enabled ? 'on' : 'off');
+    return this.enabled;
+  }
+};
+
+document.addEventListener('click', function initAudio() {
+  EK_SOUNDS.init();
+  document.removeEventListener('click', initAudio);
+}, { once: true });
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('a, button, .ek-card, .ek-nitem, .ek-sitem, .bn-item, .ek-pill, [role="button"]');
+  if (!t) return;
+  
+  if (t.id === 'likebtn' || t.id === 'laterbtn' || t.classList.contains('liked')) {
+    EK_SOUNDS.chime();
+  } else if (t.classList.contains('ek-sitem') || t.classList.contains('bn-item')) {
+    EK_SOUNDS.whoosh();
+  } else if (t.tagName === 'A' && t.href) {
+    EK_SOUNDS.whoosh();
+  } else {
+    EK_SOUNDS.pop();
+  }
+}, true);
+
 const EK_SVG = {
   home: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
   shorts: '<svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74z"/></svg>',

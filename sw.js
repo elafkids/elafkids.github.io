@@ -1,6 +1,6 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v23';
+const CACHE = 'elafkids-shell-v24';
 const SHELL = [
   './', './index.html', './watch.html', './shorts.html', './live.html',
   './style.css', './studio.html', './studio.js', './catalog.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './ui.js', './i18n.js',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   if (/\.(mp4|webm|mov|jpg|jpeg|png|webp)$/i.test(url.pathname)) return; // media: network only
   // network-first: always prefer fresh content, fall back to cache when offline
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-cache' }).then((res) => {
       if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));

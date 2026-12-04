@@ -125,6 +125,8 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 @keyframes ekfloat{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-125vh) rotate(40deg)}}
 #tvss .sbub{position:absolute;left:0;top:0;display:flex;align-items:center;font-weight:800;font-size:3rem;color:#fff;animation:ekroam 90s linear infinite alternate}
 #tvss .sbub i{width:4.4rem;height:4.4rem;border-radius:1.2rem;background:#ff5d73;margin-left:1rem}
+#tvss .sbub i{position:relative}
+#tvss .sbub i:after{content:"";position:absolute;top:1.1rem;left:1.6rem;border-left:1.3rem solid #fff;border-top:1.1rem solid transparent;border-bottom:1.1rem solid transparent}
 #tvss .sbub em{font-style:normal;color:#ff9ab5}
 @keyframes ekroam{0%{transform:translate(8vw,10vh)}25%{transform:translate(60vw,60vh)}50%{transform:translate(20vw,75vh)}75%{transform:translate(65vw,15vh)}100%{transform:translate(35vw,40vh)}}
 #tvblack{z-index:70;background:#000}
@@ -137,7 +139,7 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 .lbox .lm{font-size:7rem}.lbox h1{font-size:3.4rem;margin:.4rem 0}.lbox p{font-size:1.8rem;opacity:.9;margin:0 0 2rem}
 #prpad{z-index:90;background:rgba(5,8,40,.94)}
 #prpad.on{display:block}
-.pbox{position:absolute;top:50%;left:50%;width:32rem;margin-left:-16rem;transform:translateY(-50%);text-align:center;direction:rtl}
+.pbox{position:absolute;top:50%;left:50%;width:32rem;margin-left:-16rem;transform:translateY(-50%);text-align:center;direction:ltr}
 .pbox h2{margin:0 0 .4rem;font-size:2.4rem}.pbox p{margin:0 0 .8rem;font-size:1.4rem;opacity:.9}
 .pval{font-size:2.6rem;font-weight:800;letter-spacing:.3rem;height:3.6rem;margin-bottom:.8rem;direction:ltr}
 .pgrid{display:flex;flex-wrap:wrap;direction:ltr}

@@ -110,7 +110,7 @@
     setMode('lock');
   }
   function sleepEnded(){
-    S.sleepEnd = 0; save(); warned = false;
+    S.sleepEnd = 0; S.sleepMin = 0; save(); warned = false;
     var P = T().player && T().player(); if (P && T().closePlayer) T().closePlayer();
     showBlack('تصبح على خير يا إيلاف 🌙');
   }
@@ -124,7 +124,7 @@
   var mins = function(v){ return +v ? v + ' د' : 'إيقاف'; };
   function page(){
     var rem = remaining(), sl = S.sleepEnd ? Math.max(1, rem) : 0;
-    var sleepCur = S.sleepEnd ? 'x' : 0;
+    var sleepCur = S.sleepEnd ? (S.sleepMin || 0) : 0;
     return '<div class="tv-prot"><h1>🛡️ حماية الشاشة</h1>' +
       '<div class="pr"><h3>⏰ مؤقت النوم' + (S.sleepEnd ? ' <small>(فاضل ' + sl + ' دقيقة)</small>' : '') + '</h3><div class="tv-btns">' + opts('sleep', [0, 30, 60, 90, 120], sleepCur, mins) + '</div></div>' +
       '<div class="pr"><h3>🔒 إيقاف تلقائي بعد مدة مشاهدة (لولي الأمر)</h3><div class="tv-btns">' + opts('limit', [0, 30, 60, 90, 120], S.limitMin, mins) + '</div></div>' +
@@ -135,7 +135,7 @@
   function act(elm){
     var a = elm.getAttribute('data-act'), v = elm.getAttribute('data-v'), T_ = T();
     if (a === 'pr-sleep') {
-      S.sleepEnd = +v ? Date.now() + (+v) * 60000 : 0; warned = false; save();
+      S.sleepEnd = +v ? Date.now() + (+v) * 60000 : 0; S.sleepMin = +v; warned = false; save();
       if (T_.toast) T_.toast(+v ? 'مؤقت النوم: ' + v + ' دقيقة' : 'اتلغى مؤقت النوم');
     } else if (a === 'pr-night') { S.night = v; save(); applyNight(); }
     else if (a === 'pr-black') { S.blackMin = +v; save(); }

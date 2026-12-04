@@ -68,3 +68,23 @@ body[data-page=tv] .ek-side,body[data-page=tv] .ek-scrim,body[data-page=tv] .ek-
 #tvtoast span{display:inline-block;background:rgba(0,0,0,.8);padding:.7rem 2rem;border-radius:99px;font-size:1.6rem;opacity:0;transition:opacity .25s}
 #tvtoast span.show{opacity:1}
 #pblock{z-index:100}
+/* webOS 6 (Chromium 79) fallbacks: no inset, flex gap or aspect-ratio */
+@supports not (aspect-ratio:1/1){
+  #tv,.tvs,#tvplayer,.tv-ov,#tvplayer video,.tv-hero>img,.tv-hero:after{top:0;right:0;bottom:0;left:0}
+  .tv-hero-b{right:2.4rem}
+  .tv-card .b{right:.6rem}
+  .tv-next{left:3.2rem}
+  .tv-card .im{height:0;padding-top:136.6%}
+  .tv-card.wide .im{padding-top:56.25%}
+  .tv-card .im img{position:absolute;top:0;left:0}
+  .tv-top,.tv-logo,.tv-btns,.tv-rail,.tv-seasons,.tv-pair,.tv-cb,.tv-hero-b,.tv-next{gap:0}
+  .tv-top>*+*{margin-inline-start:1.6rem}
+  .tv-logo>*+*{margin-inline-start:.8rem}
+  .tv-btns>*+*{margin-inline-start:1rem}
+  .tv-rail>*+*{margin-inline-start:1.3rem}
+  .tv-seasons>*+*{margin-inline-start:1rem}
+  .tv-pair>*+*{margin-inline-start:5rem}
+  .tv-cb>*+*{margin-inline-start:1.2rem}
+  .tv-hero-b>*+*{margin-top:.8rem}
+  .tv-next>*+*{margin-top:1rem}
+}

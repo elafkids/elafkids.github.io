@@ -574,7 +574,7 @@ a.gm-card:focus,a.gm-card:hover{outline:3px solid var(--ek-purple)}
 .pz-board.peek .pz-full{opacity:1}
 .cl-prompt{font-size:1.5rem;font-weight:800;text-align:center;margin:14px 0}
 .cl-opts{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;max-width:420px;margin:0 auto}
-.cl-opt{background:#fff;border:3px solid var(--ek-border);border-radius:22px;padding:16px;height:0;padding-bottom:calc(50% - 7px);position:relative;box-shadow:var(--ek-shadow)}
+.cl-opt{background:#fff;border:3px solid var(--ek-border);border-radius:22px;padding:16px;height:0;padding-bottom:100%;position:relative;box-shadow:var(--ek-shadow)}
 .cl-opt svg{position:absolute;top:14%;left:14%;width:72%;height:72%}
 .cl-opt:focus{outline:4px solid var(--ek-purple)}
 .cl-opt.ok{border-color:var(--ek-teal);background:#e8fbfb}

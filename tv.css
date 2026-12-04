@@ -1,6 +1,6 @@
 /* Elaf Kids TV mode: big-screen, remote-first */
 html{font-size:1.0417vw}
-body[data-page=tv]{margin:0;background:#101a5c;color:#fff;overflow:hidden;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;height:100vh;cursor:default}
+body[data-page=tv]{margin:0;background:#101a5c;color:#fff;overflow:hidden;font-family:'Cairo',system-ui,sans-serif;height:100vh;cursor:default}
 body[data-page=tv] .ek-side,body[data-page=tv] .ek-scrim,body[data-page=tv] .ek-barnav,body[data-page=tv] .ek-header{display:none!important}
 #tv{position:fixed;inset:0;background:radial-gradient(120% 90% at 80% 0%,#2f45d6 0%,#1b2a8f 45%,#0d1450 100%)}
 .tvs{position:absolute;inset:0;display:flex;flex-direction:column}

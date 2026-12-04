@@ -189,20 +189,6 @@ const VIDEOS = [
     published: "2026-12-05"
   },
   {
-    id: "song-morning",
-    title: "أغنية الصبح الحلو",
-    desc: "أغنية مرحة نبدأ بيها الصبح.",
-    src: "videos/song-morning.mp4",
-    short: "videos/song-morning.mp4",
-    thumb: "thumbs/song-morning.jpg",
-    dur: "1:12",
-    cat: "أغاني أطفال",
-    badge: "جديد",
-    age: "٣-٨ سنوات",
-    views: 0,
-    published: "2026-12-05"
-  },
-  {
     id: "song-cleanup",
     title: "أغنية الترتيب",
     desc: "أغنية بتعلمنا نرتب ألعابنا وأوضتنا.",

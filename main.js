@@ -181,10 +181,57 @@ function render(){
     list = list.filter(v => cat === 'الكل' || v.cat === cat);
     if (!term && cat !== 'الكل') emptyMsg = `قريباً! لسه بنحضّر فيديوهات ${cat} ${CAT_ICONS[cat] || ''}`;
   }
-  if (term) list = list.filter(v => v.title.includes(term) || v.desc.includes(term) || v.cat.includes(term));
+  if (term) { list = searchRank(list, term); if (!list.length) emptyMsg = 'مفيش نتيجة لـ "' + term.replace(/[<>&]/g, '') + '" 🔍 جرّب كلمة تانية'; }
   if (!view && cat === 'الكل' && !term) { renderHome(list); return; }
   grid.innerHTML = list.length ? list.map(card).join('') : `<div class="ek-empty">${emptyMsg}</div>`;
 }
+
+// ---------- search: Arabic-aware matching, ranked ----------
+function norm(s){
+  return String(s || '').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')   // tashkeel + tatweel
+    .replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function searchRank(list, term){
+  const words = norm(term).split(' ').filter(Boolean);
+  if (!words.length) return list;
+  const scored = [];
+  list.forEach(v => {
+    const t = norm(v.title), d = norm(v.desc), c = norm(v.cat), ch = norm((chanOf(v) || {}).name);
+    let score = 0, ok = true;
+    words.forEach(w => {
+      let s = 0;
+      if (t.split(' ').some(x => x.startsWith(w))) s = 10;
+      else if (t.includes(w)) s = 7;
+      else if (c.includes(w) || ch.includes(w)) s = 5;
+      else if (d.includes(w)) s = 3;
+      if (!s) ok = false; score += s;
+    });
+    if (ok) scored.push({ v, score });
+  });
+  return scored.sort((a, b) => b.score - a.score).map(x => x.v);
+}
+// suggestions dropdown under the search box
+(function(){
+  const box = document.createElement('div');
+  box.className = 'ek-sugg'; box.hidden = true;
+  q.parentNode.style.position = 'relative';
+  q.parentNode.appendChild(box);
+  function show(){
+    const term = q.value.trim();
+    if (!term) { box.hidden = true; return; }
+    const hits = searchRank(VIDEOS.filter(v => !EK.pAllowed || EK.pAllowed(v)), term).slice(0, 5);
+    box.innerHTML = hits.length
+      ? hits.map(v => `<a class="ek-sg" href="watch.html?v=${v.id}"><img src="${v.thumb}" alt=""><span><b>${v.title}</b><small>${v.cat} · ${v.dur}</small></span></a>`).join('')
+      : '<div class="ek-sg-none">مفيش نتيجة 🔍</div>';
+    box.hidden = false;
+  }
+  q.addEventListener('input', show);
+  q.addEventListener('focus', show);
+  document.addEventListener('click', e => { if (!q.parentNode.contains(e.target)) box.hidden = true; });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') box.hidden = true; if (e.key === 'Escape') box.hidden = true; });
+})();
 function paintChips(){
   chipsEl.innerHTML = CATS.map(c =>
     `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>`

@@ -388,3 +388,12 @@ body[data-page="index"] .ek-grid > .ek-card .ek-thumb > img.ek-pimg{filter:none;
 
 video::cue{font-family:inherit;font-size:1.15em;line-height:1.35;color:#fff;background:rgba(0,0,0,.72)}
 #ccbtn svg{width:18px;height:18px;fill:currentColor}
+
+.ek-sugg{position:absolute;top:calc(100% + 6px);inset-inline:0;background:var(--ek-card);border:1px solid var(--ek-border);border-radius:16px;box-shadow:var(--ek-shadow);z-index:70;overflow:hidden}
+.ek-sugg[hidden]{display:none}
+.ek-sg{display:flex;align-items:center;gap:10px;padding:8px 12px;color:var(--ek-text);text-decoration:none}
+.ek-sg:hover{background:var(--ek-bg)}
+.ek-sg img{width:34px;height:60px;object-fit:cover;border-radius:8px;flex:none}
+.ek-sg b{display:block;font-size:.92rem}
+.ek-sg small{color:var(--ek-muted);font-size:.78rem}
+.ek-sg-none{padding:14px;text-align:center;color:var(--ek-muted)}

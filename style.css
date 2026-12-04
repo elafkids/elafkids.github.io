@@ -315,3 +315,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ek-abtn:hover{background:var(--ek-bg)}
 .ek-abtn.on{color:var(--ek-red)}
 .ek-abtn svg{width:24px;height:24px;fill:currentColor}
+
+/* Language toggle button */
+.ek-langbtn{font-weight:800;font-size:.85rem;min-width:44px}

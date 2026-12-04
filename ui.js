@@ -125,6 +125,105 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 
+
+// Language system - Arabic default, English opt-in
+const EK_I18N = {
+  lang: localStorage.getItem('ek-lang') || 'ar',
+  
+  t: {
+    ar: {
+      home: 'الرئيسية',
+      shorts: 'شورتس',
+      live: 'بث مباشر',
+      channels: 'القنوات',
+      parental: 'الرقابة الأبوية',
+      account: 'حسابي',
+      studio: 'الستوديو',
+      favorites: 'المفضلة',
+      history: 'السجل',
+      watchLater: 'المشاهدة لاحقاً',
+      playlists: 'قوائم التشغيل',
+      categories: 'الأقسام',
+      search: 'دوّر على حدوتة...',
+      like: 'حبيتها',
+      liked: 'في المفضلة',
+      save: 'شوفها بعدين',
+      saved: 'محفوظة',
+      share: 'شير',
+      speed: 'السرعة',
+      quality: 'الجودة',
+      autoplay: 'التشغيل التلقائي',
+      backHome: '→ رجوع للرئيسية',
+      moreStories: 'حكايات تانية',
+      views: 'مشاهدة',
+      ageGroup: 'الفئة العمرية',
+      addToPlaylist: 'أضف لقايمة',
+      newPlaylist: 'قايمة جديدة...',
+      videoQuality: 'جودة الفيديو ⚙️',
+      auto: 'تلقائي',
+      moreOptions: 'خيارات إضافية ⋮',
+      shareVideo: 'شير الفيديو',
+      reportVideo: 'إبلاغ عن الفيديو',
+      comments: 'التعليقات قريبًا! 💬',
+      thankYou: 'شكرًا! هنراجع الفيديو ده. 🙏'
+    },
+    en: {
+      home: 'Home',
+      shorts: 'Shorts',
+      live: 'Live',
+      channels: 'Channels',
+      parental: 'Parental Controls',
+      account: 'My Account',
+      studio: 'Studio',
+      favorites: 'Favorites',
+      history: 'History',
+      watchLater: 'Watch Later',
+      playlists: 'Playlists',
+      categories: 'Categories',
+      search: 'Search for a story...',
+      like: 'Like',
+      liked: 'Liked',
+      save: 'Watch Later',
+      saved: 'Saved',
+      share: 'Share',
+      speed: 'Speed',
+      quality: 'Quality',
+      autoplay: 'Autoplay',
+      backHome: '→ Back to Home',
+      moreStories: 'More Stories',
+      views: 'views',
+      ageGroup: 'Age Group',
+      addToPlaylist: 'Add to Playlist',
+      newPlaylist: 'New playlist...',
+      videoQuality: 'Video Quality ⚙️',
+      auto: 'Auto',
+      moreOptions: 'More Options ⋮',
+      shareVideo: 'Share Video',
+      reportVideo: 'Report Video',
+      comments: 'Comments coming soon! 💬',
+      thankYou: 'Thank you! We will review this video. 🙏'
+    }
+  },
+  
+  get(key) {
+    return this.t[this.lang][key] || this.t.ar[key] || key;
+  },
+  
+  toggle() {
+    this.lang = this.lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('ek-lang', this.lang);
+    location.reload();
+  },
+  
+  isRTL() {
+    return this.lang === 'ar';
+  }
+};
+
+// Apply language on page load
+document.documentElement.lang = EK_I18N.lang;
+document.documentElement.dir = EK_I18N.isRTL() ? 'rtl' : 'ltr';
+
 const EK_SVG = {
   home: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
   shorts: '<svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74z"/></svg>',
@@ -150,6 +249,13 @@ const EK_SVG = {
     });
   }
   paintTheme();
+
+  // ---- language toggle ----
+  const langBtn = document.getElementById('langbtn');
+  if (langBtn) {
+    langBtn.textContent = EK_I18N.lang === 'ar' ? 'EN' : 'عربي';
+    langBtn.addEventListener('click', () => EK_I18N.toggle());
+  }
 
   // ---- sidebar ----
   const page = document.body.dataset.page || '';

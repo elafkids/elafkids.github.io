@@ -5,6 +5,11 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'جري إيلاف - إيلاف كيدز': 'Elaf Run - Elaf Kids', 'لعبة جري ممتعة: إيلاف بتجري وتجمع النجوم وتبعد عن العقبات.': 'A fun running game: Elaf runs, collects stars and dodges obstacles.',
+    '🏃‍♀️ جري إيلاف': '🏃‍♀️ Elaf Run', 'جري إيلاف': 'Elaf Run', 'المسافة:': 'Distance:', 'نجوم ⭐:': 'Stars ⭐:', 'يلا نجري! 🏃‍♀️': "Let's run! 🏃‍♀️",
+    'اسحب يمين وشمال لتغيير المسار، لفوق للنط، ولتحت للانزلاق. اجمع النجوم وابعد عن العقبات!': 'Swipe left or right to change lane, up to jump, down to slide. Collect stars and dodge obstacles!',
+    '⌨️ الأسهم والمسافة': '⌨️ Arrow keys and space', 'يلا نلعب': "Let's play", 'أوبس! 😅': 'Oops! 😅', 'حاول تاني': 'Try again', 'استراحة ⏸️': 'Paused ⏸️', 'كمّل': 'Continue',
+    'اجمع النجوم واجري مع إيلاف': 'Run with Elaf and collect stars',
     'رسم - إيلاف كيدز': 'Drawing - Elaf Kids', 'لوحة رسم للأطفال: ألوان وفرش بأحجام مختلفة وممحاة.': 'Kids drawing board: colors, brush sizes and an eraser.',
     '🖍️ رسم': '🖍️ Drawing', 'رسم': 'Drawing', 'ارسم اللي نفسك فيه، اختار لون وحجم الفرشاة': 'Draw anything you like, pick a color and brush size',
     'ممحاة 🧽': 'Eraser 🧽', 'رجّع ↩️': 'Undo ↩️', 'ابدأ من جديد 🗑️': 'Start over 🗑️', 'احفظ الرسمة 💾': 'Save drawing 💾', 'لوحة رسم حرة بألوان وفرش': 'Free drawing board with colors and brushes',

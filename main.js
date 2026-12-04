@@ -88,6 +88,17 @@ function renderHome(list){
     if (sugg.length)
       parts.push(shelf('🎈', 'قصص قد تعجبك', sugg.map(v => card(v)).join('')));
   }
+  // قنوات: avatar row
+  if (typeof CHANNELS !== 'undefined' && CHANNELS.length > 1) {
+    const chRow = CHANNELS.map(c => `<a class="ek-chdot" href="index.html?ch=${c.id}"><img src="${c.avatar}" alt="${c.name}"><span>${c.name}</span></a>`).join('');
+    parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">📺 القنوات <a class="ek-seeall" href="index.html?view=channels">المزيد</a></h2><div class="ek-shelf-row">${chRow}</div></section>`);
+  }
+  // one horizontal shelf per category
+  CATS.filter(c => c !== 'الكل').forEach(c => {
+    const vs = byPub.filter(v => v.cat === c).slice(0, 12);
+    if (vs.length < 1) return;
+    parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">${CAT_ICONS[c] || ''} ${c} <a class="ek-seeall" href="index.html?cat=${encodeURIComponent(c)}">المزيد</a></h2><div class="ek-shelf-row">${vs.map(v => card(v)).join('')}</div></section>`);
+  });
   grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
 }
 

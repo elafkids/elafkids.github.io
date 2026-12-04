@@ -318,3 +318,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* Language toggle button */
 .ek-langbtn{font-weight:800;font-size:.85rem;min-width:44px}
+
+/* Phase 2: home shelves, cinema mode */
+.ek-seeall{margin-inline-start:auto;font-size:.85rem;font-weight:800;color:var(--ek-accent,#ff5a7a);text-decoration:none}
+.ek-chdot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;text-decoration:none;color:var(--ek-text);font-weight:700;font-size:.8rem;text-align:center}
+.ek-chdot img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--ek-border)}
+body.ek-cinema .ek-stage{max-width:none;border-radius:0;background:#000}
+body.ek-cinema .ek-stage video{max-width:100%;max-height:82vh;aspect-ratio:auto;width:100%;height:auto}
+body.ek-cinema .ek-stage .blur{display:none}
+body.ek-cinema{background:#0b0b10}

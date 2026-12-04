@@ -64,6 +64,7 @@
   };
 
   Object.assign(D, {
+    'وضع السينما':'Cinema Mode','إغلاق السينما':'Exit Cinema','سرعة التشغيل':'Playback Speed','عادي':'Normal','إبلاغ عن الفيديو':'Report Video','محتوى مش مناسب للأطفال':'Not suitable for kids','صوت أو صورة فيها مشكلة':'Audio or picture problem','مش بيشتغل':'Not working','سبب تاني':'Other reason','القنوات':'Channels',
     'أنا ولي الأمر': 'I am a Parent', 'إعدادات ولي الأمر': 'Parent Settings',
     'حساب ولي الأمر': 'Parent Account', 'حساب جديد': 'New Account',
     'أول مرة هنا': 'First time here', 'دخول': 'Sign In', 'خروج': 'Sign Out', 'ادخل': 'Sign In',

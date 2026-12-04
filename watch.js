@@ -43,6 +43,7 @@ document.getElementById('watch').innerHTML = `
       <button class="ek-pill" id="plbtn"><svg viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg><span>أضف لقايمة</span></button>
       <button class="ek-pill" id="sharebtn"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg><span>شير</span></button>
       <button class="ek-pill" id="speedbtn">⏩<span id="speedlb">السرعة 1x</span></button>
+      <button class="ek-pill" id="cinemabtn">🎬<span>وضع السينما</span></button>
       <button class="ek-pill" id="qualitybtn">⚙️<span id="qualitylb">الجودة تلقائي</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
     </div>
@@ -105,7 +106,7 @@ document.getElementById('ab-more').addEventListener('click', function() {
   });
   document.getElementById('more-report').addEventListener('click', () => {
     closeMoreSheet();
-    alert('شكرًا! هنراجع الفيديو ده. 🙏');
+    openReportSheet();
   });
 });
 
@@ -181,12 +182,59 @@ document.getElementById('nextbtn').addEventListener('click', () => {
 });
 
 // playback speed cycler
-const SPEEDS = [1, 1.25, 1.5, 2, 0.5, 0.75];
-document.getElementById('speedbtn').addEventListener('click', () => {
-  const i = (SPEEDS.indexOf(vid.playbackRate) + 1) % SPEEDS.length;
-  vid.playbackRate = SPEEDS[i];
-  document.getElementById('speedlb').textContent = 'السرعة ' + SPEEDS[i] + 'x';
-});
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+function openSpeedSheet() {
+  const old = document.getElementById('speedsheet'); if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.className = 'ek-sheet-ov'; ov.id = 'speedsheet';
+  ov.innerHTML = `<div class="ek-sheet"><div class="ek-sheet-h">سرعة التشغيل ⏩</div>` +
+    SPEEDS.map(s => `<button class="ek-sheet-row${vid.playbackRate === s ? ' active' : ''}" data-s="${s}"><span class="ic">${vid.playbackRate === s ? '✓' : ''}</span><span>${s === 1 ? 'عادي' : s + 'x'}</span></button>`).join('') + `</div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  ov.querySelectorAll('.ek-sheet-row').forEach(b => b.addEventListener('click', () => {
+    const s = parseFloat(b.dataset.s);
+    vid.playbackRate = s;
+    document.getElementById('speedlb').textContent = 'السرعة ' + s + 'x';
+    ov.remove();
+  }));
+}
+document.getElementById('speedbtn').addEventListener('click', openSpeedSheet);
+
+// cinema mode: wide dark stage
+(function () {
+  const btn = document.getElementById('cinemabtn');
+  function paint(on) {
+    document.body.classList.toggle('ek-cinema', on);
+    btn.querySelector('span').textContent = on ? 'إغلاق السينما' : 'وضع السينما';
+  }
+  paint(localStorage.getItem('ek-cinema') === 'on');
+  btn.addEventListener('click', () => {
+    const on = !document.body.classList.contains('ek-cinema');
+    localStorage.setItem('ek-cinema', on ? 'on' : 'off');
+    paint(on);
+  });
+})();
+
+// report a video: reason sheet, stored locally and shown as thanks
+function openReportSheet() {
+  const old = document.getElementById('reportsheet'); if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.className = 'ek-sheet-ov'; ov.id = 'reportsheet';
+  const reasons = ['محتوى مش مناسب للأطفال', 'صوت أو صورة فيها مشكلة', 'مش بيشتغل', 'سبب تاني'];
+  ov.innerHTML = `<div class="ek-sheet"><div class="ek-sheet-h">إبلاغ عن الفيديو 🚩</div>` +
+    reasons.map(r => `<button class="ek-sheet-row" data-r="${r}"><span class="ic">🚩</span><span>${r}</span></button>`).join('') + `</div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  ov.querySelectorAll('.ek-sheet-row').forEach(b => b.addEventListener('click', () => {
+    try {
+      const list = JSON.parse(localStorage.getItem('ek-reports') || '[]');
+      list.push({ id, reason: b.dataset.r, ts: Date.now() });
+      localStorage.setItem('ek-reports', JSON.stringify(list));
+    } catch (e) {}
+    ov.querySelector('.ek-sheet').innerHTML = '<div class="ek-sheet-h">شكرًا! هنراجع الفيديو ده. 🙏</div>';
+    setTimeout(() => ov.remove(), 1400);
+  }));
+}
 
 // Quality selector
 const QUALITIES = [
@@ -274,7 +322,9 @@ vid.addEventListener('pause', () => {
 vid.addEventListener('ended', () => {
   delete EK.pos[id]; EK.save('pos');
   if (localStorage.getItem('ek-autonext') !== 'off') {
-    const n = VIDEOS[(idx + 1) % VIDEOS.length];
+    const pool = others.length ? others : VIDEOS;
+    const after = pool.filter(x => VIDEOS.indexOf(x) > idx);
+    const n = (after.length ? after : pool)[0];
     location.href = 'watch.html?v=' + n.id;
   }
 });

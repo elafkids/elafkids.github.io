@@ -355,6 +355,48 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "ani-lion",
+    title: "الأسد ملك الغابة",
+    desc: "نتعرف على الأسد ملك الغابة.",
+    src: "videos/ani-lion.mp4",
+    short: "videos/ani-lion.mp4",
+    thumb: "thumbs/ani-lion.jpg",
+    dur: "1:08",
+    cat: "عالم الحيوانات",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "ani-whale",
+    title: "الحوت وأولاده",
+    desc: "نتعرف على الحوت وأولاده في البحر.",
+    src: "videos/ani-whale.mp4",
+    short: "videos/ani-whale.mp4",
+    thumb: "thumbs/ani-whale.jpg",
+    dur: "1:13",
+    cat: "عالم الحيوانات",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "ani-penguin",
+    title: "البطريق اللي بيحب التزحلق",
+    desc: "حكاية البطريق اللي بيحب التزحلق على الجليد.",
+    src: "videos/ani-penguin.mp4",
+    short: "videos/ani-penguin.mp4",
+    thumb: "thumbs/ani-penguin.jpg",
+    dur: "1:09",
+    cat: "عالم الحيوانات",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

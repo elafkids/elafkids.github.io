@@ -530,7 +530,7 @@ var EKCC = (function(){
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
   var QH = [1080, 720, 480, 360];
   var hasQ = /^videos\/[^\/]+\.mp4$/.test(v.src || '');
-  function srcFor(h){ return h === 1080 ? v.src : v.src.replace(/\.mp4$/, '-' + h + '.mp4'); }
+  function srcFor(h){ return h === 1080 ? v.src : v.src.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink;
     if (c.saveData) return 360;

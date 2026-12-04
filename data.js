@@ -77,7 +77,7 @@ function epTxt(v){
 const EN_AUDIO_IDS = { rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
 // Homepage hero carousel. v: video id (watch) or s: series id. baked: the artwork already contains the title.
 const HERO = [
-  { v: "moon", art: "thumbs/hero-moon.jpg", tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },
+  { v: "moon", art: "thumbs/hero-moon.jpg", full: true, tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },
   { v: "rabbit", art: "thumbs/hero-rabbit.jpg", baked: true, tag: "حدوتة قبل النوم", line: "الأرنب مش بيسمع الكلام.. وإيلاف بتعلمه درس حلو" },
   { v: "magic-city", art: "thumbs/hero-magic-city.jpg", baked: true, tag: "مغامرة جديدة", line: "رحلة في مدينة الألعاب السحرية مليانة ألوان ومرح" },
   { v: "doctor", art: "thumbs/hero-doctor.jpg", tag: "حدوتة الأحلام", line: "إيلاف بتحلم تبقى دكتورة وتحقق حلمها" },

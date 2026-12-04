@@ -80,7 +80,7 @@ const HERO = [
   { v: "moon", art: "thumbs/hero-moon.jpg", full: true, tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },
   { v: "rabbit", art: "thumbs/hero-rabbit.jpg", baked: true, tag: "حدوتة قبل النوم", line: "الأرنب مش بيسمع الكلام.. وإيلاف بتعلمه درس حلو" },
   { v: "magic-city", art: "thumbs/hero-magic-city.jpg", baked: true, tag: "مغامرة جديدة", line: "رحلة في مدينة الألعاب السحرية مليانة ألوان ومرح" },
-  { v: "doctor", art: "thumbs/hero-doctor.jpg", tag: "حدوتة الأحلام", line: "إيلاف بتحلم تبقى دكتورة وتحقق حلمها" },
+  { v: "doctor", art: "thumbs/hero-doctor.jpg", full: true, hot: [59.5, 25.2], nofav: true, tag: "حدوتة الأحلام", line: "إيلاف بتحلم تبقى دكتورة وتحقق حلمها" },
   { s: "elaf-adventures", art: "thumbs/hero-series.jpg", tag: "مسلسل", line: "أربع حلقات في الموسم الأول" }
 ];
 const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];

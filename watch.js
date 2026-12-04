@@ -440,3 +440,134 @@ if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => doc
   // iPhone's own player menu can change the track too: keep the pill in sync
   try { vid.textTracks.addEventListener('change', function(){ var t = vid.textTracks[0]; if (t) { want = t.mode === 'showing'; btn.classList.toggle('liked', want); } }); } catch(e){}
 })();
+
+// ---- YouTube-style player UI (custom controls, gear menu, child lock) ----
+(function(){
+  var stage = document.querySelector('.ek-stage');
+  if (!stage || !vid) return;
+  var allowed = VIDEOS.filter(function(x){ return !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x); });
+  var pos = Math.max(0, allowed.findIndex(function(x){ return x.id === v.id; }));
+  var prevV = allowed[(pos - 1 + allowed.length) % allowed.length], nextV = allowed[(pos + 1) % allowed.length];
+  var I = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>',
+    next: '<svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
+    cc: '<svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg>',
+    pip: '<svg viewBox="0 0 24 24"><path d="M19 7h-8v6h8V7zm2-4H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H3V5h18v14z"/></svg>',
+    cast: '<svg viewBox="0 0 24 24"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a7 7 0 0 1 7 7h2a9 9 0 0 0-9-9zm0-4v2a11 11 0 0 1 11 11h2A13 13 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>',
+    full: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>'
+  };
+  var pl = document.createElement('div');
+  pl.className = 'ek-pl';
+  pl.innerHTML =
+    '<div class="ek-pl-tap"></div>' +
+    '<div class="ek-pl-ui">' +
+      '<div class="ek-pl-top"><button class="plb" data-a="pip" title="مشغل صغير">' + I.pip + '</button><button class="plb" data-a="cast" title="إرسال للشاشة">' + I.cast + '</button><button class="plb" data-a="cc" title="ترجمة">' + I.cc + '</button><button class="plb" data-a="gear" title="الإعدادات">' + I.gear + '</button></div>' +
+      '<div class="ek-pl-mid"><button class="plc" data-a="prev" title="السابق">' + I.prev + '</button><button class="plc big" data-a="play" title="تشغيل">' + I.play + '</button><button class="plc" data-a="next" title="التالي">' + I.next + '</button></div>' +
+      '<div class="ek-pl-bot"><span class="plt" id="plcur">0:00</span><span class="ek-pl-seekhost"></span><span class="plt" id="plrem">-0:00</span><button class="plb" data-a="full" title="ملء الشاشة">' + I.full + '</button></div>' +
+    '</div>' +
+    '<div class="ek-pl-lock" hidden><div class="ek-pl-lockbtn">' + I.lock + '</div><div class="ek-pl-lockmsg">القفل شغال 🔒 اضغط مطوّلاً على القفل لفتحه</div></div>';
+  stage.appendChild(pl);
+  var $ = function(s){ return pl.querySelector(s); };
+  var playBtn = $('.plc.big'), cur = $('#plcur'), rem = $('#plrem');
+  // move the seek bar (with preview bubble) into the bottom row
+  var seek = document.querySelector('.ek-seek');
+  if (seek) $('.ek-pl-seekhost').appendChild(seek);
+  function fmt(s){ s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s/3600), m = Math.floor(s%3600/60), r = s%60; return (h ? h + ':' + (m<10?'0':'') : '') + m + ':' + (r<10?'0':'') + r; }
+  function tick(){ cur.textContent = fmt(vid.currentTime); rem.textContent = '-' + fmt((vid.duration || 0) - vid.currentTime); }
+  vid.addEventListener('timeupdate', tick); vid.addEventListener('loadedmetadata', tick);
+  function paintPlay(){ playBtn.innerHTML = vid.paused ? I.play : I.pause; stage.classList.toggle('pl-paused', vid.paused); if (vid.paused) showUI(); else armHide(); }
+  vid.addEventListener('play', paintPlay); vid.addEventListener('pause', paintPlay); vid.addEventListener('ended', paintPlay);
+  var hideT;
+  function showUI(){ stage.classList.remove('pl-hide'); clearTimeout(hideT); }
+  function armHide(){ clearTimeout(hideT); hideT = setTimeout(function(){ if (!vid.paused) stage.classList.add('pl-hide'); }, 3200); }
+  $('.ek-pl-tap').addEventListener('click', function(){
+    if (stage.classList.contains('pl-hide')) { showUI(); armHide(); } else if (!vid.paused) { stage.classList.add('pl-hide'); } else showUI();
+  });
+  pl.addEventListener('pointermove', function(){ if (!vid.paused) { showUI(); armHide(); } });
+  // feature support
+  var pipOk = !!(document.pictureInPictureEnabled && vid.requestPictureInPicture) || !!vid.webkitSupportsPresentationMode;
+  var castOk = !!vid.webkitShowPlaybackTargetPicker || !!(vid.remote && vid.remote.prompt);
+  if (!pipOk) $('[data-a=pip]').style.display = 'none';
+  if (!castOk) $('[data-a=cast]').style.display = 'none';
+  // captions state
+  var ccBtn = document.getElementById('ccbtn');
+  function ccOn(){ var t = vid.textTracks && vid.textTracks[0]; return !!t && t.mode === 'showing'; }
+  function ccToggle(){ if (ccBtn) ccBtn.click(); else if (vid.textTracks[0]) vid.textTracks[0].mode = ccOn() ? 'hidden' : 'showing'; paintCC(); }
+  function paintCC(){ $('[data-a=cc]').classList.toggle('on', ccOn()); }
+  setInterval(paintCC, 800);
+  // sheets
+  function sheet(title, rows, onPick, back){
+    var old = document.getElementById('plsheet2'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.className = 'ek-sheet-ov'; ov.id = 'plsheet2';
+    ov.innerHTML = '<div class="ek-sheet"><div class="ek-sheet-h">' + (back ? '<span class="plback" role="button">→</span> ' : '') + title + '</div>' +
+      rows.map(function(r, i){ return '<button class="ek-sheet-row' + (r.on ? ' active' : '') + '" data-i="' + i + '"><span class="ic">' + (r.ic || (r.on ? '✓' : '')) + '</span><span style="flex:1">' + r.t + '</span>' + (r.val ? '<span class="plval">' + r.val + '</span>' : '') + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
+    var bk = ov.querySelector('.plback'); if (bk) bk.addEventListener('click', function(){ ov.remove(); back(); });
+    ov.querySelectorAll('.ek-sheet-row').forEach(function(b){ b.addEventListener('click', function(){ ov.remove(); onPick(rows[+b.dataset.i]); }); });
+  }
+  function qualityLabel(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; }
+  function openMain(){
+    var sp = vid.playbackRate === 1 ? 'عادي' : vid.playbackRate + 'x';
+    var q = qualityLabel();
+    sheet('الإعدادات ⚙️', [
+      { t: 'الجودة', ic: '🎚️', val: 'تلقائي' + (q ? ' (' + q + ')' : ''), k: 'q' },
+      { t: 'سرعة التشغيل', ic: '⏩', val: sp, k: 's' },
+      { t: 'الترجمة', ic: '🔤', val: ccOn() ? 'عربي' : 'مقفولة', k: 'c' },
+      { t: 'وضع السينما', ic: '🎬', val: document.body.classList.contains('ek-cinema') ? 'شغال' : 'مقفول', k: 'm' },
+      { t: 'قفل الشاشة', ic: '🔒', val: '', k: 'l' }
+    ], function(r){
+      if (r.k === 'q') { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }, ], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
+      else if (r.k === 's') sheet('سرعة التشغيل', [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(function(s){ return { t: s === 1 ? 'عادي' : s + 'x', s: s, on: vid.playbackRate === s }; }), function(x){ vid.playbackRate = x.s; var l = document.getElementById('speedlb'); if (l) l.textContent = 'السرعة ' + x.s + 'x'; }, openMain);
+      else if (r.k === 'c') sheet('الترجمة', [{ t: 'مقفولة', on: !ccOn(), v: 0 }, { t: 'عربي', on: ccOn(), v: 1 }], function(x){ if (!!x.v !== ccOn()) ccToggle(); }, openMain);
+      else if (r.k === 'm') document.getElementById('cinemabtn').click();
+      else if (r.k === 'l') lock(true);
+    });
+  }
+  // child lock
+  var lockEl = $('.ek-pl-lock'), lockBtn = $('.ek-pl-lockbtn'), locked = false, lt = 0;
+  function lock(on){
+    locked = on; lockEl.hidden = !on; stage.classList.toggle('pl-locked', on);
+    if (on) { stage.classList.add('pl-hide'); if (vid.paused) vid.play().catch(function(){}); }
+    else { showUI(); armHide(); }
+  }
+  lockEl.addEventListener('click', function(e){ e.stopPropagation(); lockEl.classList.add('flash'); setTimeout(function(){ lockEl.classList.remove('flash'); }, 1600); });
+  lockBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); clearTimeout(lt); lockBtn.classList.add('hold'); lt = setTimeout(function(){ lockBtn.classList.remove('hold'); lock(false); }, 1200); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(ev){ lockBtn.addEventListener(ev, function(){ clearTimeout(lt); lockBtn.classList.remove('hold'); }); });
+  // actions
+  pl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var a = b.dataset.a; armHide();
+    if (a === 'play') { vid.paused ? vid.play().catch(function(){}) : vid.pause(); }
+    else if (a === 'prev') { if (vid.currentTime > 4) vid.currentTime = 0; else if (prevV && prevV.id !== v.id) location.href = 'watch.html?v=' + prevV.id; }
+    else if (a === 'next') { if (nextV && nextV.id !== v.id) location.href = 'watch.html?v=' + nextV.id; }
+    else if (a === 'gear') openMain();
+    else if (a === 'cc') ccToggle();
+    else if (a === 'pip') { try { if (document.pictureInPictureElement) document.exitPictureInPicture(); else if (vid.requestPictureInPicture) vid.requestPictureInPicture(); else vid.webkitSetPresentationMode(vid.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture'); } catch(x){} }
+    else if (a === 'cast') { try { if (vid.webkitShowPlaybackTargetPicker) vid.webkitShowPlaybackTargetPicker(); else vid.remote.prompt(); } catch(x){} }
+    else if (a === 'full') {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else if (stage.requestFullscreen) stage.requestFullscreen();
+        else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+        else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+      } catch(x){}
+    }
+  });
+  // swap the native controls for ours
+  vid.removeAttribute('controls'); vid.controls = false;
+  vid.style.pointerEvents = 'none';
+  ['speedbtn','qualitybtn','cinemabtn','ccbtn'].forEach(function(i){ var el = document.getElementById(i); if (el) el.style.display = 'none'; });
+  paintPlay(); tick(); paintCC();
+  // keyboard: space / arrows
+  document.addEventListener('keydown', function(e){
+    if (/INPUT|TEXTAREA/.test((e.target.tagName) || '') || locked) return;
+    if (e.key === ' ') { e.preventDefault(); vid.paused ? vid.play().catch(function(){}) : vid.pause(); }
+    else if (e.key === 'ArrowRight') vid.currentTime = Math.max(0, vid.currentTime - 5);
+    else if (e.key === 'ArrowLeft') vid.currentTime = Math.min(vid.duration || 1e9, vid.currentTime + 5);
+  });
+})();

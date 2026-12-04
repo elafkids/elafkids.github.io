@@ -308,3 +308,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ek-sheet-row.active{background:var(--ek-bg);font-weight:800}
 .ek-sheet-row.active .ic{color:var(--ek-red);font-weight:800}
 .hd-badge{background:var(--ek-red);color:#fff;font-size:.65rem;padding:2px 5px;border-radius:4px;font-weight:800;margin-inline-start:4px}
+
+/* Video action bar (like YouTube) */
+.ek-actionbar{display:flex;gap:4px;margin:12px 0;padding:8px 0;border-top:1px solid var(--ek-border);border-bottom:1px solid var(--ek-border)}
+.ek-abtn{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;border:0;background:none;color:var(--ek-text);cursor:pointer;border-radius:12px;transition:background .2s}
+.ek-abtn:hover{background:var(--ek-bg)}
+.ek-abtn.on{color:var(--ek-red)}
+.ek-abtn svg{width:24px;height:24px;fill:currentColor}

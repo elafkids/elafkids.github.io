@@ -23,6 +23,20 @@ document.getElementById('watch').innerHTML = `
       <img src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
       <div><div class="cn">${chanOf(v).name}</div><div class="cs">${chanOf(v).tagline}</div></div>
     </div>
+    <div class="ek-actionbar">
+      <button class="ek-abtn${liked ? ' on' : ''}" id="ab-like" title="حبيتها">
+        <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+      </button>
+      <button class="ek-abtn" id="ab-comments" title="تعليقات">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+      </button>
+      <button class="ek-abtn${EK.later[id] ? ' on' : ''}" id="ab-save" title="حفظ">
+        <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+      </button>
+      <button class="ek-abtn" id="ab-more" title="المزيد">
+        <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </button>
+    </div>
     <div class="ek-actions">
       <button class="ek-pill${liked ? ' liked' : ''}" id="likebtn">${EK_SVG.heart}<span>${liked ? 'في المفضلة' : 'حبيتها'}</span></button>
       <button class="ek-pill${EK.later[id] ? ' liked' : ''}" id="laterbtn"><svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg><span>${EK.later[id] ? 'محفوظة' : 'شوفها بعدين'}</span></button>
@@ -43,6 +57,59 @@ document.getElementById('watch').innerHTML = `
   </aside>`;
 
 const vid = document.getElementById('wp');
+
+// Action bar handlers
+document.getElementById('ab-like').addEventListener('click', function() {
+  EK.likes[id] = !EK.likes[id];
+  if (!EK.likes[id]) delete EK.likes[id];
+  EK.save('likes');
+  this.classList.toggle('on', !!EK.likes[id]);
+  document.getElementById('likebtn').classList.toggle('liked', !!EK.likes[id]);
+  document.getElementById('likebtn').querySelector('span').textContent = EK.likes[id] ? 'في المفضلة' : 'حبيتها';
+});
+
+document.getElementById('ab-comments').addEventListener('click', function() {
+  // Scroll to comments section (placeholder for future comments feature)
+  alert('التعليقات قريبًا! 💬');
+});
+
+document.getElementById('ab-save').addEventListener('click', function() {
+  EK.later[id] = !EK.later[id];
+  if (!EK.later[id]) delete EK.later[id];
+  EK.save('later');
+  this.classList.toggle('on', !!EK.later[id]);
+  document.getElementById('laterbtn').classList.toggle('liked', !!EK.later[id]);
+  document.getElementById('laterbtn').querySelector('span').textContent = EK.later[id] ? 'محفوظة' : 'شوفها بعدين';
+});
+
+document.getElementById('ab-more').addEventListener('click', function() {
+  // Open more options sheet
+  closeMoreSheet();
+  const ov = document.createElement('div');
+  ov.className = 'ek-sheet-ov'; ov.id = 'moresheet';
+  ov.innerHTML = `<div class="ek-sheet">
+    <div class="ek-sheet-h">خيارات إضافية ⋮</div>
+    <button class="ek-sheet-row" id="more-share"><span class="ic">📤</span><span>شير الفيديو</span></button>
+    <button class="ek-sheet-row" id="more-playlist"><span class="ic">📋</span><span>أضف لقايمة</span></button>
+    <button class="ek-sheet-row" id="more-report"><span class="ic">🚩</span><span>إبلاغ عن الفيديو</span></button>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) closeMoreSheet(); });
+  document.getElementById('more-share').addEventListener('click', () => {
+    closeMoreSheet();
+    document.getElementById('sharebtn').click();
+  });
+  document.getElementById('more-playlist').addEventListener('click', () => {
+    closeMoreSheet();
+    document.getElementById('plbtn').click();
+  });
+  document.getElementById('more-report').addEventListener('click', () => {
+    closeMoreSheet();
+    alert('شكرًا! هنراجع الفيديو ده. 🙏');
+  });
+});
+
+function closeMoreSheet() { const s = document.getElementById('moresheet'); if (s) s.remove(); }
 
 // like / favorite (shared with Shorts)
 document.getElementById('likebtn').addEventListener('click', function () {

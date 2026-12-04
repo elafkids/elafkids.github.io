@@ -412,3 +412,31 @@ if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => doc
   bar.addEventListener('pointercancel', function(){ dragging = false; bub.classList.remove('on'); if (vid.duration) setPct(vid.currentTime / vid.duration); });
   bar.addEventListener('pointerleave', function(){ if (!dragging) { bub.classList.remove('on'); if (vid.duration) setPct(vid.currentTime / vid.duration); } });
 })();
+
+// ---- Captions (Arabic subtitles, machine-transcribed WebVTT) ----
+(function(){
+  if (!vid) return;
+  var tr = document.createElement('track');
+  tr.kind = 'subtitles'; tr.srclang = 'ar'; tr.label = 'عربي'; tr.src = 'subs/' + v.id + '.vtt';
+  vid.appendChild(tr);
+  var btn = document.createElement('button');
+  btn.className = 'ek-pill'; btn.id = 'ccbtn'; btn.style.display = 'none';
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg><span>ترجمة</span>';
+  var host = document.getElementById('cinemabtn');
+  if (host && host.parentNode) host.parentNode.insertBefore(btn, host);
+  var want = localStorage.getItem('ek-cc') === 'on';
+  function apply(){
+    var t = vid.textTracks && vid.textTracks[0];
+    if (!t) return;
+    t.mode = want ? 'showing' : 'hidden';
+    btn.classList.toggle('liked', want);
+  }
+  tr.addEventListener('load', function(){ btn.style.display = ''; apply(); });
+  tr.addEventListener('error', function(){ btn.style.display = 'none'; });
+  vid.addEventListener('loadedmetadata', apply);
+  btn.addEventListener('click', function(){
+    want = !want; localStorage.setItem('ek-cc', want ? 'on' : 'off'); apply();
+  });
+  // iPhone's own player menu can change the track too: keep the pill in sync
+  try { vid.textTracks.addEventListener('change', function(){ var t = vid.textTracks[0]; if (t) { want = t.mode === 'showing'; btn.classList.toggle('liked', want); } }); } catch(e){}
+})();

@@ -379,6 +379,7 @@ const EK_SVG = {
       sitem('index.html', EK_SVG.home, 'الرئيسية', page === 'index') +
       sitem('shorts.html', EK_SVG.shorts, 'شورتس', page === 'shorts') +
       sitem('live.html', EK_SVG.tv, 'بث مباشر', page === 'live') +
+      sitem('world.html', '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4.1 13H8v1a2 2 0 0 0 2 2h1zm6.9-2.5A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 2.9 12.8z"/></svg>', 'عالم إيلاف 🌍', page === 'world') +
       sitem('games.html', '<svg viewBox="0 0 24 24"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', 'الألعاب 🎮', page === 'games') +
       sitem('index.html?view=series', '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm2-4h12v2H6zm14 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-10 9v-6l5 3z"/></svg>', 'المسلسلات 🍿', false) +
       sitem('tv/', '<svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18z"/></svg>', 'وضع التلفزيون 📺', false) +
@@ -412,7 +413,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 77;
+var EK_BUILD = 78;
 (function(){
   function hardRefresh(){
     try{

@@ -5,6 +5,11 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'قصة تفاعلية - إيلاف كيدز': 'Interactive Story - Elaf Kids', 'قصة تفاعلية: اختار إيلاف تعمل إيه وشوف القصة هتمشي إزاي.': 'Interactive story: choose what Elaf does and see where the story goes.',
+    'عالم إيلاف - إيلاف كيدز': "Elaf's World - Elaf Kids", 'عالم إيلاف: قصص تفاعلية الطفل بيختار فيها إيلاف تعمل إيه.': "Elaf's World: interactive stories where the child chooses what Elaf does.",
+    '🌍 عالم إيلاف': "🌍 Elaf's World", 'عالم إيلاف': "Elaf's World", 'عالم إيلاف 🌍': "Elaf's World 🌍", '› عالم إيلاف': "‹ Elaf's World",
+    'قصص تفاعلية: انت اللي بتختار إيلاف تعمل إيه!': 'Interactive stories: you choose what Elaf does!', 'قصص تفاعلية انت اللي بتختار فيها': 'Interactive stories where you make the choices',
+    'رجوع خطوة ↩️': 'Back ↩️', 'من الأول 🔄': 'Restart 🔄',
     'جري إيلاف - إيلاف كيدز': 'Elaf Run - Elaf Kids', 'لعبة جري ممتعة: إيلاف بتجري وتجمع النجوم وتبعد عن العقبات.': 'A fun running game: Elaf runs, collects stars and dodges obstacles.',
     '🏃‍♀️ جري إيلاف': '🏃‍♀️ Elaf Run', 'جري إيلاف': 'Elaf Run', 'المسافة:': 'Distance:', 'نجوم ⭐:': 'Stars ⭐:', 'يلا نجري! 🏃‍♀️': "Let's run! 🏃‍♀️",
     'اسحب يمين وشمال لتغيير المسار، لفوق للنط، ولتحت للانزلاق. اجمع النجوم وابعد عن العقبات!': 'Swipe left or right to change lane, up to jump, down to slide. Collect stars and dodge obstacles!',

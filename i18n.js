@@ -5,6 +5,9 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'رسم - إيلاف كيدز': 'Drawing - Elaf Kids', 'لوحة رسم للأطفال: ألوان وفرش بأحجام مختلفة وممحاة.': 'Kids drawing board: colors, brush sizes and an eraser.',
+    '🖍️ رسم': '🖍️ Drawing', 'رسم': 'Drawing', 'ارسم اللي نفسك فيه، اختار لون وحجم الفرشاة': 'Draw anything you like, pick a color and brush size',
+    'ممحاة 🧽': 'Eraser 🧽', 'رجّع ↩️': 'Undo ↩️', 'ابدأ من جديد 🗑️': 'Start over 🗑️', 'احفظ الرسمة 💾': 'Save drawing 💾', 'لوحة رسم حرة بألوان وفرش': 'Free drawing board with colors and brushes',
     'تلوين - إيلاف كيدز': 'Coloring - Elaf Kids', 'صفحات تلوين للأطفال: لوّن الأرنب والدبدوب والنجمة والقلعة.': 'Kids coloring pages: color the bunny, the teddy bear, the star and the castle.',
     '🎨 تلوين': '🎨 Coloring', 'تلوين': 'Coloring', 'اختار لون وبعدين دوس على أي جزء في الصورة عشان تلوّنه': 'Pick a color, then tap any part of the picture to color it',
     'امسح التلوين 🧽': 'Clear 🧽', 'احفظ الصورة 💾': 'Save picture 💾', 'صفحات تلوين بصور إيلاف وأصحابها': 'Coloring pages with Elaf and her friends',

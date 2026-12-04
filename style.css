@@ -596,3 +596,14 @@ a.gm-card:focus,a.gm-card:hover{outline:3px solid var(--ek-purple)}
 .co-canvas .fl{fill:none;stroke:#333;stroke-width:4;stroke-linecap:round}
 .co-canvas .r:focus{outline:none;stroke:var(--ek-purple);stroke-width:7}
 .co-tools{justify-content:center}.co-tools .mm-new{margin:0 6px}
+.dw-bar{display:flex;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dw-bar .mm-new{margin-inline-start:8px}
+.dw-sizes{display:flex}
+.dw-sz{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ek-border);margin-inline-end:6px;display:flex;align-items:center;justify-content:center}
+.dw-sz i{display:block;border-radius:50%;background:#444}
+.dw-sz.on{border-color:var(--ek-purple)}
+#dweraser.on{background:var(--ek-purple)}
+.dw-wrap{max-width:640px;margin:8px auto}
+#dwcv{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ek-border);border-radius:18px;box-shadow:var(--ek-shadow);touch-action:none;cursor:crosshair}
+#dwcv:focus{outline:4px solid var(--ek-purple)}
+#dwcv.pen{border-color:var(--ek-teal)}

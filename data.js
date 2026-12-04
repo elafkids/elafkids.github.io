@@ -443,7 +443,7 @@ function epTxt(v){
   return en ? 'S' + sn + ' · Episode ' + v.ep : 'الموسم ' + sn + ' · الحلقة ' + v.ep;
 }
 // videos that have an English AI-voice track (audio/<id>.en.m4a) and subtitles (subs/<id>[.en].vtt)
-const EN_AUDIO_IDS = { 'sci-sky': 1, 'sci-plant': 1, 'draw-butterfly': 1, 'draw-house': 1, 'draw-cat': 1, 'adv-forest': 1, 'adv-space': 1, 'adv-sea': 1, 'song-colors': 1, 'song-cleanup': 1, 'sleep-train': 1, 'sleep-teddy': 1, 'sleep-star': 1, rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
+const EN_AUDIO_IDS = { 'ani-whale': 1, 'ani-lion': 1, 'sci-volcano': 1, 'sci-sky': 1, 'sci-plant': 1, 'draw-butterfly': 1, 'draw-house': 1, 'draw-cat': 1, 'adv-forest': 1, 'adv-space': 1, 'adv-sea': 1, 'song-colors': 1, 'song-cleanup': 1, 'sleep-train': 1, 'sleep-teddy': 1, 'sleep-star': 1, rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
 // Homepage hero carousel. v: video id (watch) or s: series id. baked: the artwork already contains the title.
 const HERO = [
   { v: "moon", art: "thumbs/hero-moon.jpg", full: true, tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },

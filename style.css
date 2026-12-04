@@ -431,3 +431,8 @@ video::cue{font-family:inherit;font-size:1.15em;line-height:1.35;color:#fff;back
 .plback{cursor:pointer;margin-inline-end:6px}
 .ek-stage:fullscreen{border-radius:0;background:#000}
 .ek-stage:fullscreen video{width:100%;height:100%}
+
+.ek-mic{border:2px solid var(--ek-border);border-inline-start:none;border-inline-end:none;background:var(--ek-card);width:44px;display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ek-muted)}
+.ek-mic svg{width:20px;height:20px;fill:currentColor}
+.ek-mic.on{color:#fff;background:#ff5d73;border-color:#ff5d73;animation:ekmic 1s infinite}
+@keyframes ekmic{50%{box-shadow:0 0 0 6px rgba(255,93,115,.25)}}

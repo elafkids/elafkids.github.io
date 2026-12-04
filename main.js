@@ -302,3 +302,41 @@ document.addEventListener('ek-catalog', () => { paintChips(); render(); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) { if (playing) stop(playing); } else pick(); });
   arm2();
 })();
+
+// ---- Voice search (Web Speech API) ----
+(function(){
+  var wrap = q.parentNode;
+  var mic = document.createElement('button');
+  mic.type = 'button'; mic.className = 'ek-mic'; mic.setAttribute('aria-label', 'بحث بالصوت');
+  mic.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+  var go = wrap.querySelector('.go');
+  wrap.insertBefore(mic, go || null);
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, on = false;
+  function note(msg){
+    var box = wrap.querySelector('.ek-sugg'); if (!box) return;
+    box.innerHTML = '<div class="ek-sg-none">' + msg + '</div>'; box.hidden = false;
+  }
+  function stop(){ on = false; mic.classList.remove('on'); try { rec && rec.stop(); } catch(e){} }
+  mic.addEventListener('click', function(){
+    if (!SR) { note('المتصفح ده مش بيدعم البحث بالصوت 🎤 اكتب اسم الحدوتة'); return; }
+    if (on) { stop(); return; }
+    rec = new SR();
+    rec.lang = 'ar-EG'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
+    var heard = false;
+    rec.onstart = function(){ on = true; mic.classList.add('on'); note('بسمعك.. قول اسم الحدوتة 🎤'); };
+    rec.onresult = function(e){
+      var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+      heard = true; q.value = t.trim(); q.dispatchEvent(new Event('input'));
+    };
+    rec.onerror = function(e){
+      stop();
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') note('محتاج تسمح للمتصفح يستخدم المايك 🎤');
+      else if (e.error === 'no-speech') note('مسمعتش حاجة.. جرّب تاني 🎤');
+      else if (e.error === 'language-not-supported') { rec = null; note('اللغة العربية مش مدعومة هنا 🎤'); }
+      else note('مقدرتش أسمعك.. جرّب تاني 🎤');
+    };
+    rec.onend = function(){ stop(); if (!heard) return; };
+    try { rec.start(); } catch(e){ stop(); }
+  });
+})();

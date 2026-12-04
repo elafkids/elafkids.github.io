@@ -127,6 +127,7 @@ document.querySelector('.sound').addEventListener('click', () => {
 });
 document.querySelector('.share').addEventListener('click', function(){
   const v = VIDEOS[cur];
+  if (typeof EK_SHARE !== 'undefined') { EK_SHARE.open(v.id, v.title); return; }
   const url = location.origin + location.pathname.replace('shorts.html','watch.html') + '?v=' + v.id;
   if (navigator.share) navigator.share({title: v.title, url}).catch(()=>{});
   else { navigator.clipboard && navigator.clipboard.writeText(url);

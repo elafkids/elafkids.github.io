@@ -545,6 +545,27 @@ var EKCC = (function(){
     });
   }
   if (hasQ) { var h0 = wantH(); if (h0 !== 1080) setH(h0, false); }
+  // ---- English audio (AI voice) synced to the video ----
+  var EN_AUDIO = { rabbit: 1 }, aud = null, aLang = localStorage.getItem('ek-al') || 'ar';
+  function hasA(){ return !!EN_AUDIO[v.id]; }
+  function aSync(force){
+    if (!aud) return;
+    var on = aLang === 'en';
+    vid.muted = on ? true : false;
+    if (!on) { aud.pause(); return; }
+    aud.playbackRate = vid.playbackRate;
+    if (force || Math.abs(aud.currentTime - vid.currentTime) > 0.35) { try { aud.currentTime = vid.currentTime; } catch (e) {} }
+    if (vid.paused || vid.seeking) aud.pause(); else { var p = aud.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  function aInit(){
+    if (!hasA() || aud) return;
+    aud = new Audio('audio/' + v.id + '.en.m4a?v=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1)); aud.preload = 'auto';
+    ['play', 'pause', 'seeking', 'seeked', 'ratechange', 'waiting', 'playing'].forEach(function(ev){ vid.addEventListener(ev, function(){ aSync(ev === 'seeked' || ev === 'seeking'); }); });
+    vid.addEventListener('timeupdate', function(){ aSync(false); });
+    aSync(true);
+  }
+  function setAudio(l){ aLang = l; localStorage.setItem('ek-al', l); if (l === 'en') aInit(); aSync(true); }
+  if (hasA() && aLang === 'en') aInit();
   function qualityLabel(){ return hasQ ? curH + 'p' : (function(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; })(); }
   function qVal(){ return qPref === 'auto' ? 'تلقائي (' + qualityLabel() + ')' : qualityLabel(); }
   function openMain(){
@@ -553,11 +574,13 @@ var EKCC = (function(){
     sheet('الإعدادات ⚙️', [
       { t: 'الجودة', ic: '🎚️', val: hasQ ? qVal() : 'تلقائي' + (q ? ' (' + q + ')' : ''), k: 'q' },
       { t: 'سرعة التشغيل', ic: '⏩', val: sp, k: 's' },
+      hasA() ? { t: 'لغة الصوت', ic: '🔊', val: aLang === 'en' ? 'English' : 'عربي', k: 'a' } : null,
       { t: 'الترجمة', ic: '🔤', val: !EKCC ? 'مقفولة' : EKCC.cur() === 'ar' ? 'عربي' : EKCC.cur() === 'en' ? 'English' : 'مقفولة', k: 'c' },
       { t: 'وضع السينما', ic: '🎬', val: document.body.classList.contains('ek-cinema') ? 'شغال' : 'مقفول', k: 'm' },
       { t: 'قفل الشاشة', ic: '🔒', val: '', k: 'l' }
-    ], function(r){
-      if (r.k === 'q') {
+    ].filter(Boolean), function(r){
+      if (r.k === 'a') sheet('لغة الصوت', [{ t: 'عربي (الأصلي)', on: aLang !== 'en', v: 'ar' }, { t: 'English (صوت ذكاء اصطناعي)', on: aLang === 'en', v: 'en' }], function(x){ setAudio(x.v); }, openMain);
+      else if (r.k === 'q') {
         if (!hasQ) { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
         else sheet('الجودة', [{ t: 'تلقائي (' + autoH() + 'p)', on: qPref === 'auto', v: 'auto' }].concat(QH.map(function(h){ return { t: h + 'p', on: qPref !== 'auto' && curH === h, v: '' + h }; })), function(x){ qPref = x.v; localStorage.setItem('ek-q', qPref); setH(wantH(), true); }, openMain);
       }

@@ -38,7 +38,7 @@
     'خيارات إضافية': 'More Options', 'إبلاغ عن الفيديو': 'Report Video',
     'التعليقات قريبًا!': 'Comments coming soon!',
     'شكرًا! هنراجع الفيديو ده.': 'Thank you! We will review this video.',
-    'الوضع الليلي': 'Dark Mode', 'الصوت': 'Sound',
+    'الوضع الليلي': 'Dark Mode', 'الصوت': 'Sound', 'لغة الصوت':'Audio language','عربي (الأصلي)':'Arabic (original)','English (صوت ذكاء اصطناعي)':'English (AI voice)',
     'أهلًا بيك يا بطل إيلاف': 'Welcome, little hero', 'أهلًا بيك': 'Welcome',
     'أحدث مغامرات إيلاف': 'Latest Elaf Adventures',
     'أكمل المشاهدة': 'Continue Watching', 'كمل المشاهدة': 'Continue Watching',

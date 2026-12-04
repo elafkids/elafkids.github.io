@@ -35,69 +35,91 @@ const EK = {
 
 
 // Tap sounds for interactive elements - kid-friendly audio feedback
+// iOS Safari / WKWebView: AudioContext starts SUSPENDED and must be
+// resume()d inside a real user gesture, otherwise every note is silent.
 const EK_SOUNDS = {
   ctx: null,
   enabled: localStorage.getItem('ek-sounds') !== 'off',
-  
+
   init() {
-    if (this.ctx) return;
-    try {
-      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) { /* audio not supported */ }
+    if (!this.ctx) {
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) { /* audio not supported */ }
+    }
+    return this.ctx;
   },
-  
+
+  // Run fn(ctx) once the context is running; resumes inside the gesture.
+  play(fn) {
+    if (!this.enabled) return;
+    const ctx = this.init();
+    if (!ctx) return;
+    if (ctx.state === 'running') {
+      try { fn(ctx); } catch (e) {}
+    } else {
+      ctx.resume().then(() => {
+        if (ctx.state === 'running') { try { fn(ctx); } catch (e) {} }
+      }).catch(() => {});
+    }
+  },
+
   pop() {
-    if (!this.enabled || !this.ctx) return;
-    const o = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    o.connect(g); g.connect(this.ctx.destination);
-    o.frequency.setValueAtTime(800, this.ctx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.1);
-    g.gain.setValueAtTime(0.3, this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.15);
-    o.start(); o.stop(this.ctx.currentTime + 0.15);
-  },
-  
-  ding() {
-    if (!this.enabled || !this.ctx) return;
-    const o = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    o.connect(g); g.connect(this.ctx.destination);
-    o.frequency.setValueAtTime(1200, this.ctx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.2);
-    g.gain.setValueAtTime(0.2, this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
-    o.start(); o.stop(this.ctx.currentTime + 0.25);
-  },
-  
-  whoosh() {
-    if (!this.enabled || !this.ctx) return;
-    const o = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-    o.connect(g); g.connect(this.ctx.destination);
-    o.type = 'sine';
-    o.frequency.setValueAtTime(300, this.ctx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(600, this.ctx.currentTime + 0.1);
-    g.gain.setValueAtTime(0.15, this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
-    o.start(); o.stop(this.ctx.currentTime + 0.12);
-  },
-  
-  chime() {
-    if (!this.enabled || !this.ctx) return;
-    const notes = [523, 659, 784];
-    notes.forEach((freq, i) => {
-      const o = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      o.connect(g); g.connect(this.ctx.destination);
-      o.frequency.setValueAtTime(freq, this.ctx.currentTime + i * 0.08);
-      g.gain.setValueAtTime(0.15, this.ctx.currentTime + i * 0.08);
-      g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + i * 0.08 + 0.2);
-      o.start(this.ctx.currentTime + i * 0.08);
-      o.stop(this.ctx.currentTime + i * 0.08 + 0.2);
+    this.play((ctx) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.setValueAtTime(800, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.1);
+      g.gain.setValueAtTime(0.3, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+      o.start(); o.stop(ctx.currentTime + 0.15);
     });
   },
-  
+
+  ding() {
+    this.play((ctx) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.setValueAtTime(1200, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.2);
+      g.gain.setValueAtTime(0.2, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+      o.start(); o.stop(ctx.currentTime + 0.25);
+    });
+  },
+
+  whoosh() {
+    this.play((ctx) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'sine';
+      o.frequency.setValueAtTime(300, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.1);
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
+      o.start(); o.stop(ctx.currentTime + 0.12);
+    });
+  },
+
+  chime() {
+    this.play((ctx) => {
+      const notes = [523, 659, 784];
+      notes.forEach((freq, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+        g.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.08 + 0.2);
+        o.start(ctx.currentTime + i * 0.08);
+        o.stop(ctx.currentTime + i * 0.08 + 0.2);
+      });
+    });
+  },
+
   toggle() {
     this.enabled = !this.enabled;
     localStorage.setItem('ek-sounds', this.enabled ? 'on' : 'off');
@@ -105,15 +127,19 @@ const EK_SOUNDS = {
   }
 };
 
-document.addEventListener('click', function initAudio() {
-  EK_SOUNDS.init();
-  document.removeEventListener('click', initAudio);
-}, { once: true });
+// Init/resume on the earliest gesture events (pointerdown/touchstart fire
+// before click on iOS, and resume() must happen inside a user gesture).
+['pointerdown', 'touchstart', 'click'].forEach((ev) => {
+  document.addEventListener(ev, function initAudio() {
+    const c = EK_SOUNDS.init();
+    if (c && c.state === 'suspended') c.resume().catch(() => {});
+  }, { passive: true });
+});
 
 document.addEventListener('click', (e) => {
   const t = e.target.closest('a, button, .ek-card, .ek-nitem, .ek-sitem, .bn-item, .ek-pill, [role="button"]');
   if (!t) return;
-  
+
   if (t.id === 'likebtn' || t.id === 'laterbtn' || t.classList.contains('liked')) {
     EK_SOUNDS.chime();
   } else if (t.classList.contains('ek-sitem') || t.classList.contains('bn-item')) {

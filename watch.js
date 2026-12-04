@@ -29,6 +29,7 @@ document.getElementById('watch').innerHTML = `
       <button class="ek-pill" id="plbtn"><svg viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg><span>أضف لقايمة</span></button>
       <button class="ek-pill" id="sharebtn"><svg viewBox="0 0 24 24"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg><span>شير</span></button>
       <button class="ek-pill" id="speedbtn">⏩<span id="speedlb">السرعة 1x</span></button>
+      <button class="ek-pill" id="qualitybtn">⚙️<span id="qualitylb">الجودة تلقائي</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
     </div>
     <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}</div>
@@ -119,6 +120,60 @@ document.getElementById('speedbtn').addEventListener('click', () => {
   vid.playbackRate = SPEEDS[i];
   document.getElementById('speedlb').textContent = 'السرعة ' + SPEEDS[i] + 'x';
 });
+
+// Quality selector
+const QUALITIES = [
+  { label: 'تلقائي', value: 'auto', hint: '' },
+  { label: '1080p', value: '1080', hint: 'HD' },
+  { label: '720p', value: '720', hint: 'HD' },
+  { label: '480p', value: '480', hint: '' },
+  { label: '360p', value: '360', hint: '' }
+];
+
+function getQualityPref() {
+  return localStorage.getItem('ek-quality') || 'auto';
+}
+
+function setQualityPref(q) {
+  localStorage.setItem('ek-quality', q);
+  updateQualityLabel();
+}
+
+function updateQualityLabel() {
+  const q = getQualityPref();
+  const label = q === 'auto' ? 'تلقائي' : q + 'p';
+  const hint = (q === '1080' || q === '720') ? ' HD' : '';
+  const el = document.getElementById('qualitylb');
+  if (el) el.textContent = 'الجودة ' + label + hint;
+}
+
+function closeQualitySheet() { const s = document.getElementById('qualitysheet'); if (s) s.remove(); }
+function openQualitySheet() {
+  closeQualitySheet();
+  const ov = document.createElement('div');
+  ov.className = 'ek-sheet-ov'; ov.id = 'qualitysheet';
+  const current = getQualityPref();
+  const rows = QUALITIES.map(q => {
+    const active = current === q.value;
+    return `<button class="ek-sheet-row${active ? ' active' : ''}" data-q="${q.value}">
+      <span class="ic">${active ? '✓' : ''}</span>
+      <span>${q.label}${q.hint ? ' <span class="hd-badge">' + q.hint + '</span>' : ''}</span>
+    </button>`;
+  }).join('');
+  ov.innerHTML = `<div class="ek-sheet">
+    <div class="ek-sheet-h">جودة الفيديو ⚙️</div>
+    ${rows}
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) closeQualitySheet(); });
+  ov.querySelectorAll('.ek-sheet-row').forEach(b => b.addEventListener('click', () => {
+    setQualityPref(b.dataset.q);
+    closeQualitySheet();
+  }));
+}
+
+document.getElementById('qualitybtn').addEventListener('click', openQualitySheet);
+updateQualityLabel();
 
 // mini player: video docks to the corner when you scroll past it
 new IntersectionObserver((entries) => {

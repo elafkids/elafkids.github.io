@@ -303,3 +303,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ek-chbanner{display:flex;align-items:center;gap:16px;grid-column:1/-1;background:var(--ek-card);border:1px solid var(--ek-border);border-radius:18px;padding:18px 20px;box-shadow:var(--ek-shadow)}
 .ek-chbanner img{width:72px;height:72px;border-radius:50%;object-fit:cover}
 .ek-chname{font-size:22px;font-weight:800}
+
+/* Quality selector */
+.ek-sheet-row.active{background:var(--ek-bg);font-weight:800}
+.ek-sheet-row.active .ic{color:var(--ek-red);font-weight:800}
+.hd-badge{background:var(--ek-red);color:#fff;font-size:.65rem;padding:2px 5px;border-radius:4px;font-weight:800;margin-inline-start:4px}

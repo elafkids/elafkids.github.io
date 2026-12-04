@@ -397,6 +397,48 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "sci-plant",
+    title: "ازاي النبتة بتكبر",
+    desc: "نشوف مع بعض ازاي النبتة بتكبر من بذرة صغيرة.",
+    src: "videos/sci-plant.mp4",
+    short: "videos/sci-plant.mp4",
+    thumb: "thumbs/sci-plant.jpg",
+    dur: "0:59",
+    cat: "علوم للأطفال",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "sci-sky",
+    title: "ليه السما زرقا",
+    desc: "نعرف ليه السما لونها أزرق.",
+    src: "videos/sci-sky.mp4",
+    short: "videos/sci-sky.mp4",
+    thumb: "thumbs/sci-sky.jpg",
+    dur: "1:01",
+    cat: "علوم للأطفال",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "sci-volcano",
+    title: "تجربة البركان الصغير",
+    desc: "تجربة بسيطة نعمل بيها بركان صغير.",
+    src: "videos/sci-volcano.mp4",
+    short: "videos/sci-volcano.mp4",
+    thumb: "thumbs/sci-volcano.jpg",
+    dur: "1:04",
+    cat: "علوم للأطفال",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

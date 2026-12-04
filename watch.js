@@ -6,6 +6,17 @@ if (typeof EK !== 'undefined' && EK.pAllowed && !EK.pAllowed(v)) {
   throw new Error('blocked by parental controls');
 }
 document.title = `${v.title} - إيلاف كيدز`;
+  try{
+    var og=function(p,c){var m=document.querySelector('meta[property="'+p+'"]');if(m)m.setAttribute("content",c)};
+    og("og:title", v.title + " - إيلاف كيدز");
+    og("og:description", v.desc || "");
+    og("og:url", "https://elafkids.com/watch.html?v=" + encodeURIComponent(v.id));
+    og("og:image", new URL(v.thumb, location.href).href);
+    var tw=function(n,c){var m=document.querySelector('meta[name="'+n+'"]');if(m)m.setAttribute("content",c)};
+    tw("twitter:title", v.title + " - إيلاف كيدز");
+    tw("twitter:description", v.desc || "");
+    tw("twitter:image", new URL(v.thumb, location.href).href);
+  }catch(e){}
 const others = VIDEOS.filter(x => x.id !== v.id && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
 const liked = !!EK.likes[id];
 const autoNext = localStorage.getItem('ek-autonext') !== 'off';
@@ -48,6 +59,16 @@ document.getElementById('watch').innerHTML = `
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
     </div>
     <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}</div>
+    <section class="ek-comments" id="comments">
+      <h2 class="ek-ctitle">💬 التعليقات <span id="ccount"></span></h2>
+      <div class="ek-cform">
+        <input id="cname" maxlength="20" placeholder="اسمك (اختياري)">
+        <textarea id="cbody" maxlength="300" rows="2" placeholder="اكتب تعليق لطيف..."></textarea>
+        <button class="ek-pill" id="csend">ابعت التعليق</button>
+        <div class="ek-cmsg" id="cmsg">التعليقات بتظهر بعد ما ولي الأمر يراجعها 🛡️</div>
+      </div>
+      <div id="clist"></div>
+    </section>
   </section>
   <aside class="ek-next">
     <h2>حكايات تانية</h2>
@@ -70,8 +91,8 @@ document.getElementById('ab-like').addEventListener('click', function() {
 });
 
 document.getElementById('ab-comments').addEventListener('click', function() {
-  // Scroll to comments section (placeholder for future comments feature)
-  alert('التعليقات قريبًا! 💬');
+  const c = document.getElementById('comments');
+  if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); const t = document.getElementById('cbody'); if (t) setTimeout(() => t.focus(), 400); }
 });
 
 document.getElementById('ab-save').addEventListener('click', function() {
@@ -163,15 +184,8 @@ function openPlSheet() {
 }
 document.getElementById('plbtn').addEventListener('click', openPlSheet);
 
-// share a direct link to this video
-document.getElementById('sharebtn').addEventListener('click', function () {
-  const url = location.origin + '/watch.html?v=' + id;
-  if (navigator.share) navigator.share({ title: v.title, url }).catch(() => {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {
-    this.querySelector('span').textContent = 'اتنسخ!';
-    setTimeout(() => this.querySelector('span').textContent = 'شير', 1500);
-  });
-});
+// share: sheet with link + apps
+document.getElementById('sharebtn').addEventListener('click', () => EK_SHARE.open(id, v.title));
 
 // autoplay-next toggle
 document.getElementById('nextbtn').addEventListener('click', () => {
@@ -330,3 +344,38 @@ vid.addEventListener('ended', () => {
 });
 
 if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => document.getElementById('plbtn').click(), 300);
+
+
+// ---------- comments (Supabase, held for admin approval) ----------
+(function () {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const H = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' };
+  async function load() {
+    const box = document.getElementById('clist');
+    try {
+      const r = await fetch(SUPA_URL + '/rest/v1/comments?select=author,body,created_at&video_id=eq.' + encodeURIComponent(id) + '&status=eq.approved&order=created_at.desc&limit=50', { headers: H });
+      const rows = r.ok ? await r.json() : [];
+      document.getElementById('ccount').textContent = rows.length ? '(' + rows.length + ')' : '';
+      box.innerHTML = rows.length ? rows.map(c => `<div class="ek-comment"><div class="ek-cav">${esc((c.author || 'ض').charAt(0))}</div><div><div class="ek-cauth">${esc(c.author)}</div><div class="ek-cbody">${esc(c.body)}</div></div></div>`).join('')
+        : '<div class="ek-empty sm">لسه مفيش تعليقات.. كن أول واحد 🌟</div>';
+    } catch (e) { box.innerHTML = ''; }
+  }
+  document.getElementById('csend').addEventListener('click', async () => {
+    const msg = document.getElementById('cmsg');
+    const body = document.getElementById('cbody').value.trim();
+    const author = (document.getElementById('cname').value.trim() || 'ضيف').slice(0, 20);
+    if (!body) { msg.textContent = 'اكتب تعليق الأول ✍️'; return; }
+    const last = +localStorage.getItem('ek-clast') || 0;
+    if (Date.now() - last < 20000) { msg.textContent = 'استنى شوية وابعت تاني ⏳'; return; }
+    msg.textContent = 'بنبعت...';
+    try {
+      const r = await fetch(SUPA_URL + '/rest/v1/comments', { method: 'POST', headers: { ...H, Prefer: 'return=minimal' }, body: JSON.stringify({ video_id: id, author, body: body.slice(0, 300), status: 'pending' }) });
+      if (!r.ok) throw new Error(r.status);
+      localStorage.setItem('ek-clast', String(Date.now()));
+      document.getElementById('cbody').value = '';
+      msg.textContent = 'شكرًا! التعليق هيظهر بعد ما ولي الأمر يراجعه 🛡️';
+    } catch (e) { msg.textContent = 'مشكلة في الاتصال.. جرّب تاني'; }
+  });
+  load();
+  if (location.hash === '#comments') setTimeout(() => document.getElementById('comments').scrollIntoView(), 600);
+})();

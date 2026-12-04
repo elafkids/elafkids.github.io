@@ -173,6 +173,45 @@ let ekWelcomeAt = 0;
   ['pointerdown', 'touchstart', 'click'].forEach((ev) => document.addEventListener(ev, welcome, { passive: true }));
 })();
 
+
+// ---- Share sheet: link + destination apps (WhatsApp, Facebook, Messenger, Telegram...) ----
+const EK_SHARE = {
+  open(vid, title) {
+    const old = document.getElementById('ekshare'); if (old) old.remove();
+    const url = location.origin + '/watch.html?v=' + encodeURIComponent(vid);
+    const text = 'إيلاف كيدز: ' + (title || '');
+    const u = encodeURIComponent(url), t = encodeURIComponent(text), ut = encodeURIComponent(text + ' ' + url);
+    const apps = [
+      ['واتساب', '#25D366', 'W', 'https://wa.me/?text=' + ut],
+      ['فيسبوك', '#1877F2', 'f', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['ماسنجر', '#0084FF', 'M', 'fb-messenger://share/?link=' + u],
+      ['تيليجرام', '#26A5E4', 'T', 'https://t.me/share/url?url=' + u + '&text=' + t],
+      ['X', '#111', 'X', 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t],
+      ['رسالة SMS', '#34C759', 'S', 'sms:?&body=' + ut],
+      ['إيميل', '#EA4335', '@', 'mailto:?subject=' + t + '&body=' + ut]
+    ];
+    const ov = document.createElement('div');
+    ov.className = 'ek-sheet-ov'; ov.id = 'ekshare';
+    ov.innerHTML = '<div class="ek-sheet"><div class="ek-sheet-h">شير الفيديو</div>' +
+      '<div class="ek-shareapps">' + apps.map(a =>
+        '<a class="ek-shareapp" href="' + a[3] + '" target="_blank" rel="noopener"><span class="ek-shareic" style="background:' + a[1] + '">' + a[2] + '</span><span>' + a[0] + '</span></a>'
+      ).join('') + '</div>' +
+      '<div class="ek-sharelink"><input id="ekshareurl" readonly value="' + url + '"><button class="ek-pill" id="ekcopy">نسخ الرابط</button></div>' +
+      (navigator.share ? '<button class="ek-sheet-row" id="ekshmore"><span class="ic">📤</span><span>المزيد من التطبيقات</span></button>' : '') +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+    const inp = ov.querySelector('#ekshareurl');
+    ov.querySelector('#ekcopy').addEventListener('click', function () {
+      const done = () => { this.textContent = 'اتنسخ!'; setTimeout(() => { this.textContent = 'نسخ الرابط'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => { inp.select(); document.execCommand('copy'); done(); });
+      else { inp.select(); document.execCommand('copy'); done(); }
+    });
+    const more = ov.querySelector('#ekshmore');
+    if (more) more.addEventListener('click', () => { navigator.share({ title: text, url }).catch(() => {}); });
+  }
+};
+
 // Language system - Arabic default, English opt-in
 const EK_I18N = {
   lang: localStorage.getItem('ek-lang') || 'ar',

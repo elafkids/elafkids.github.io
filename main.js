@@ -43,7 +43,7 @@ document.addEventListener('click', e => {
     EK.later[vid] = !EK.later[vid]; if (!EK.later[vid]) delete EK.later[vid];
     EK.save('later'); b.classList.toggle('on', !!EK.later[vid]);
   } else if (act === 'comments') {
-    alert('التعليقات قريبًا! 💬');
+    location.href = 'watch.html?v=' + vid + '#comments';
   } else if (act === 'more') {
     const old = document.getElementById('cardmore'); if (old) old.remove();
     const ov = document.createElement('div');
@@ -57,10 +57,9 @@ document.addEventListener('click', e => {
     ov.querySelectorAll('.ek-sheet-row').forEach(r => r.addEventListener('click', () => {
       const m = r.dataset.m;
       if (m === 'share') {
-        const url = location.origin + '/watch.html?v=' + vid;
-        if (navigator.share) navigator.share({ url }).catch(() => {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(url);
         ov.remove();
+        const vv = VIDEOS.find(x => x.id === vid);
+        EK_SHARE.open(vid, vv ? vv.title : '');
       } else if (m === 'pl') {
         location.href = 'watch.html?v=' + vid + '&pl=1';
       } else {

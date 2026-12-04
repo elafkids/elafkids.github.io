@@ -250,3 +250,30 @@ $('stPassBtn').addEventListener('click', async () => {
   } catch (e) { $('stPassMsg').textContent = 'مشكلة في الاتصال.. جرّب تاني'; }
   $('stPassBtn').disabled = false;
 });
+
+
+// ---------- comment moderation ----------
+async function loadComments() {
+  const box = $('stComments'); if (!box) return;
+  const res = await api('/rest/v1/comments?select=*&status=eq.pending&order=created_at.desc&limit=100');
+  const rows = res.ok ? await res.json() : [];
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  box.innerHTML = rows.length ? rows.map(r => `
+    <div class="st-row">
+      <div class="st-info"><b>${esc(r.author)}</b><span>${esc(r.body)}</span><span>على: ${esc(r.video_id)}</span></div>
+      <button class="ek-pill" data-ok="${r.id}">اعتمد ✅</button>
+      <button class="ek-pill danger" data-no="${r.id}">امسح</button>
+    </div>`).join('') : '<div class="ek-empty sm">مفيش تعليقات مستنية 🎉</div>';
+  box.querySelectorAll('[data-ok]').forEach(b => b.addEventListener('click', async () => {
+    await api('/rest/v1/comments?id=eq.' + b.dataset.ok, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'approved' }) });
+    loadComments();
+  }));
+  box.querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', async () => {
+    await api('/rest/v1/comments?id=eq.' + b.dataset.no, { method: 'DELETE' });
+    loadComments();
+  }));
+}
+const _paint = paint;
+paint = function () { _paint(); if (TOK) loadComments(); };
+if (TOK) loadComments();
+

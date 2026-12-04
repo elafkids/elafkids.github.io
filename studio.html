@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الستوديو - إيلاف كيدز</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://elafkids.com/studio.html">
 <meta name="theme-color" content="#ff5d73">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ek-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body data-page="studio">
 <header class="ek-header">
@@ -56,6 +57,11 @@
     </div>
 
     <div class="st-card">
+      <h1>💬 تعليقات مستنية المراجعة</h1>
+      <div id="stComments"></div>
+    </div>
+
+    <div class="st-card">
       <h1>الفيديوهات المرفوعة 📼</h1>
       <div id="stList"></div>
     </div>
@@ -75,12 +81,12 @@
     </div>
   </div>
 </main>
-<script src="data.js?v=40"></script>
-<script src="ui.js?v=40"></script>
-<script src="i18n.js?v=40"></script>
-<script src="sync.js?v=40"></script>
-<script src="parent.js?v=40"></script>
-<script src="studio.js?v=40"></script>
+<script src="data.js?v=41"></script>
+<script src="ui.js?v=41"></script>
+<script src="i18n.js?v=41"></script>
+<script src="sync.js?v=41"></script>
+<script src="parent.js?v=41"></script>
+<script src="studio.js?v=41"></script>
 <script>if('serviceWorker' in navigator){(function(){var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had){had=true;return;}if(done)return;done=true;location.reload();});addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();setInterval(function(){r.update();},60000);});});document.addEventListener('visibilitychange',function(){if(!document.hidden)navigator.serviceWorker.getRegistration().then(function(r){r&&r.update();});});})();}</script>
 </body>
 </html>

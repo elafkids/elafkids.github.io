@@ -18,7 +18,7 @@ function card(v, prog){
       <img class="ek-av" src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
       <div>
         <div class="ek-title">${v.title}</div>
-        <div class="ek-sub">${chanOf(v).name} ✓</div>
+        <div class="ek-sub">${chanOf(v).name} ✓${seriesOf(v) && v.ep ? ` · <b class="ek-ep">${epTxt(v)}</b>` : ''}</div>
         <div class="ek-sub"><span class="vw" data-v="${v.id}">${EK.vtxt(v)}</span> · ${EK.relDate(v.published)}</div>
       </div>
     </div>
@@ -128,6 +128,8 @@ function renderHome(list){
     const chRow = CHANNELS.map(c => `<a class="ek-chdot" href="index.html?ch=${c.id}"><img src="${c.avatar}" alt="${c.name}"><span>${c.name}</span></a>`).join('');
     parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">📺 القنوات <a class="ek-seeall" href="index.html?view=channels">المزيد</a></h2><div class="ek-shelf-row">${chRow}</div></section>`);
   }
+  if (typeof SERIES !== 'undefined' && SERIES.length)
+    parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">📺 المسلسلات <a class="ek-seeall" href="index.html?view=series">المزيد</a></h2><div class="ek-sgrid">${SERIES.map(seriesCard).join('')}</div></section>`);
   parts.push(byPub.map(v => card(v, seenIds.has(v.id) ? EK.pos[v.id] / durSec(v) : undefined)).join(''));
   grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
 }
@@ -160,10 +162,52 @@ function renderChannel(list, cid){
     </div>` + (vids.length ? vids.map(v => card(v)).join('') : '<div class="ek-empty">لسه مفيش فيديوهات في القناة دي</div>');
 }
 
+// ---------- series & seasons ----------
+function seriesCard(s){
+  const eps = seriesEps(s.id);
+  const nS = new Set(eps.map(e => e.season || 1)).size || 1;
+  return `<a class="ek-scard" href="index.html?series=${s.id}">
+    <img src="${s.art}" alt="${s.title}" loading="lazy">
+    <div class="ek-scard-b"><b>${s.title}</b><span>${nS > 1 ? nS + ' مواسم · ' : ''}${eps.length} حلقة</span></div>
+  </a>`;
+}
+function renderAllSeries(){
+  grid.innerHTML = `<div class="ek-sgrid">${SERIES.map(seriesCard).join('')}</div>` || '';
+}
+function renderSeries(sid, sn){
+  const s = SERIES.find(x => x.id === sid);
+  if (!s) { grid.innerHTML = '<div class="ek-empty">المسلسل ده مش موجود 🤔</div>'; return; }
+  const okV = x => !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x);
+  const all = seriesEps(sid).filter(okV);
+  const seasons = [...new Set(all.map(e => e.season || 1))].sort((a, b) => a - b);
+  const cur = seasons.includes(sn) ? sn : (seasons[0] || 1);
+  const eps = all.filter(e => (e.season || 1) === cur);
+  const stitle = n => ((s.seasons || []).find(x => x.n === n) || {}).title || ('الموسم ' + n);
+  const resume = all.find(e => EK.pos[e.id] && durSec(e) && EK.pos[e.id] / durSec(e) < 0.95);
+  const first = resume || eps[0];
+  const row = e => {
+    const p = EK.pos[e.id] && durSec(e) ? Math.min(1, EK.pos[e.id] / durSec(e)) : 0;
+    return `<a class="ek-ep-row" href="watch.html?v=${e.id}">
+      <span class="ek-ep-n">${e.ep}</span>
+      <span class="ek-ep-th"><img src="${e.thumb}" alt="" loading="lazy"><span class="ek-dur">${e.dur}</span>${p ? `<div class="ek-prog"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</span>
+      <span class="ek-ep-t"><b>الحلقة ${e.ep}: ${e.title}</b><span>${e.desc || ''}</span></span>
+    </a>`;
+  };
+  grid.innerHTML = `<div class="ek-shero">
+      <img src="${s.art}" alt="${s.title}">
+      <div class="ek-shero-b"><h1>${s.title}</h1><p>${s.desc}</p>
+      ${first ? `<a class="ek-splay" href="watch.html?v=${first.id}">▶ ${resume ? 'كمّل المشاهدة · الحلقة ' + first.ep : 'شغّل الحلقة ' + first.ep}</a>` : ''}</div>
+    </div>
+    ${seasons.length > 1 ? `<div class="ek-seasons">${seasons.map(n => `<a class="ek-spill${n === cur ? ' on' : ''}" href="index.html?series=${sid}&season=${n}">${stitle(n)}</a>`).join('')}</div>` : `<h2 class="ek-shelf-title">${stitle(cur)}</h2>`}
+    <div class="ek-eplist">${eps.map(row).join('') || '<div class="ek-empty">قريباً حلقات جديدة 🌙</div>'}</div>`;
+}
+
 function render(){
   const term = q.value.trim();
   if (view === 'playlists') { renderPlaylists(); return; }
   if (view === 'channels') { renderChannels(); return; }
+  if (view === 'series') { renderAllSeries(); return; }
+  if (params.get('series')) { renderSeries(params.get('series'), +params.get('season') || 0); return; }
   if (params.get('ch')) { renderChannel((typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS), params.get('ch')); return; }
   if (view === 'playlist') { renderPlaylist(params.get('id')); return; }
   let list = (typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS);

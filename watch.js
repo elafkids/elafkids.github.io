@@ -17,7 +17,7 @@ document.title = `${v.title} - إيلاف كيدز`;
     tw("twitter:description", v.desc || "");
     tw("twitter:image", new URL(v.thumb, location.href).href);
   }catch(e){}
-const others = VIDEOS.filter(x => x.id !== v.id && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
+const others = VIDEOS.filter(x => x.id !== v.id && !(v.series && x.series === v.series) && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
 const liked = !!EK.likes[id];
 const autoNext = localStorage.getItem('ek-autonext') !== 'off';
 
@@ -29,7 +29,7 @@ document.getElementById('watch').innerHTML = `
       <video id="wp" src="${v.src}" poster="${v.thumb}" controls playsinline preload="metadata"></video>
     </div>
     <h1 class="ek-wtitle">${v.title}</h1>
-    <div class="ek-wmeta"><span class="vw" data-v="${v.id}">${EK.vtxt(v)}</span> · ${EK.relDate(v.published)} · ${CAT_ICONS[v.cat] || ''} ${v.cat}</div>
+    <div class="ek-wmeta"><span class="vw" data-v="${v.id}">${EK.vtxt(v)}</span> · ${EK.relDate(v.published)} · ${CAT_ICONS[v.cat] || ''} ${v.cat}${seriesOf(v) && v.ep ? ` · <b class="ek-ep">${seriesOf(v).title} · ${epTxt(v)}</b>` : ''}</div>
     <div class="ek-chan">
       <img src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
       <div><div class="cn">${chanOf(v).name}</div><div class="cs">${chanOf(v).tagline}</div></div>
@@ -71,6 +71,9 @@ document.getElementById('watch').innerHTML = `
     </section>
   </section>
   <aside class="ek-next">
+    ${(function(){ var s = seriesOf(v); if (!s) return ''; var eps = seriesEps(s.id, v.season || 1).filter(function(x){ return !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x); });
+      return '<div class="ek-serpanel"><a class="ek-serh" href="index.html?series=' + s.id + '&season=' + (v.season || 1) + '">📺 ' + s.title + ' · ' + ((s.seasons || []).find(function(z){ return z.n === (v.season || 1); }) || {}).title + '</a>' +
+        eps.map(function(o){ return '<a class="ek-nitem' + (o.id === v.id ? ' cur' : '') + '" href="watch.html?v=' + o.id + '"><span class="ek-ep-n">' + o.ep + '</span><span class="nth"><img src="' + o.thumb + '" alt="" loading="lazy"><span class="ek-dur">' + o.dur + '</span></span><span><span class="nt">' + o.title + '</span><div class="ns">الحلقة ' + o.ep + (o.id === v.id ? ' · بتشاهد دلوقتي' : '') + '</div></span></a>'; }).join('') + '</div>'; })()}
     <h2>حكايات تانية</h2>
     ${others.map(o => `<a class="ek-nitem" href="watch.html?v=${o.id}">
       <span class="nth"><img src="${o.thumb}" alt="${o.title}" loading="lazy"><span class="ek-dur">${o.dur}</span></span>
@@ -337,6 +340,7 @@ vid.addEventListener('pause', () => {
 vid.addEventListener('ended', () => {
   delete EK.pos[id]; EK.save('pos');
   if (localStorage.getItem('ek-autonext') !== 'off') {
+    if (v.series) { const se = seriesEps(v.series).filter(x => !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x)); const k = se.findIndex(x => x.id === v.id); if (k >= 0 && se[k + 1]) { location.href = 'watch.html?v=' + se[k + 1].id; return; } }
     const pool = others.length ? others : VIDEOS;
     const after = pool.filter(x => VIDEOS.indexOf(x) > idx);
     const n = (after.length ? after : pool)[0];
@@ -458,7 +462,9 @@ var EKCC = (function(){
   if (!stage || !vid) return;
   var allowed = VIDEOS.filter(function(x){ return !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x); });
   var pos = Math.max(0, allowed.findIndex(function(x){ return x.id === v.id; }));
+  var serQ = v.series ? seriesEps(v.series).filter(function(x){ return !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x); }) : null;
   var prevV = allowed[(pos - 1 + allowed.length) % allowed.length], nextV = allowed[(pos + 1) % allowed.length];
+  if (serQ && serQ.length > 1) { var sk = serQ.findIndex(function(x){ return x.id === v.id; }); prevV = serQ[sk - 1] || v; nextV = serQ[sk + 1] || v; }
   var I = {
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
     pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',

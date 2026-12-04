@@ -2,6 +2,7 @@
 const VIDEOS = [
   {
     id: "doctor",
+    series: "elaf-adventures", season: 1, ep: 4,
     title: "إيلاف الدكتورة الشطورة",
     desc: "إيلاف بتحلم تبقى دكتورة لما تكبر، وبتحقق حلمها بالمذاكرة وحب الخير. حدوتة عن الطموح قبل النوم.",
     src: "videos/doctor.mp4",
@@ -16,6 +17,7 @@ const VIDEOS = [
   },
   {
     id: "moon",
+    series: "elaf-adventures", season: 1, ep: 1,
     title: "إيلاف وسر القمر المختفي",
     desc: "أطول حدوتة! خمس مغامرات مع إيلاف وهي بتدور على القمر المختفي مع أصحابها.",
     src: "videos/moon.mp4",
@@ -30,6 +32,7 @@ const VIDEOS = [
   },
   {
     id: "magic-city",
+    series: "elaf-adventures", season: 1, ep: 3,
     title: "إيلاف ومدينة الألعاب السحرية",
     desc: "إيلاف بتزور مدينة الألعاب السحرية وتعيش مغامرة مليانة ألوان ومرح.",
     src: "videos/magic-city.mp4",
@@ -43,6 +46,7 @@ const VIDEOS = [
   },
   {
     id: "rabbit",
+    series: "elaf-adventures", season: 1, ep: 2,
     title: "إيلاف والأرنب اللي مش بيسمع الكلام",
     desc: "الأرنب مش بيسمع الكلام، وإيلاف بتعلمه درس حلو عن السمع والطاعة بحب.",
     src: "videos/rabbit.mp4",
@@ -55,6 +59,20 @@ const VIDEOS = [
     published: "2026-12-03"
   }
 ];
+// Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>
+const SERIES = [
+  { id: "elaf-adventures", title: "مغامرات إيلاف", desc: "إيلاف بنت شاطرة وخيالها واسع، وكل حلقة بتاخدها في مغامرة جديدة بتتعلم منها حاجة حلوة. حكايات قبل النوم للصغيرين.", art: "thumbs/series-elaf.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] }
+];
+function seriesOf(v){ return v && v.series ? SERIES.find(s => s.id === v.series) : null; }
+function seriesEps(sid, season){
+  return VIDEOS.filter(v => v.series === sid && (season == null || (v.season || 1) === season))
+    .sort((a, b) => ((a.season || 1) - (b.season || 1)) || ((a.ep || 99) - (b.ep || 99)));
+}
+function epTxt(v){
+  const en = (localStorage.getItem('ek-lang') || 'ar') === 'en';
+  const sn = (v.season || 1);
+  return en ? 'S' + sn + ' · Episode ' + v.ep : 'الموسم ' + sn + ' · الحلقة ' + v.ep;
+}
 const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];
 const CAT_ICONS = {"الكل":"","قصص قبل النوم":"🌙","كارتون":"🎬","أغاني أطفال":"🎵","تعليم الحروف":"🔤","تعليم الأرقام":"🔢","قصص الأنبياء":"🕌","مغامرات":"🌍","رسم وتلوين":"🎨","علوم للأطفال":"🧪","عالم الحيوانات":"🦁","تعليم الإنجليزية":"🇬🇧","قصص إيلاف":"🌟"};
 const CHANNELS = [

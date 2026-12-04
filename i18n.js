@@ -5,6 +5,9 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'ألوان وأشكال - إيلاف كيدز': 'Colors & Shapes - Elaf Kids', 'لعبة الألوان والأشكال: دوّر على اللون أو الشكل الصح.': 'Colors and shapes game: find the right color or shape.',
+    '🌈 ألوان وأشكال': '🌈 Colors & Shapes', 'ألوان وأشكال': 'Colors & Shapes', 'دوّر على اللون أو الشكل الصح': 'Find the right color or shape',
+    'ألوان': 'Colors', 'أشكال': 'Shapes', 'الاتنين': 'Both', 'صح:': 'Correct:', 'من الأول 🔄': 'Restart 🔄', 'جاوبت صح': 'You got', 'من 10': 'out of 10 right',
     'لعبة البازل - إيلاف كيدز': 'Puzzle - Elaf Kids', 'لعبة البازل: رتّب قطع صورة إيلاف وأصحابها.': 'Puzzle game: slide the pieces to rebuild the Elaf picture.',
     '🧩 لعبة البازل': '🧩 Puzzle Game', 'رتّب القطع عشان تكمّل الصورة': 'Slide the pieces to finish the picture', 'شوف الصورة 👀': 'Peek 👀',
     'كمّلت الصورة في': 'You finished the picture in', 'لعبة البازل': 'Puzzle Game', 'رتّب قطع صورة إيلاف وأصحابها': 'Slide the pieces to rebuild the Elaf picture',

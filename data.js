@@ -439,7 +439,7 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05",
-    credit: { by: "Pablo Vazquez, Beorn Leonard, Francesco Siddi (Blender Foundation)", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv" }
+    credit: { by: "Pablo Vazquez, Beorn Leonard, Francesco Siddi (Blender Foundation)", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
   },
   {
     id: "cc-llamigos",
@@ -454,7 +454,7 @@ const VIDEOS = [
     age: "٤-٨ سنوات",
     views: 0,
     published: "2026-12-05",
-    credit: { by: "Blender Foundation", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm" }
+    credit: { by: "© Blender Foundation (Blender Institute)", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
   },
   {
     id: "cc-wingit",
@@ -469,7 +469,7 @@ const VIDEOS = [
     age: "٤-٨ سنوات",
     views: 0,
     published: "2026-12-05",
-    credit: { by: "Blender Studio", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", src: "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm" }
+    credit: { by: "© Blender Foundation | studio.blender.org (Blender Studio)", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", src: "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
   },
   {
     id: "cc-foxtale",
@@ -484,7 +484,7 @@ const VIDEOS = [
     age: "٤-٨ سنوات",
     views: 0,
     published: "2026-12-05",
-    credit: { by: "Doosun Shin", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Tale_-_Official_(2015).webm" }
+    credit: { by: "Doosun Shin", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Tale_-_Official_(2015).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

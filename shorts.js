@@ -31,14 +31,6 @@ likeic.innerHTML = heart;
 shareic.innerHTML = shareSvg;
 soundic.innerHTML = soundOn;
 
-// spacers AFTER the sticky stage: scrollTop = i * slideH shows video i
-for (let i = 1; i < VIDEOS.length; i++) {
-  const s = document.createElement('section');
-  s.className = 'ek-spacer';
-  s.dataset.id = VIDEOS[i].id;
-  feed.appendChild(s);
-}
-
 const likes = JSON.parse(localStorage.getItem('ek-likes') || '{}');
 let soundWanted = true;
 pv.addEventListener('timeupdate', () => {
@@ -75,6 +67,7 @@ function showSlide(i){
   if (!pre) { pre = document.createElement('video'); pre.id = 'preloader'; pre.muted = true; pre.preload = 'auto'; pre.style.display = 'none'; document.body.appendChild(pre); }
   if (!pre.src.endsWith(nxt.short)) pre.src = nxt.short;
   sblur.style.backgroundImage = `url('${v.thumb}')`;
+  pv.poster = v.thumb;
   stitle.textContent = v.title;
   ssub.textContent = `إيلاف كيدز · ${v.cat}`;
   sfull.href = `watch.html?v=${v.id}`;
@@ -94,16 +87,6 @@ function showSlide(i){
            pv.play().then(() => { soundic.innerHTML = soundOff; }).catch(()=>{});
          });
 }
-function currentIndex(){
-  const h = slideH();
-  return Math.min(VIDEOS.length - 1, Math.max(0, Math.round(feed.scrollTop / h)));
-}
-let scrollT;
-feed.addEventListener('scroll', () => {
-  clearTimeout(scrollT);
-  scrollT = setTimeout(() => showSlide(currentIndex()), 60);
-}, {passive:true});
-
 // any real touch/click un-mutes the player if the browser blocked sound;
 // the element is reused for every short, so it stays unmuted from then on
 function unlock(){
@@ -143,3 +126,115 @@ pv.addEventListener('dblclick', () => {
 pv.addEventListener('click', () => { pv.paused ? pv.play() : pv.pause(); });
 
 showSlide(0);
+
+// ---- TikTok-style swipe: finger-following drag, spring snap, velocity-aware ----
+(function(){
+  var N = VIDEOS.length;
+  if (N < 2) return;
+  feed.style.overflow = 'hidden';
+  var mv = [sblur, pv, stage.querySelector('.ek-smeta'), stage.querySelector('.ek-rail')];
+  mv.forEach(function(e){ e && e.classList.add('ek-mv'); });
+  var nbr = document.createElement('div');
+  nbr.className = 'ek-nbr';
+  nbr.innerHTML = '<div class="nb-blur"></div><img class="nb-img" alt=""><div class="nb-meta"><div class="st"></div><div class="ss"></div></div>';
+  stage.insertBefore(nbr, stage.firstChild.nextSibling);
+  var nbBlur = nbr.querySelector('.nb-blur'), nbImg = nbr.querySelector('.nb-img'), nbSt = nbr.querySelector('.st'), nbSs = nbr.querySelector('.ss');
+  var dy = 0, dir = 0, H = 600, busy = false, drag = null, raf = 0;
+  function apply(){
+    stage.style.setProperty('--dy', dy + 'px');
+    nbr.style.transform = 'translate3d(0,calc(' + dy + 'px + ' + (dir > 0 ? '100%' : '-100%') + '),0)';
+  }
+  function setDir(d){
+    if (d === dir) return;
+    dir = d;
+    if (!d) { nbr.classList.remove('on'); return; }
+    var j = (cur + (d > 0 ? 1 : -1) + N) % N, w = VIDEOS[j];
+    nbBlur.style.backgroundImage = "url('" + w.thumb + "')";
+    nbImg.src = w.thumb;
+    nbSt.textContent = w.title;
+    nbSs.textContent = 'إيلاف كيدز · ' + w.cat;
+    nbr.classList.add('on');
+  }
+  function springTo(target, v0, soft, done){
+    cancelAnimationFrame(raf);
+    var x = dy, v = v0 * 1000, k = soft ? 260 : 420, c = soft ? 20 : 2 * Math.sqrt(420) * 1.0, last = performance.now();
+    function step(now){
+      var t = Math.min(0.032, (now - last) / 1000); last = now;
+      var a = -k * (x - target) - c * v;
+      v += a * t; x += v * t;
+      dy = x; apply();
+      if (Math.abs(x - target) < 0.6 && Math.abs(v) < 8) { dy = target; apply(); done && done(); return; }
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  function commit(d, v0){
+    // d > 0: next (content moves up), d < 0: previous
+    busy = true; setDir(d);
+    springTo(d > 0 ? -H : H, v0 || 0, false, function(){
+      var j = (cur + (d > 0 ? 1 : -1) + N) % N;
+      showSlide(j);
+      dy = 0; dir = 0; nbr.classList.remove('on'); nbr.style.transform = ''; apply();
+      stage.style.setProperty('--dy', '0px');
+      busy = false;
+    });
+  }
+  function cancel(v0){
+    busy = true;
+    springTo(0, v0 || 0, true, function(){ setDir(0); busy = false; });
+  }
+  stage.addEventListener('pointerdown', function(e){
+    if (busy) return;
+    if (e.target.closest('a,.ek-rbtn,.ek-progress,.ek-break')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    H = stage.clientHeight || 600;
+    drag = { id: e.pointerId, y0: e.clientY, y: e.clientY, t: performance.now(), pts: [[performance.now(), e.clientY]], on: false };
+  });
+  stage.addEventListener('pointermove', function(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = e.clientY - drag.y0;
+    if (!drag.on) {
+      if (Math.abs(d) < 8) return;
+      drag.on = true; cancelAnimationFrame(raf);
+      try { stage.setPointerCapture(e.pointerId); } catch(x){}
+    }
+    var now = performance.now();
+    drag.pts.push([now, e.clientY]);
+    while (drag.pts.length > 2 && now - drag.pts[0][0] > 100) drag.pts.shift();
+    dy = d;
+    setDir(d < 0 ? 1 : -1);
+    apply();
+    e.preventDefault();
+  });
+  function end(e, canceled){
+    if (!drag || e.pointerId !== drag.id) return;
+    var was = drag.on, pts = drag.pts; drag = null;
+    if (!was) return;
+    stage.__justDragged = true; setTimeout(function(){ stage.__justDragged = false; }, 60);
+    var v = 0;
+    if (pts.length > 1) { var a = pts[0], b = pts[pts.length - 1]; v = (b[1] - a[1]) / Math.max(1, b[0] - a[0]); } // px per ms, negative = up
+    var goNext = dy < 0, farEnough = Math.abs(dy) > H * 0.22, fast = Math.abs(v) > 0.45 && (v < 0) === goNext;
+    if (!canceled && (farEnough || fast)) commit(goNext ? 1 : -1, v);
+    else cancel(v);
+  }
+  stage.addEventListener('pointerup', function(e){ end(e, false); });
+  stage.addEventListener('pointercancel', function(e){ end(e, true); });
+  // swallow the click that follows a drag so it does not pause the video
+  stage.addEventListener('click', function(e){ if (stage.__justDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+  // wheel + keyboard
+  var wheelLock = 0;
+  window.addEventListener('wheel', function(e){
+    if (busy || Date.now() < wheelLock || Math.abs(e.deltaY) < 20) return;
+    if (!stage.contains(e.target) && e.target !== document.body && e.target !== feed) return;
+    wheelLock = Date.now() + 700; H = stage.clientHeight || 600; commit(e.deltaY > 0 ? 1 : -1, 0);
+  }, {passive:true});
+  window.addEventListener('keydown', function(e){
+    if (busy) return;
+    var t = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA/.test(t)) return;
+    if (e.key === 'ArrowDown') { H = stage.clientHeight || 600; commit(1, 0); }
+    else if (e.key === 'ArrowUp') { H = stage.clientHeight || 600; commit(-1, 0); }
+  });
+  window.__ekShortsGo = function(d){ H = stage.clientHeight || 600; if (!busy) commit(d, 0); };
+})();
+

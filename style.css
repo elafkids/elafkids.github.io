@@ -361,3 +361,14 @@ body.ek-cinema{background:#0b0b10}
 .ek-seek-bub.on{display:block}
 .ek-seek-img{width:160px;height:90px;background-repeat:no-repeat;background-size:1600px auto}
 .ek-seek-t{color:#fff;font-weight:700;font-size:.8rem;padding:2px 0 3px;background:#000}
+
+body[data-page="shorts"] .ek-stage{touch-action:none;overscroll-behavior:contain}
+body[data-page="shorts"] .ek-mv{transform:translate3d(0,var(--dy,0px),0);will-change:transform}
+body[data-page="shorts"] .ek-stage .blur.ek-mv{transform:translate3d(0,var(--dy,0px),0) scale(1.35)}
+.ek-nbr{position:absolute;inset:0;display:none;place-items:center;z-index:2;will-change:transform;overflow:hidden;background:#0d0d12;pointer-events:none}
+.ek-nbr.on{display:grid}
+.ek-nbr .nb-blur{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(50px) brightness(.45);transform:scale(1.35)}
+.ek-nbr .nb-img{position:relative;height:100%;max-width:min(100%,calc((100dvh - 59px - var(--barnav-h))*9/16));aspect-ratio:9/16;object-fit:cover}
+.ek-nbr .nb-meta{position:absolute;bottom:18px;inset-inline-start:14px;inset-inline-end:76px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ek-nbr .st{font-weight:800;font-size:1.05rem}
+.ek-nbr .ss{font-size:.85rem;opacity:.85;margin-top:2px}

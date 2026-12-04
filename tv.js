@@ -44,7 +44,7 @@
   function row(title, html){ return '<section class="tv-row"><h2>' + title + '</h2><div class="tv-rail">' + html + '</div></section>'; }
   function top(tab){
     var t = function(k, label){ return '<div class="tvf tv-tab' + (tab === k ? ' cur' : '') + '" data-key="t:' + k + '" data-act="nav" data-id="' + k + '">' + label + '</div>'; };
-    return '<div class="tv-top"><div class="tv-logo"><i></i><span>إيلاف <em>كيدز</em></span></div>' +
+    return '<div class="tv-top' + (tab === 'home' ? ' ov' : '') + '"><div class="tv-logo"><i></i><span>إيلاف <em>كيدز</em></span></div>' +
       t('home', 'الرئيسية') + t('series', 'المسلسلات') + t('all', 'كل الحكايات') + t('pair', tvTok ? 'حسابي' : 'تسجيل الدخول') + '</div>';
   }
 
@@ -196,7 +196,7 @@
         if (rail) { var rr = rail.getBoundingClientRect(), er = el.getBoundingClientRect(); rail.scrollLeft += (er.left + er.width / 2) - (rr.left + rr.width / 2); }
         var mr = main.getBoundingClientRect(), r2 = el.getBoundingClientRect();
         var target = main.scrollTop + (r2.top + r2.height / 2) - (mr.top + mr.height * 0.45);
-        main.scrollTop = el.closest('.tv-top') ? 0 : Math.max(0, target);
+        main.scrollTop = (el.closest('.tv-top') || el.closest('.tv-ban')) ? 0 : Math.max(0, target);
       }
     } catch (e) {}
   }

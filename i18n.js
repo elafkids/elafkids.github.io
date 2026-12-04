@@ -5,6 +5,15 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'الألعاب - إيلاف كيدز': 'Games - Elaf Kids', 'لعبة الذاكرة - إيلاف كيدز': 'Memory Game - Elaf Kids',
+    'ألعاب أطفال ممتعة وآمنة مع إيلاف وأصحابها على إيلاف كيدز.': 'Fun and safe kids games with Elaf and her friends on Elaf Kids.',
+    'لعبة الذاكرة: دوّر على الصور المتشابهة مع إيلاف وأصحابها.': 'Memory game: find the matching pictures with Elaf and her friends.',
+    'الألعاب 🎮': 'Games 🎮', '🎮 ألعاب إيلاف': '🎮 Elaf Games', 'العب وإتسلى مع إيلاف وأصحابها': 'Play and have fun with Elaf and her friends',
+    'لعبة الذاكرة': 'Memory Game', 'دوّر على الصور المتشابهة مع إيلاف وأصحابها': 'Find the matching pictures with Elaf and her friends',
+    'العب الآن': 'Play now', 'ألعاب جديدة قريباً': 'New games coming soon', 'كل فترة هنضيف لعبة جديدة': 'We add a new game every so often',
+    '› كل الألعاب': '‹ All games', 'كل الألعاب': 'All games', '🧠 لعبة الذاكرة': '🧠 Memory Game', 'سهل': 'Easy', 'متوسط': 'Medium', 'صعب': 'Hard',
+    'الحركات:': 'Moves:', 'الأفضل:': 'Best:', 'لعبة جديدة 🔄': 'New game 🔄', 'برافو يا بطل! 🎉': 'Well done, champ! 🎉', 'العب تاني': 'Play again',
+    'خلصتها في': 'You finished in', 'حركة': 'moves',
     'منور جزيرتي يا بطل! تحب أساعدك إزاي؟': 'Welcome to my island, champ! How can I help?',
     'شغّل حكاية': 'Play a story',
     'وريني المسلسلات': 'Show me the series',

@@ -552,7 +552,7 @@ var EKCC = (function(){
   }
   if (hasQ) { var h0 = wantH(); if (h0 !== 1080) setH(h0, false); }
   // ---- English audio (AI voice) synced to the video ----
-  var EN_AUDIO = { rabbit: 1, doctor: 1, "magic-city": 1, moon: 1 }, aud = null, aLang = localStorage.getItem('ek-al') || 'ar';
+  var EN_AUDIO = EN_AUDIO_IDS, aud = null, aLang = localStorage.getItem('ek-al') || 'ar';
   function hasA(){ return !!EN_AUDIO[v.id]; }
   function aSync(force){
     if (!aud) return;

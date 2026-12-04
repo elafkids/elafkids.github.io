@@ -7,7 +7,7 @@ function lcard(c) {
   return `<a class="ek-card" href="live.html?c=${c.id}">
     <div class="ek-thumb ek-lthumb" style="background:${c.g}">
       <span class="ek-lemoji">${c.emoji}</span>
-      <span class="ek-live-badge"><span class="dot"></span>مباشر</span>
+      <span class="ek-live-badge"><span class="dot"></span>${c.edu ? 'حسب الجدول' : 'مباشر'}</span>
       ${c.en ? '<span class="ek-en-badge">English 🔤</span>' : ''}
     </div>
     <div class="ek-cmeta">
@@ -34,7 +34,7 @@ if (!cur) {
     <div class="ek-lhead">
       <span class="ek-lava" style="background:${cur.g}">${cur.emoji}</span>
       <div>
-        <div class="ek-title">${cur.name} <span class="ek-live-badge inl"><span class="dot"></span>مباشر</span></div>
+        <div class="ek-title">${cur.name} <span class="ek-live-badge inl"><span class="dot"></span>${cur.edu ? 'حسب الجدول' : 'مباشر'}</span></div>
         <div class="ek-sub">${cur.desc} · بث مباشر من قناة ${cur.name} على يوتيوب</div>
       </div>
     </div>

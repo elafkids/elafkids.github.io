@@ -414,7 +414,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 100;
+var EK_BUILD = 101;
 (function(){
   function hardRefresh(){
     try{

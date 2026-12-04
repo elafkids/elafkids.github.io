@@ -313,6 +313,48 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "car-sharing",
+    title: "إيلاف والمشاركة الحلوة",
+    desc: "إيلاف بتتعلم إن المشاركة مع صحابها حلوة.",
+    src: "videos/car-sharing.mp4",
+    short: "videos/car-sharing.mp4",
+    thumb: "thumbs/car-sharing.jpg",
+    dur: "0:55",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "car-honesty",
+    title: "إيلاف والصدق",
+    desc: "إيلاف بتتعلم قد إيه الصدق حلو.",
+    src: "videos/car-honesty.mp4",
+    short: "videos/car-honesty.mp4",
+    thumb: "thumbs/car-honesty.jpg",
+    dur: "0:54",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "car-teeth",
+    title: "إيلاف وفرشاة الأسنان",
+    desc: "إيلاف بتتعلم تفرش سنانها كل يوم.",
+    src: "videos/car-teeth.mp4",
+    short: "videos/car-teeth.mp4",
+    thumb: "thumbs/car-teeth.jpg",
+    dur: "0:59",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

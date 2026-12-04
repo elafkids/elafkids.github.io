@@ -9,6 +9,7 @@ function card(v, prog){
   return `<a class="ek-card" href="watch.html?v=${v.id}">
     <div class="ek-thumb">
       <img src="${v.thumb}" alt="${v.title}" loading="lazy">
+      ${v.short ? `<video class="ek-pv" muted loop playsinline webkit-playsinline preload="none" poster="${v.thumb}" data-src="${v.short}"></video>` : ''}
       ${v.badge ? `<span class="ek-new">${v.badge}</span>` : ''}
       <span class="ek-dur">${v.dur}</span>
       ${prog != null ? `<div class="ek-prog"><i style="width:${Math.round(prog * 100)}%"></i></div>` : ''}
@@ -121,31 +122,13 @@ function renderHome(list){
     .sort((a, b) => (EK.hist[b.id] || 0) - (EK.hist[a.id] || 0));
   if (cont.length)
     parts.push(shelf('▶', 'أكمل المشاهدة', cont.map(v => card(v, EK.pos[v.id] / durSec(v))).join('')));
-  // أحدث مغامرات إيلاف
-  if (byPub.length)
-    parts.push(shelf('🌟', 'أحدث مغامرات إيلاف', byPub.slice(0, 10).map(v => card(v)).join('')));
-  // قصص قد تعجبك: categories the child actually watched or liked
-  const catScore = {};
-  Object.keys(EK.hist).forEach(id => { const v = VIDEOS.find(x => x.id === id); if (v) catScore[v.cat] = (catScore[v.cat] || 0) + 2; });
-  Object.keys(EK.likes).forEach(id => { if (EK.likes[id]) { const v = VIDEOS.find(x => x.id === id); if (v) catScore[v.cat] = (catScore[v.cat] || 0) + 3; } });
-  const topCats = Object.keys(catScore).sort((a, b) => catScore[b] - catScore[a]);
-  if (topCats.length) {
-    const seen = new Set(cont.map(v => v.id));
-    const sugg = byPub.filter(v => topCats.includes(v.cat) && !seen.has(v.id) && !EK.pos[v.id]).slice(0, 10);
-    if (sugg.length)
-      parts.push(shelf('🎈', 'قصص قد تعجبك', sugg.map(v => card(v)).join('')));
-  }
-  // قنوات: avatar row
+  // YouTube-style vertical feed: every video as a full-width row, newest first
+  const seenIds = new Set(cont.map(v => v.id));
   if (typeof CHANNELS !== 'undefined' && CHANNELS.length > 1) {
     const chRow = CHANNELS.map(c => `<a class="ek-chdot" href="index.html?ch=${c.id}"><img src="${c.avatar}" alt="${c.name}"><span>${c.name}</span></a>`).join('');
     parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">📺 القنوات <a class="ek-seeall" href="index.html?view=channels">المزيد</a></h2><div class="ek-shelf-row">${chRow}</div></section>`);
   }
-  // one horizontal shelf per category
-  CATS.filter(c => c !== 'الكل').forEach(c => {
-    const vs = byPub.filter(v => v.cat === c).slice(0, 12);
-    if (vs.length < 1) return;
-    parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">${CAT_ICONS[c] || ''} ${c} <a class="ek-seeall" href="index.html?cat=${encodeURIComponent(c)}">المزيد</a></h2><div class="ek-shelf-row">${vs.map(v => card(v)).join('')}</div></section>`);
-  });
+  parts.push(byPub.map(v => card(v, seenIds.has(v.id) ? EK.pos[v.id] / durSec(v) : undefined)).join(''));
   grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
 }
 
@@ -219,3 +202,56 @@ paintChips();
 render();
 
 document.addEventListener('ek-catalog', () => { paintChips(); render(); });
+
+
+// ---- Inline muted autoplay feed (one video at a time, the one most in view) ----
+(function(){
+  var io = null, ratios = new Map(), playing = null;
+  function stop(v){ try { v.pause(); } catch(e){} if (playing === v) playing = null; v.closest('.ek-thumb') && v.closest('.ek-thumb').classList.remove('playing'); }
+  function start(v){
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    v.muted = true;
+    var p = v.play();
+    if (p && p.then) p.then(function(){ v.closest('.ek-thumb').classList.add('playing'); }).catch(function(){});
+    playing = v;
+  }
+  function pick(){
+    var best = null, br = 0;
+    ratios.forEach(function(r, v){ if (r > br) { br = r; best = v; } });
+    if (best && br >= 0.55) {
+      if (playing && playing !== best) stop(playing);
+      if (playing !== best) start(best);
+    } else if (playing) stop(playing);
+  }
+  function arm(){
+    if (io) io.disconnect();
+    ratios.clear(); playing = null;
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) ratios.set(e.target, e.intersectionRatio); else { ratios.delete(e.target); if (playing === e.target) stop(e.target); } });
+      pick();
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1], rootMargin: '-59px 0px -64px 0px' });
+    document.querySelectorAll('#grid video.ek-pv').forEach(function(v){ io.observe(v.closest('.ek-thumb')); ratios.delete(v); });
+    // observe the thumb box but track its video
+    ratios = new Map();
+  }
+  // observe thumbs; map thumb -> video
+  function arm2(){
+    if (io) io.disconnect();
+    ratios = new Map(); playing = null;
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v = e.target.querySelector('video.ek-pv'); if (!v) return;
+        if (e.isIntersecting && e.intersectionRatio > 0) ratios.set(v, e.intersectionRatio);
+        else { ratios.delete(v); if (playing === v) stop(v); }
+      });
+      pick();
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1], rootMargin: '-59px 0px -64px 0px' });
+    document.querySelectorAll('#grid .ek-thumb').forEach(function(t){ if (t.querySelector('video.ek-pv')) io.observe(t); });
+  }
+  var tm;
+  new MutationObserver(function(){ clearTimeout(tm); tm = setTimeout(arm2, 80); }).observe(grid, { childList: true });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) { if (playing) stop(playing); } else pick(); });
+  arm2();
+})();

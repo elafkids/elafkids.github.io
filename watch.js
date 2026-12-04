@@ -413,32 +413,42 @@ if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => doc
   bar.addEventListener('pointerleave', function(){ if (!dragging) { bub.classList.remove('on'); if (vid.duration) setPct(vid.currentTime / vid.duration); } });
 })();
 
-// ---- Captions (Arabic subtitles, machine-transcribed WebVTT) ----
-(function(){
-  if (!vid) return;
-  var tr = document.createElement('track');
-  tr.kind = 'subtitles'; tr.srclang = 'ar'; tr.label = 'عربي'; tr.src = 'subs/' + v.id + '.vtt';
-  vid.appendChild(tr);
+// ---- Captions (Arabic + English WebVTT; off / عربي / English) ----
+var EKCC = (function(){
+  if (!vid) return null;
+  var T = {};
+  [['ar','عربي','subs/' + v.id + '.vtt'], ['en','English','subs/' + v.id + '.en.vtt']].forEach(function(x){
+    var tr = document.createElement('track');
+    tr.kind = 'subtitles'; tr.srclang = x[0]; tr.label = x[1]; tr.src = x[2];
+    vid.appendChild(tr); T[x[0]] = tr;
+  });
   var btn = document.createElement('button');
   btn.className = 'ek-pill'; btn.id = 'ccbtn'; btn.style.display = 'none';
   btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg><span>ترجمة</span>';
   var host = document.getElementById('cinemabtn');
   if (host && host.parentNode) host.parentNode.insertBefore(btn, host);
-  var want = localStorage.getItem('ek-cc') === 'on';
+  function stored(){ var s = localStorage.getItem('ek-cc'); return s === 'en' ? 'en' : (s === 'ar' || s === 'on') ? 'ar' : 'off'; }
+  var want = stored(), last = want === 'off' ? (localStorage.getItem('ek-cc-last') || 'ar') : want;
+  function trackOf(l){ for (var i = 0; i < vid.textTracks.length; i++) if (vid.textTracks[i].language === l) return vid.textTracks[i]; return null; }
   function apply(){
-    var t = vid.textTracks && vid.textTracks[0];
-    if (!t) return;
-    t.mode = want ? 'showing' : 'hidden';
-    btn.classList.toggle('liked', want);
+    ['ar', 'en'].forEach(function(l){ var t = trackOf(l); if (t) t.mode = (want === l) ? 'showing' : 'hidden'; });
+    btn.classList.toggle('liked', want !== 'off');
   }
-  tr.addEventListener('load', function(){ btn.style.display = ''; apply(); });
-  tr.addEventListener('error', function(){ btn.style.display = 'none'; });
-  vid.addEventListener('loadedmetadata', apply);
-  btn.addEventListener('click', function(){
-    want = !want; localStorage.setItem('ek-cc', want ? 'on' : 'off'); apply();
+  function set(l){
+    want = l; localStorage.setItem('ek-cc', l);
+    if (l !== 'off') { last = l; localStorage.setItem('ek-cc-last', l); }
+    apply();
+  }
+  function cur(){ var l = 'off'; ['ar', 'en'].forEach(function(k){ var t = trackOf(k); if (t && t.mode === 'showing') l = k; }); return l; }
+  ['ar', 'en'].forEach(function(l){
+    T[l].addEventListener('load', function(){ btn.style.display = ''; apply(); });
+    T[l].addEventListener('error', function(){ });
   });
-  // iPhone's own player menu can change the track too: keep the pill in sync
-  try { vid.textTracks.addEventListener('change', function(){ var t = vid.textTracks[0]; if (t) { want = t.mode === 'showing'; btn.classList.toggle('liked', want); } }); } catch(e){}
+  vid.addEventListener('loadedmetadata', apply);
+  btn.addEventListener('click', function(){ set(want === 'off' ? last : 'off'); });
+  // iPhone's own player menu can change the track too: keep state in sync
+  try { vid.textTracks.addEventListener('change', function(){ var c = cur(); if (c !== want) { want = c; if (c !== 'off') last = c; localStorage.setItem('ek-cc', c); btn.classList.toggle('liked', c !== 'off'); } }); } catch(e){}
+  return { set: set, cur: cur, toggle: function(){ set(cur() === 'off' ? last : 'off'); } };
 })();
 
 // ---- YouTube-style player UI (custom controls, gear menu, child lock) ----
@@ -495,8 +505,8 @@ if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => doc
   if (!castOk) $('[data-a=cast]').style.display = 'none';
   // captions state
   var ccBtn = document.getElementById('ccbtn');
-  function ccOn(){ var t = vid.textTracks && vid.textTracks[0]; return !!t && t.mode === 'showing'; }
-  function ccToggle(){ if (ccBtn) ccBtn.click(); else if (vid.textTracks[0]) vid.textTracks[0].mode = ccOn() ? 'hidden' : 'showing'; paintCC(); }
+  function ccOn(){ return !!EKCC && EKCC.cur() !== 'off'; }
+  function ccToggle(){ if (EKCC) EKCC.toggle(); paintCC(); }
   function paintCC(){ $('[data-a=cc]').classList.toggle('on', ccOn()); }
   setInterval(paintCC, 800);
   // sheets
@@ -517,13 +527,13 @@ if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => doc
     sheet('الإعدادات ⚙️', [
       { t: 'الجودة', ic: '🎚️', val: 'تلقائي' + (q ? ' (' + q + ')' : ''), k: 'q' },
       { t: 'سرعة التشغيل', ic: '⏩', val: sp, k: 's' },
-      { t: 'الترجمة', ic: '🔤', val: ccOn() ? 'عربي' : 'مقفولة', k: 'c' },
+      { t: 'الترجمة', ic: '🔤', val: !EKCC ? 'مقفولة' : EKCC.cur() === 'ar' ? 'عربي' : EKCC.cur() === 'en' ? 'English' : 'مقفولة', k: 'c' },
       { t: 'وضع السينما', ic: '🎬', val: document.body.classList.contains('ek-cinema') ? 'شغال' : 'مقفول', k: 'm' },
       { t: 'قفل الشاشة', ic: '🔒', val: '', k: 'l' }
     ], function(r){
       if (r.k === 'q') { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }, ], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
       else if (r.k === 's') sheet('سرعة التشغيل', [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(function(s){ return { t: s === 1 ? 'عادي' : s + 'x', s: s, on: vid.playbackRate === s }; }), function(x){ vid.playbackRate = x.s; var l = document.getElementById('speedlb'); if (l) l.textContent = 'السرعة ' + x.s + 'x'; }, openMain);
-      else if (r.k === 'c') sheet('الترجمة', [{ t: 'مقفولة', on: !ccOn(), v: 0 }, { t: 'عربي', on: ccOn(), v: 1 }], function(x){ if (!!x.v !== ccOn()) ccToggle(); }, openMain);
+      else if (r.k === 'c') sheet('الترجمة', [{ t: 'مقفولة', on: !ccOn(), v: 'off' }, { t: 'عربي', on: !!EKCC && EKCC.cur() === 'ar', v: 'ar' }, { t: 'English', on: !!EKCC && EKCC.cur() === 'en', v: 'en' }], function(x){ if (EKCC) EKCC.set(x.v); paintCC(); }, openMain);
       else if (r.k === 'm') document.getElementById('cinemabtn').click();
       else if (r.k === 'l') lock(true);
     });

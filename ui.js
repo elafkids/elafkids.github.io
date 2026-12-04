@@ -19,7 +19,27 @@ const EK = {
   plsNew(name) { const id = 'p' + Date.now().toString(36); this.pls[id] = { name, vids: [], ts: Date.now() }; this.save('pls'); return id; },
   plsToggle(pid, vid) { const p = this.pls[pid]; if (!p) return false; const i = p.vids.indexOf(vid); if (i >= 0) p.vids.splice(i, 1); else p.vids.push(vid); this.save('pls'); return i < 0; },
   save(k) { localStorage.setItem(ekKidKey('ek-' + k), JSON.stringify(this[k])); },
-  views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
+  vc: (function(){ try { return JSON.parse(localStorage.getItem('ek-vc') || '{}'); } catch (e) { return {}; } })(),
+  views(v) { return (this.vc && this.vc[v.id]) || 0; },
+  vtxt(v) { const n = this.views(v); return n > 0 ? this.fmtViews(n) + ' مشاهدة' : 'جديد'; },
+  paintViews() { document.querySelectorAll('.vw[data-v]').forEach(el => { const t = this.vtxt({ id: el.dataset.v }); if (el.textContent !== t) el.textContent = t; }); },
+  loadViews() {
+    if (typeof SUPA_URL === 'undefined') return;
+    fetch(SUPA_URL + '/rest/v1/video_views?select=video_id,views', { headers: { apikey: SUPA_KEY } })
+      .then(r => r.ok ? r.json() : []).then(rows => {
+        rows.forEach(r => { this.vc[r.video_id] = +r.views; });
+        try { localStorage.setItem('ek-vc', JSON.stringify(this.vc)); } catch (e) {}
+        this.paintViews();
+      }).catch(() => {});
+  },
+  bump(id) {
+    if (typeof SUPA_URL === 'undefined') return;
+    const k = 'ek-bump-' + id, last = +localStorage.getItem(k) || 0;
+    if (Date.now() - last < 30 * 60 * 1000) return;
+    localStorage.setItem(k, '' + Date.now());
+    fetch(SUPA_URL + '/rest/v1/rpc/bump_view', { method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id }) })
+      .then(r => r.ok ? r.json() : null).then(n => { if (n) { this.vc[id] = +n; try { localStorage.setItem('ek-vc', JSON.stringify(this.vc)); } catch (e) {} this.paintViews(); } }).catch(() => {});
+  },
   fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
   relDate(iso) {
     const d = (Date.now() - new Date(iso + 'T12:00:00')) / 864e5;
@@ -389,7 +409,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 52;
+var EK_BUILD = 53;
 (function(){
   function hardRefresh(){
     try{
@@ -450,3 +470,5 @@ var EK_BUILD = 52;
   addEventListener('load', scan);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+;(function(){ function go(){ if (typeof EK !== 'undefined') { EK.paintViews(); EK.loadViews(); setInterval(function(){ EK.paintViews(); }, 1500); } } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();

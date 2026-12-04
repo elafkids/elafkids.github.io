@@ -29,7 +29,7 @@ document.getElementById('watch').innerHTML = `
       <video id="wp" src="${v.src}" poster="${v.thumb}" controls playsinline preload="metadata"></video>
     </div>
     <h1 class="ek-wtitle">${v.title}</h1>
-    <div class="ek-wmeta">${EK.fmtViews(EK.views(v))} مشاهدة · ${EK.relDate(v.published)} · ${CAT_ICONS[v.cat] || ''} ${v.cat}</div>
+    <div class="ek-wmeta"><span class="vw" data-v="${v.id}">${EK.vtxt(v)}</span> · ${EK.relDate(v.published)} · ${CAT_ICONS[v.cat] || ''} ${v.cat}</div>
     <div class="ek-chan">
       <img src="${chanOf(v).avatar}" alt="${chanOf(v).name}">
       <div><div class="cn">${chanOf(v).name}</div><div class="cs">${chanOf(v).tagline}</div></div>
@@ -74,7 +74,7 @@ document.getElementById('watch').innerHTML = `
     <h2>حكايات تانية</h2>
     ${others.map(o => `<a class="ek-nitem" href="watch.html?v=${o.id}">
       <span class="nth"><img src="${o.thumb}" alt="${o.title}" loading="lazy"><span class="ek-dur">${o.dur}</span></span>
-      <span><span class="nt">${o.title}</span><div class="ns">${EK.fmtViews(EK.views(o))} مشاهدة · ${EK.relDate(o.published)}</div></span>
+      <span><span class="nt">${o.title}</span><div class="ns"><span class="vw" data-v="${o.id}">${EK.vtxt(o)}</span> · ${EK.relDate(o.published)}</div></span>
     </a>`).join('')}
   </aside>`;
 
@@ -312,6 +312,7 @@ new IntersectionObserver((entries) => {
 // history + view count
 vid.addEventListener('play', () => {
   if (!EK.viewed[id]) { EK.viewed[id] = 1; EK.save('viewed'); }
+  setTimeout(function(){ if (!vid.paused) EK.bump(id); }, 3000);
   EK.hist[id] = Date.now(); EK.save('hist');
 });
 
@@ -520,18 +521,46 @@ var EKCC = (function(){
     var bk = ov.querySelector('.plback'); if (bk) bk.addEventListener('click', function(){ ov.remove(); back(); });
     ov.querySelectorAll('.ek-sheet-row').forEach(function(b){ b.addEventListener('click', function(){ ov.remove(); onPick(rows[+b.dataset.i]); }); });
   }
-  function qualityLabel(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; }
+  // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
+  var QH = [1080, 720, 480, 360];
+  var hasQ = /^videos\/[^\/]+\.mp4$/.test(v.src || '');
+  function srcFor(h){ return h === 1080 ? v.src : v.src.replace(/\.mp4$/, '-' + h + '.mp4'); }
+  function autoH(){
+    var c = navigator.connection || {}, d = c.downlink;
+    if (c.saveData) return 360;
+    if (!d) return 720;
+    return d >= 4 ? 1080 : d >= 1.5 ? 720 : d >= 0.7 ? 480 : 360;
+  }
+  var qPref = localStorage.getItem('ek-q') || 'auto', curH = 1080;
+  function wantH(){ return qPref === 'auto' ? autoH() : (+qPref || 720); }
+  function setH(h, keep){
+    if (!hasQ || h === curH) return;
+    var t = keep ? vid.currentTime : 0, was = !vid.paused, rate = vid.playbackRate;
+    curH = h; vid.src = srcFor(h);
+    vid.addEventListener('loadedmetadata', function f(){
+      vid.removeEventListener('loadedmetadata', f);
+      try { if (t > 0) vid.currentTime = t; } catch (e) {}
+      vid.playbackRate = rate;
+      if (was) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+    });
+  }
+  if (hasQ) { var h0 = wantH(); if (h0 !== 1080) setH(h0, false); }
+  function qualityLabel(){ return hasQ ? curH + 'p' : (function(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; })(); }
+  function qVal(){ return qPref === 'auto' ? 'تلقائي (' + qualityLabel() + ')' : qualityLabel(); }
   function openMain(){
     var sp = vid.playbackRate === 1 ? 'عادي' : vid.playbackRate + 'x';
     var q = qualityLabel();
     sheet('الإعدادات ⚙️', [
-      { t: 'الجودة', ic: '🎚️', val: 'تلقائي' + (q ? ' (' + q + ')' : ''), k: 'q' },
+      { t: 'الجودة', ic: '🎚️', val: hasQ ? qVal() : 'تلقائي' + (q ? ' (' + q + ')' : ''), k: 'q' },
       { t: 'سرعة التشغيل', ic: '⏩', val: sp, k: 's' },
       { t: 'الترجمة', ic: '🔤', val: !EKCC ? 'مقفولة' : EKCC.cur() === 'ar' ? 'عربي' : EKCC.cur() === 'en' ? 'English' : 'مقفولة', k: 'c' },
       { t: 'وضع السينما', ic: '🎬', val: document.body.classList.contains('ek-cinema') ? 'شغال' : 'مقفول', k: 'm' },
       { t: 'قفل الشاشة', ic: '🔒', val: '', k: 'l' }
     ], function(r){
-      if (r.k === 'q') { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }, ], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
+      if (r.k === 'q') {
+        if (!hasQ) { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
+        else sheet('الجودة', [{ t: 'تلقائي (' + autoH() + 'p)', on: qPref === 'auto', v: 'auto' }].concat(QH.map(function(h){ return { t: h + 'p', on: qPref !== 'auto' && curH === h, v: '' + h }; })), function(x){ qPref = x.v; localStorage.setItem('ek-q', qPref); setH(wantH(), true); }, openMain);
+      }
       else if (r.k === 's') sheet('سرعة التشغيل', [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(function(s){ return { t: s === 1 ? 'عادي' : s + 'x', s: s, on: vid.playbackRate === s }; }), function(x){ vid.playbackRate = x.s; var l = document.getElementById('speedlb'); if (l) l.textContent = 'السرعة ' + x.s + 'x'; }, openMain);
       else if (r.k === 'c') sheet('الترجمة', [{ t: 'مقفولة', on: !ccOn(), v: 'off' }, { t: 'عربي', on: !!EKCC && EKCC.cur() === 'ar', v: 'ar' }, { t: 'English', on: !!EKCC && EKCC.cur() === 'en', v: 'en' }], function(x){ if (EKCC) EKCC.set(x.v); paintCC(); }, openMain);
       else if (r.k === 'm') document.getElementById('cinemabtn').click();

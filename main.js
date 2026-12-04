@@ -19,7 +19,7 @@ function card(v, prog){
       <div>
         <div class="ek-title">${v.title}</div>
         <div class="ek-sub">${chanOf(v).name} ✓</div>
-        <div class="ek-sub">${EK.fmtViews(EK.views(v))} مشاهدة · ${EK.relDate(v.published)}</div>
+        <div class="ek-sub"><span class="vw" data-v="${v.id}">${EK.vtxt(v)}</span> · ${EK.relDate(v.published)}</div>
       </div>
     </div>
     <div class="ek-cacts" data-vid="${v.id}">

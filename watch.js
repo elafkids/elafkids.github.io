@@ -328,3 +328,5 @@ vid.addEventListener('ended', () => {
     location.href = 'watch.html?v=' + n.id;
   }
 });
+
+if (new URLSearchParams(location.search).get('pl') === '1') setTimeout(() => document.getElementById('plbtn').click(), 300);

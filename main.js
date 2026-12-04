@@ -21,8 +21,56 @@ function card(v, prog){
         <div class="ek-sub">${EK.fmtViews(EK.views(v))} مشاهدة · ${EK.relDate(v.published)}</div>
       </div>
     </div>
+    <div class="ek-cacts" data-vid="${v.id}">
+      <span role="button" class="ek-cact${EK.likes[v.id] ? ' on' : ''}" data-act="like" title="حبيتها"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span>
+      <span role="button" class="ek-cact" data-act="comments" title="تعليقات"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></span>
+      <span role="button" class="ek-cact${EK.later[v.id] ? ' on' : ''}" data-act="save" title="حفظ"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>
+      <span role="button" class="ek-cact" data-act="more" title="المزيد"><svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></span>
+    </div>
   </a>`;
 }
+// card action row (like / comments / save / more), works on every listing
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ek-cact');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const vid = b.parentElement.dataset.vid;
+  const act = b.dataset.act;
+  if (act === 'like') {
+    EK.likes[vid] = !EK.likes[vid]; if (!EK.likes[vid]) delete EK.likes[vid];
+    EK.save('likes'); b.classList.toggle('on', !!EK.likes[vid]);
+  } else if (act === 'save') {
+    EK.later[vid] = !EK.later[vid]; if (!EK.later[vid]) delete EK.later[vid];
+    EK.save('later'); b.classList.toggle('on', !!EK.later[vid]);
+  } else if (act === 'comments') {
+    alert('التعليقات قريبًا! 💬');
+  } else if (act === 'more') {
+    const old = document.getElementById('cardmore'); if (old) old.remove();
+    const ov = document.createElement('div');
+    ov.className = 'ek-sheet-ov'; ov.id = 'cardmore';
+    ov.innerHTML = `<div class="ek-sheet"><div class="ek-sheet-h">خيارات إضافية ⋮</div>
+      <button class="ek-sheet-row" data-m="share"><span class="ic">📤</span><span>شير الفيديو</span></button>
+      <button class="ek-sheet-row" data-m="pl"><span class="ic">📋</span><span>أضف لقايمة</span></button>
+      <button class="ek-sheet-row" data-m="report"><span class="ic">🚩</span><span>إبلاغ عن الفيديو</span></button></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', ev => { if (ev.target === ov) ov.remove(); });
+    ov.querySelectorAll('.ek-sheet-row').forEach(r => r.addEventListener('click', () => {
+      const m = r.dataset.m;
+      if (m === 'share') {
+        const url = location.origin + '/watch.html?v=' + vid;
+        if (navigator.share) navigator.share({ url }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url);
+        ov.remove();
+      } else if (m === 'pl') {
+        location.href = 'watch.html?v=' + vid + '&pl=1';
+      } else {
+        try { const l = JSON.parse(localStorage.getItem('ek-reports') || '[]'); l.push({ id: vid, reason: 'card', ts: Date.now() }); localStorage.setItem('ek-reports', JSON.stringify(l)); } catch (x) {}
+        ov.querySelector('.ek-sheet').innerHTML = '<div class="ek-sheet-h">شكرًا! هنراجع الفيديو ده. 🙏</div>';
+        setTimeout(() => ov.remove(), 1400);
+      }
+    }));
+  }
+}, true);
 function plCard(pid){
   const p = EK.pls[pid];
   const first = VIDEOS.find(v => v.id === p.vids[0]);

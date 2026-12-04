@@ -72,11 +72,19 @@ EK.cloudPull = async function (force) {
     const st = rows[0] && rows[0].state;
     if (!st || !st.updatedAt) return false;
     if (st.updatedAt <= +(localStorage.getItem('ek-sync-ts') || 0)) return false;
-    // Restore per-child data
+    // Restore per-child data with merge for objects
     const kid = st.activeKid || '_shared';
     SYNC_KEYS.forEach(k => {
       const key = kid + ':' + k;
-      if (st[key]) { EK[k] = st[key]; EK._saveRaw(k); }
+      if (st[key]) {
+        // For objects like likes/hist, merge cloud into local (local wins for same keys)
+        if (typeof st[key] === 'object' && !Array.isArray(st[key])) {
+          EK[k] = Object.assign({}, st[key], EK[k]);
+        } else {
+          EK[k] = st[key];
+        }
+        EK._saveRaw(k);
+      }
     });
     if (st.kids) { EK.kids = st.kids; localStorage.setItem('ek-kids', JSON.stringify(st.kids)); }
     EK.activeKid = st.activeKid || '';

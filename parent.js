@@ -47,13 +47,27 @@ EK.pBedtimeNow = function () {
   return from <= to ? (now >= from && now < to) : (now >= from || now < to);
 };
 function pToday() { return new Date().toISOString().slice(0, 10); }
-EK.usage = Object.assign({ d: pToday(), secs: 0 }, JSON.parse(localStorage.getItem('ek-usage') || '{}'));
+// Per-child usage tracking
+function pUsageKey() {
+  const kid = localStorage.getItem('ek-active-kid') || '_shared';
+  return 'ek-usage-' + kid;
+}
+
+EK.usage = Object.assign({ d: pToday(), secs: 0 }, JSON.parse(localStorage.getItem(pUsageKey()) || '{}'));
 if (EK.usage.d !== pToday()) EK.usage = { d: pToday(), secs: 0 };
-function usageSave() { localStorage.setItem('ek-usage', JSON.stringify(EK.usage)); }
+function usageSave() { localStorage.setItem(pUsageKey(), JSON.stringify(EK.usage)); }
+
+// Get per-child limit (falls back to global limit)
+EK.pGetLimit = function() {
+  const kid = EK.kids && EK.kids.find(k => k.id === EK.activeKid);
+  return (kid && kid.limitMin) || EK.parent.limitMin || 0;
+};
+
 EK.pLimitHit = function () {
-  if (!EK.parent.limitMin) return false;
+  const limit = EK.pGetLimit();
+  if (!limit) return false;
   if (EK.parent.unlockDate === pToday()) return false;
-  return EK.usage.secs >= EK.parent.limitMin * 60;
+  return EK.usage.secs >= limit * 60;
 };
 EK.pBlocked = function () {
   if (EK.parent.unlockDate === pToday()) return null;

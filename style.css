@@ -580,3 +580,19 @@ a.gm-card:focus,a.gm-card:hover{outline:3px solid var(--ek-purple)}
 .cl-opt.ok{border-color:var(--ek-teal);background:#e8fbfb}
 .cl-opt.bad{opacity:.35}
 .cl-msg{text-align:center;font-weight:800;font-size:1.2rem;min-height:2em;margin-top:14px}
+.co-pics{display:flex;flex-wrap:wrap;margin:8px 0}
+.co-pic{width:74px;margin-inline-end:8px;margin-bottom:8px;background:#fff;border:3px solid var(--ek-border);border-radius:14px;padding:4px;text-align:center;font-size:.75rem;font-weight:700}
+.co-pic svg{width:100%;height:auto;display:block}
+.co-pic svg .r{fill:#fff;stroke:#333;stroke-width:6}.co-pic svg .f{fill:#333}.co-pic svg .fl{fill:none;stroke:#333;stroke-width:6}
+.co-pic.on{border-color:var(--ek-purple)}
+.co-pal{display:flex;flex-wrap:wrap;margin:6px 0}
+.co-sw{width:40px;height:40px;border-radius:50%;margin-inline-end:8px;margin-bottom:8px;border:3px solid #fff;box-shadow:0 0 0 2px var(--ek-border)}
+.co-sw.on{box-shadow:0 0 0 4px var(--ek-purple)}
+.co-sw:focus{outline:3px solid var(--ek-purple);outline-offset:2px}
+.co-canvas{background:#fff;border:2px solid var(--ek-border);border-radius:18px;max-width:480px;margin:6px auto;box-shadow:var(--ek-shadow)}
+.co-canvas svg{display:block}
+.co-canvas .r{stroke:#333;stroke-width:4;stroke-linejoin:round;cursor:pointer}
+.co-canvas .f{fill:#333}
+.co-canvas .fl{fill:none;stroke:#333;stroke-width:4;stroke-linecap:round}
+.co-canvas .r:focus{outline:none;stroke:var(--ek-purple);stroke-width:7}
+.co-tools{justify-content:center}.co-tools .mm-new{margin:0 6px}

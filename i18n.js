@@ -5,6 +5,9 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'تلوين - إيلاف كيدز': 'Coloring - Elaf Kids', 'صفحات تلوين للأطفال: لوّن الأرنب والدبدوب والنجمة والقلعة.': 'Kids coloring pages: color the bunny, the teddy bear, the star and the castle.',
+    '🎨 تلوين': '🎨 Coloring', 'تلوين': 'Coloring', 'اختار لون وبعدين دوس على أي جزء في الصورة عشان تلوّنه': 'Pick a color, then tap any part of the picture to color it',
+    'امسح التلوين 🧽': 'Clear 🧽', 'احفظ الصورة 💾': 'Save picture 💾', 'صفحات تلوين بصور إيلاف وأصحابها': 'Coloring pages with Elaf and her friends',
     'ألوان وأشكال - إيلاف كيدز': 'Colors & Shapes - Elaf Kids', 'لعبة الألوان والأشكال: دوّر على اللون أو الشكل الصح.': 'Colors and shapes game: find the right color or shape.',
     '🌈 ألوان وأشكال': '🌈 Colors & Shapes', 'ألوان وأشكال': 'Colors & Shapes', 'دوّر على اللون أو الشكل الصح': 'Find the right color or shape',
     'ألوان': 'Colors', 'أشكال': 'Shapes', 'الاتنين': 'Both', 'صح:': 'Correct:', 'من الأول 🔄': 'Restart 🔄', 'جاوبت صح': 'You got', 'من 10': 'out of 10 right',

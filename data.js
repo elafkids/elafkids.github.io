@@ -93,8 +93,7 @@ function chanOf(v) { return CHANNELS.find(c => c.id === (v.ch || 'elaf')) || CHA
 
 // Live broadcasts: official YouTube live embeds of useful Arabic kids channels (verified active Dec 2026)
 const LIVE = [
-  { id: 'madrasetna', name: 'قناة مدرستنا', emoji: '🏫', desc: 'قناة وزارة التربية والتعليم الرسمية: دروس ومراجعات', ch: 'UCnxju7_Ug6VbC6en6tBL6Aw', edu: true, g: 'linear-gradient(135deg,#b7d4ff,#6d9cf0)' },
-  { id: 'madrasetna2', name: 'مدرستنا الثانوية', emoji: '🎓', desc: 'قناة مدرستنا للمرحلة الثانوية (التعليم)', ch: 'UCZ-g-5yYrEI7KCLIDZAEF-w', edu: true, g: 'linear-gradient(135deg,#c9b8ff,#8d74e8)' },
+  { id: 'madrasetna', name: 'قناة مدرستنا', emoji: '🏫', desc: 'قناة وزارة التربية والتعليم الرسمية: دروس ومراجعات', yt: '7d1ttxhUzJY', pl: 'UUnxju7_Ug6VbC6en6tBL6Aw', edu: true, g: 'linear-gradient(135deg,#b7d4ff,#6d9cf0)' },
   { id: 'osratouna', name: 'قناة أسرتنا', emoji: '🎈', desc: 'أغاني أطفال أصلية تعليمية بالعربية', yt: 'JQ7mRtfj02I', g: 'linear-gradient(135deg,#ffb6c1,#ff7a9c)' },
   { id: 'babybus', name: 'بيبي باص عربية', emoji: '🚌', desc: 'أغاني ورسوم أطفال محبوبة', yt: 'M9LgpvgJW74', g: 'linear-gradient(135deg,#ffe08a,#ffb84d)' },
   { id: 'masha', name: 'ماشا والدب', emoji: '🐻', desc: 'كل الحلقات في بث مستمر', yt: 'S_6wjcgw1mk', g: 'linear-gradient(135deg,#b8e0ff,#7ab8f5)' },

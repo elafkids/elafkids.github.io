@@ -348,3 +348,7 @@ body.ek-cinema{background:#0b0b10}
 .ek-cav{flex:0 0 36px;height:36px;border-radius:50%;background:#ff7a8f;color:#fff;display:grid;place-items:center;font-weight:800}
 .ek-cauth{font-weight:800;font-size:.9rem}
 .ek-cbody{font-size:.95rem;line-height:1.5;word-break:break-word}
+
+.ek-verr{position:absolute;inset:0;z-index:8;display:grid;place-content:center;gap:12px;background:rgba(10,10,14,.75);color:#fff;text-align:center}
+.ek-verr-t{font-weight:800;font-size:1.05rem}
+.ek-verr-b{justify-self:center}

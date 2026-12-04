@@ -387,3 +387,66 @@ const EK_SVG = {
   const isDesktop = matchMedia('(min-width:1000px)').matches;
   if (page !== 'shorts' && (pref ? pref === 'open' : isDesktop)) document.body.classList.add('sb-open');
 })();
+
+// ---- Build watchdog: makes sure every browser picks up new versions ----
+var EK_BUILD = 44;
+(function(){
+  function hardRefresh(){
+    try{
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+        navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+      if (window.caches && caches.keys)
+        caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+    }catch(e){}
+    var url = location.href.split('#')[0];
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + 'bust=' + Date.now();
+    setTimeout(function(){ location.replace(url); }, 400);
+  }
+  function check(){
+    fetch('version.txt?ck=' + Date.now(), { cache: 'no-store' }).then(function(r){
+      if (!r.ok) return null;
+      return r.text();
+    }).then(function(t){
+      if (!t) return;
+      var v = parseInt(t, 10);
+      if (!v || v <= EK_BUILD) { try{ sessionStorage.removeItem('ek-upd-tries'); }catch(e){} return; }
+      // A newer build exists on the server.
+      var tries = 0;
+      try { tries = parseInt(sessionStorage.getItem('ek-upd-tries') || '0', 10); } catch(e){}
+      if (tries >= 2) { hardRefresh(); return; }
+      try { sessionStorage.setItem('ek-upd-tries', String(tries + 1)); } catch(e){}
+      try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function(r){ r && r.update(); }); } catch(e){}
+      setTimeout(function(){ location.reload(); }, 800);
+    }).catch(function(){});
+  }
+  addEventListener('load', function(){ setTimeout(check, 3000); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+  setInterval(check, 300000);
+})();
+// ---- Video error overlay: retry instead of a black box ----
+(function(){
+  function arm(v){
+    if (!v || v.__ekErrArmed) return;
+    v.__ekErrArmed = true;
+    v.addEventListener('error', function(){ show(v); }, true);
+  }
+  function show(v){
+    if (v.__ekRetryShown) return;
+    v.__ekRetryShown = true;
+    var stage = v.closest('.ek-stage') || v.parentElement;
+    if (!stage) return;
+    var d = document.createElement('div');
+    d.className = 'ek-verr';
+    d.innerHTML = '<div class="ek-verr-t">الفيديو وقف تحميل 😕</div><button class="ek-pill ek-verr-b">جرّب تاني 🔁</button>';
+    d.querySelector('.ek-verr-b').addEventListener('click', function(){
+      d.remove(); v.__ekRetryShown = false;
+      try { v.load(); v.play().catch(function(){}); } catch(e){}
+    });
+    stage.appendChild(d);
+    // one silent auto-retry after 4s
+    setTimeout(function(){ if (document.contains(d)) { try { v.load(); v.play().catch(function(){}); } catch(e){} } }, 4000);
+  }
+  function scan(){ document.querySelectorAll('video').forEach(arm); }
+  addEventListener('load', scan);
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+})();

@@ -11,7 +11,7 @@ function ekLoad(base) {
 
 const EK = {
   likes: ekLoad('ek-likes'),
-  hist: ekLoad('ek-history'),
+  hist: (function(){ var h = ekLoad('ek-hist'); return Object.keys(h).length ? h : ekLoad('ek-history'); })(),
   pos: ekLoad('ek-pos'),
   viewed: ekLoad('ek-viewed'),
   later: ekLoad('ek-later'),
@@ -414,7 +414,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 82;
+var EK_BUILD = 84;
 (function(){
   function hardRefresh(){
     try{

@@ -659,3 +659,10 @@ html[data-theme="dark"] .bd-l a{background:#24242f;color:#eee}
 .ln-fb{min-height:34px;margin-top:14px;font-weight:800;font-size:20px;color:#ff5a6e}
 html[data-theme="dark"] .ln-m button,html[data-theme="dark"] .ln-o button{background:#24242f;color:#eee}
 html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
+.ph-bars{display:flex;gap:8px;align-items:flex-end;justify-content:space-around;height:140px;margin:12px 0}
+.ph-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;flex:1}
+.ph-b i{display:block;width:70%;max-width:34px;background:linear-gradient(#7c6cf0,#ff5a6e);border-radius:8px 8px 3px 3px}
+.ph-b span{font-size:11px;font-weight:700}.ph-b em{font-style:normal;font-size:11px;opacity:.7}
+.ph-r{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.2)}
+.ph-r img{width:84px;height:48px;object-fit:cover;border-radius:8px}
+.ph-r b{display:block;font-size:14px}.ph-r small{opacity:.65;font-size:12px}

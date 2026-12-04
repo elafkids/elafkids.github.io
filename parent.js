@@ -55,7 +55,8 @@ function pUsageKey() {
 
 EK.usage = Object.assign({ d: pToday(), secs: 0 }, JSON.parse(localStorage.getItem(pUsageKey()) || '{}'));
 if (EK.usage.d !== pToday()) EK.usage = { d: pToday(), secs: 0 };
-function usageSave() { localStorage.setItem(pUsageKey(), JSON.stringify(EK.usage)); }
+function usageSave() { localStorage.setItem(pUsageKey(), JSON.stringify(EK.usage));
+  try { var lk = 'ek-ulog-' + (localStorage.getItem('ek-active-kid') || '_shared'), lg = JSON.parse(localStorage.getItem(lk) || '{}'); lg[EK.usage.d] = EK.usage.secs; var ks = Object.keys(lg).sort(); while (ks.length > 14) delete lg[ks.shift()]; localStorage.setItem(lk, JSON.stringify(lg)); } catch (e) {} }
 
 // Get per-child limit (falls back to global limit)
 EK.pGetLimit = function() {

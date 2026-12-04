@@ -424,7 +424,7 @@ var EKCC = (function(){
   var T = {};
   [['ar','عربي','subs/' + v.id + '.vtt'], ['en','English','subs/' + v.id + '.en.vtt']].forEach(function(x){
     var tr = document.createElement('track');
-    tr.kind = 'subtitles'; tr.srclang = x[0]; tr.label = x[1]; tr.src = x[2];
+    tr.kind = 'subtitles'; tr.srclang = x[0]; tr.label = x[1]; tr.src = x[2] + '?v=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1);
     vid.appendChild(tr); T[x[0]] = tr;
   });
   var btn = document.createElement('button');

@@ -117,13 +117,21 @@ document.querySelector('.share').addEventListener('click', function(){
     this.querySelector('.lb').textContent = 'اتنسخ!';
     setTimeout(()=>this.querySelector('.lb').textContent='شير', 1500); }
 });
-pv.addEventListener('dblclick', () => {
-  const v = VIDEOS[cur];
-  if (v && !likes[v.id]) { document.querySelector('.like').click(); }
-  const hp = document.getElementById('heartpop');
-  hp.classList.remove('pop'); void hp.offsetWidth; hp.classList.add('pop');
+// single tap = play/pause (after a short wait), double tap = like (works for touch and mouse)
+var tapT = 0, tapX = 0, tapY = 0, tapAt = 0;
+pv.addEventListener('click', function(e){
+  var now = Date.now(), near = Math.abs(e.clientX - tapX) < 60 && Math.abs(e.clientY - tapY) < 60;
+  if (tapT && now - tapAt < 320 && near) {
+    clearTimeout(tapT); tapT = 0;
+    var v = VIDEOS[cur];
+    if (v && !likes[v.id]) { document.querySelector('.like').click(); }
+    var hp = document.getElementById('heartpop');
+    hp.classList.remove('pop'); void hp.offsetWidth; hp.classList.add('pop');
+    return;
+  }
+  tapX = e.clientX; tapY = e.clientY; tapAt = now;
+  tapT = setTimeout(function(){ tapT = 0; pv.paused ? pv.play() : pv.pause(); }, 300);
 });
-pv.addEventListener('click', () => { pv.paused ? pv.play() : pv.pause(); });
 
 showSlide(0);
 

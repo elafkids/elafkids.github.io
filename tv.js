@@ -52,9 +52,16 @@
   function home(){
     var h = top('home'), body = '';
     var s0 = SERIES[0], ce = s0 && contEp(s0);
-    if (s0) body += '<div class="tv-hero"><img src="' + esc(s0.art) + '" alt=""><div class="tv-hero-b"><h1>' + esc(s0.title) + '</h1><p>' + esc(s0.desc) + '</p><div class="tv-btns">' +
-      (ce ? '<div class="tvf tv-btn pri" data-key="hero:play" data-act="play" data-id="' + ce.v.id + '">▶ ' + (ce.resume ? 'كمّل الحلقة ' + ce.v.ep : 'شغّل الحلقة ' + ce.v.ep) + '</div>' : '') +
-      '<div class="tvf tv-btn" data-key="hero:eps" data-act="series" data-id="' + s0.id + '">كل الحلقات</div></div></div></div>';
+    var sl = HERO.map(function(x, i){
+      if (x.v) { var vv = VIDEOS.find(function(q){ return q.id === x.v; }); return vv && okV(vv) ? { art: x.art, tag: x.tag, title: vv.title, line: x.line, baked: !!(x.baked || x.full), act: 'play', id: vv.id } : null; }
+      var ss = SERIES.find(function(q){ return q.id === x.s; }); if (!ss || !seriesEps(ss.id).filter(okV).length) return null;
+      return { art: x.art, tag: x.tag, title: ss.title, line: x.line || ss.desc, baked: false, act: 'series', id: ss.id };
+    }).filter(Boolean);
+    if (sl.length) body += '<div class="tv-ban" id="tvban">' + sl.map(function(x, i){
+      return '<div class="tv-bs' + (i === 0 ? ' on' : '') + '"><img src="' + esc(x.art) + '" alt="">' + (x.baked ? '' : '<div class="tv-bt"><span class="tg">▶ ' + esc(x.tag) + '</span><h1>' + esc(x.title) + '</h1><p>' + esc(x.line) + '</p></div>') +
+        '<div class="tv-bb"><div class="tvf tv-btn pri" data-key="ban:' + i + '" data-act="' + x.act + '" data-id="' + esc(x.id) + '">▶ شاهد الآن</div></div></div>';
+    }).join('') + '<div class="tv-bd">' + sl.map(function(x, i){ return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div></div>';
+    var ce = null;
     var all = vids();
     var cont = all.filter(function(v){ var p = prog(v); return p > 0 && p < .95; }).sort(function(a, b){ return (EK.hist[b.id] || 0) - (EK.hist[a.id] || 0); });
     if (cont.length) body += row('▶ أكمل المشاهدة', cont.map(function(v){ return card(v, { ep: 1 }); }).join(''));
@@ -158,9 +165,11 @@
   }
 
   // ---------- navigation ----------
+  var banT = 0;
   function render(){
     var h = cur.s === 'series' ? seriesList() : cur.s === 'all' ? allList() : cur.s === 'sp' ? seriesPage(cur.a.id, cur.a.n) : cur.s === 'pair' ? pairPage() : home();
     root.innerHTML = '<div class="tvs">' + h + '</div>';
+    clearInterval(banT); var bn = $('#tvban'); if (bn && bn.querySelectorAll('.tv-bs').length > 1) { banT = setInterval(function(){ if (playerOpen() || document.hidden) return; var ss = bn.querySelectorAll('.tv-bs'), dd = bn.querySelectorAll('.tv-bd i'), k = 0, j; for (j = 0; j < ss.length; j++) if (ss[j].classList.contains('on')) k = j; var nx = (k + 1) % ss.length; for (j = 0; j < ss.length; j++) { ss[j].classList.toggle('on', j === nx); dd[j].classList.toggle('on', j === nx); } }, 6000); }
     if (cur.s === 'pair' && !tvTok) startPair(); else stopPair();
     var want = lastKey[cur.s + (cur.a.id || '')], el = want && $('.tvf[data-key="' + want.replace(/"/g, '') + '"]');
     if (!el) el = $('.tv-main .tvf') || $('.tvf');

@@ -298,6 +298,10 @@ const EK_SVG = {
   paintTheme();
 
   // ---- language toggle ----
+  const langSide = document.getElementById('eklangsitem');
+  if (langSide) {
+    langSide.addEventListener('click', (e) => { e.preventDefault(); EK_I18N.toggle(); });
+  }
   const langBtn = document.getElementById('langbtn');
   if (langBtn) {
     langBtn.textContent = EK_I18N.lang === 'ar' ? 'EN' : 'عربي';
@@ -320,6 +324,7 @@ const EK_SVG = {
       sitem('parent.html', '<svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>', 'الرقابة الأبوية 🛡️', page === 'parent') +
       sitem('account.html', '<svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>', 'حسابي 👪', page === 'account') +
       sitem('studio.html', '<svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>', 'الستوديو 🎬', page === 'studio') +
+      '<a class="ek-sitem" href="#" id="eklangsitem"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1A13.7 13.7 0 0 1 13.9 11h-3.8A13.7 13.7 0 0 1 12 4.1zM8.3 5.7A15.6 15.6 0 0 0 7.1 11h-3a8 8 0 0 1 4.2-5.3zM4.1 13h3a15.6 15.6 0 0 0 1.2 5.3A8 8 0 0 1 4.1 13zM12 19.9A13.7 13.7 0 0 1 10.1 13h3.8A13.7 13.7 0 0 1 12 19.9zM15.7 18.3A15.6 15.6 0 0 0 16.9 13h3a8 8 0 0 1-4.2 5.3z"/></svg><span>' + (EK_I18N.lang === 'ar' ? 'اللغة: English 🌐' : 'Language: عربي 🌐') + '</span></a>' +
       '<div class="ek-sdiv"></div>' +
       sitem('index.html?view=favs', EK_SVG.heart, 'المفضلة', false) +
       sitem('index.html?view=history', EK_SVG.clock, 'السجل', false) +

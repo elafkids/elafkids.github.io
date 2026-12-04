@@ -38,7 +38,7 @@
     'خيارات إضافية': 'More Options', 'إبلاغ عن الفيديو': 'Report Video',
     'التعليقات قريبًا!': 'Comments coming soon!',
     'شكرًا! هنراجع الفيديو ده.': 'Thank you! We will review this video.',
-    'الوضع الليلي': 'Dark Mode', 'الصوت': 'Sound','المسلسلات':'Series','المسلسلات 🍿':'Series 🍿','مغامرات إيلاف':'Elaf Adventures','الموسم الأول':'Season 1','حلقة':'episode','قريباً حلقات جديدة 🌙':'New episodes coming soon 🌙','المسلسل ده مش موجود 🤔':'Series not found 🤔','بتشاهد دلوقتي':'Now playing', 'لغة الصوت':'Audio language','عربي (الأصلي)':'Arabic (original)','English (صوت ذكاء اصطناعي)':'English (AI voice)',
+    'الوضع الليلي': 'Dark Mode', 'الصوت': 'Sound','أحدث حلقات إيلاف':'Latest Elaf episodes','حدوتة قبل النوم':'Bedtime story','مغامرة جديدة':'New adventure','حدوتة الأحلام':'Story of dreams','مسلسل':'Series','شاهد الآن':'Watch now','أضف للمفضلة':'Add to favorites','في المفضلة':'In favorites','كل الحلقات':'All episodes','مغامرة جديدة مليانة خيال ومتعة':'A new adventure full of imagination and fun','أربع حلقات في الموسم الأول':'Four episodes in season one','المسلسلات':'Series','المسلسلات 🍿':'Series 🍿','مغامرات إيلاف':'Elaf Adventures','الموسم الأول':'Season 1','حلقة':'episode','قريباً حلقات جديدة 🌙':'New episodes coming soon 🌙','المسلسل ده مش موجود 🤔':'Series not found 🤔','بتشاهد دلوقتي':'Now playing', 'لغة الصوت':'Audio language','عربي (الأصلي)':'Arabic (original)','English (صوت ذكاء اصطناعي)':'English (AI voice)',
     'أهلًا بيك يا بطل إيلاف': 'Welcome, little hero', 'أهلًا بيك': 'Welcome',
     'أحدث مغامرات إيلاف': 'Latest Elaf Adventures',
     'أكمل المشاهدة': 'Continue Watching', 'كمل المشاهدة': 'Continue Watching',

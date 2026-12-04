@@ -75,6 +75,14 @@ function epTxt(v){
 }
 // videos that have an English AI-voice track (audio/<id>.en.m4a) and subtitles (subs/<id>[.en].vtt)
 const EN_AUDIO_IDS = { rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
+// Homepage hero carousel. v: video id (watch) or s: series id. baked: the artwork already contains the title.
+const HERO = [
+  { v: "moon", art: "thumbs/hero-moon.jpg", tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },
+  { v: "rabbit", art: "thumbs/hero-rabbit.jpg", baked: true, tag: "حدوتة قبل النوم", line: "الأرنب مش بيسمع الكلام.. وإيلاف بتعلمه درس حلو" },
+  { v: "magic-city", art: "thumbs/hero-magic-city.jpg", baked: true, tag: "مغامرة جديدة", line: "رحلة في مدينة الألعاب السحرية مليانة ألوان ومرح" },
+  { v: "doctor", art: "thumbs/hero-doctor.jpg", tag: "حدوتة الأحلام", line: "إيلاف بتحلم تبقى دكتورة وتحقق حلمها" },
+  { s: "elaf-adventures", art: "thumbs/hero-series.jpg", tag: "مسلسل", line: "أربع حلقات في الموسم الأول" }
+];
 const CATS = ["الكل","قصص قبل النوم","كارتون","أغاني أطفال","تعليم الحروف","تعليم الأرقام","قصص الأنبياء","مغامرات","رسم وتلوين","علوم للأطفال","عالم الحيوانات","تعليم الإنجليزية","قصص إيلاف"];
 const CAT_ICONS = {"الكل":"","قصص قبل النوم":"🌙","كارتون":"🎬","أغاني أطفال":"🎵","تعليم الحروف":"🔤","تعليم الأرقام":"🔢","قصص الأنبياء":"🕌","مغامرات":"🌍","رسم وتلوين":"🎨","علوم للأطفال":"🧪","عالم الحيوانات":"🦁","تعليم الإنجليزية":"🇬🇧","قصص إيلاف":"🌟"};
 const CHANNELS = [

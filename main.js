@@ -113,9 +113,62 @@ function durSec(v){
 function shelf(icon, title, cards){
   return `<section class="ek-shelf"><h2 class="ek-shelf-title">${icon} ${title}</h2><div class="ek-shelf-row">${cards}</div></section>`;
 }
+// ---------- hero carousel ----------
+let heroTimer = 0;
+function heroSlides(){
+  const okV = x => !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x);
+  return HERO.map(h => {
+    if (h.v) { const v = VIDEOS.find(x => x.id === h.v); return v && okV(v) ? Object.assign({}, h, { vid: v, title: v.title }) : null; }
+    const s = SERIES.find(x => x.id === h.s); if (!s) return null;
+    const eps = seriesEps(s.id).filter(okV); if (!eps.length) return null;
+    return Object.assign({}, h, { ser: s, title: s.title, line: h.line || s.desc, first: eps[0] });
+  }).filter(Boolean);
+}
+function heroHtml(){
+  const sl = heroSlides(); if (!sl.length) return '';
+  const slide = (h, i) => {
+    const go = h.vid ? 'watch.html?v=' + h.vid.id : 'watch.html?v=' + h.first.id;
+    const fav = h.vid ? `<button class="hs-btn" data-fav="${h.vid.id}">${EK.likes[h.vid.id] ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>`
+                      : `<a class="hs-btn" href="index.html?series=${h.ser.id}">كل الحلقات</a>`;
+    return `<div class="hs-slide${i === 0 ? ' on' : ''}" data-i="${i}">
+      <div class="hs-art"><img src="${h.art}" alt="${h.title}" ${i ? 'loading="lazy"' : ''}></div>
+      <div class="hs-txt${h.baked ? ' baked' : ''}">
+        <span class="hs-tag">▶ ${h.tag}</span>
+        ${h.baked ? '' : `<h2 class="hs-title">${h.title}</h2>`}
+        <p class="hs-line">${h.line}</p>
+        <div class="hs-btns"><a class="hs-btn pri" href="${go}">▶ شاهد الآن</a>${fav}</div>
+      </div></div>`;
+  };
+  return `<section class="ek-hero" id="hero" aria-roledescription="carousel">
+    <div class="hs-track">${sl.map(slide).join('')}</div>
+    <button class="hs-arrow hs-l" data-d="1" aria-label="التالي">‹</button>
+    <button class="hs-arrow hs-r" data-d="-1" aria-label="السابق">›</button>
+    <div class="hs-dots">${sl.map((_, i) => `<i class="${i === 0 ? 'on' : ''}" data-i="${i}"></i>`).join('')}</div>
+  </section>`;
+}
+function initHero(){
+  clearInterval(heroTimer);
+  const el = document.getElementById('hero'); if (!el) return;
+  const sl = [...el.querySelectorAll('.hs-slide')], dots = [...el.querySelectorAll('.hs-dots i')];
+  if (sl.length < 2) { el.classList.add('single'); }
+  let cur = 0, paused = false;
+  const show = i => { cur = (i + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === cur)); dots.forEach((d, k) => d.classList.toggle('on', k === cur)); };
+  const start = () => { clearInterval(heroTimer); heroTimer = setInterval(() => { if (!paused && !document.hidden) show(cur + 1); }, 6000); };
+  el.addEventListener('click', e => {
+    const a = e.target.closest('.hs-arrow'), dt = e.target.closest('.hs-dots i'), f = e.target.closest('[data-fav]');
+    if (a) { show(cur + +a.dataset.d); start(); }
+    else if (dt) { show(+dt.dataset.i); start(); }
+    else if (f) { const id = f.dataset.fav; EK.likes[id] = !EK.likes[id]; if (!EK.likes[id]) delete EK.likes[id]; EK.save('likes'); f.textContent = EK.likes[id] ? '♥ في المفضلة' : '♡ أضف للمفضلة'; }
+  });
+  el.addEventListener('mouseenter', () => paused = true); el.addEventListener('mouseleave', () => paused = false);
+  let tx = null;
+  el.addEventListener('touchstart', e => { tx = e.touches[0].clientX; paused = true; }, { passive: true });
+  el.addEventListener('touchend', e => { paused = false; if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); start(); } }, { passive: true });
+  start();
+}
 function renderHome(list){
   const byPub = [...list].sort((a, b) => String(b.published).localeCompare(String(a.published)));
-  const parts = [];
+  const parts = [heroHtml()];
   // أكمل المشاهدة: started but not finished (watch.js deletes pos when done)
   const cont = list
     .filter(v => EK.pos[v.id] && durSec(v) && EK.pos[v.id] / durSec(v) < 0.95)
@@ -132,6 +185,7 @@ function renderHome(list){
     parts.push(`<section class="ek-shelf"><h2 class="ek-shelf-title">📺 المسلسلات <a class="ek-seeall" href="index.html?view=series">المزيد</a></h2><div class="ek-sgrid">${SERIES.map(seriesCard).join('')}</div></section>`);
   parts.push(byPub.map(v => card(v, seenIds.has(v.id) ? EK.pos[v.id] / durSec(v) : undefined)).join(''));
   grid.innerHTML = parts.join('') || `<div class="ek-empty">قريباً! لسه بنحضّر حكايات جديدة 🌙</div>`;
+  initHero();
 }
 
 

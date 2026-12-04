@@ -1,0 +1,68 @@
+{
+ "doctor": [
+  {
+   "part": 1,
+   "start": 0.0,
+   "words": 198
+  },
+  {
+   "part": 2,
+   "start": 121.26,
+   "words": 195
+  }
+ ],
+ "magic-city": [
+  {
+   "part": 1,
+   "start": 0.0,
+   "words": 202
+  },
+  {
+   "part": 2,
+   "start": 127.91,
+   "words": 197
+  }
+ ],
+ "moon": [
+  {
+   "part": 1,
+   "start": 9.0,
+   "words": 171
+  },
+  {
+   "part": 2,
+   "start": 108.0,
+   "words": 179
+  },
+  {
+   "part": 3,
+   "start": 225.0,
+   "words": 178
+  },
+  {
+   "part": 4,
+   "start": 324.0,
+   "words": 175
+  },
+  {
+   "part": 5,
+   "start": 432.0,
+   "words": 170
+  },
+  {
+   "part": 6,
+   "start": 531.0,
+   "words": 175
+  },
+  {
+   "part": 7,
+   "start": 630.0,
+   "words": 179
+  },
+  {
+   "part": 8,
+   "start": 729.0,
+   "words": 125
+  }
+ ]
+}

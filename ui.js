@@ -1,14 +1,24 @@
 // Elaf Kids shared UI: storage helpers, theme toggle, collapsible sidebar
+// Per-child data separation: each child has their own viewing data
+function ekKidKey(base) {
+  const kid = localStorage.getItem('ek-active-kid') || '_shared';
+  return base + '-' + kid;
+}
+
+function ekLoad(base) {
+  return JSON.parse(localStorage.getItem(ekKidKey(base)) || '{}');
+}
+
 const EK = {
-  likes: JSON.parse(localStorage.getItem('ek-likes') || '{}'),
-  hist: JSON.parse(localStorage.getItem('ek-history') || '{}'),
-  pos: JSON.parse(localStorage.getItem('ek-pos') || '{}'),
-  viewed: JSON.parse(localStorage.getItem('ek-viewed') || '{}'),
-  later: JSON.parse(localStorage.getItem('ek-later') || '{}'),
-  pls: JSON.parse(localStorage.getItem('ek-pls') || '{}'),
+  likes: ekLoad('ek-likes'),
+  hist: ekLoad('ek-history'),
+  pos: ekLoad('ek-pos'),
+  viewed: ekLoad('ek-viewed'),
+  later: ekLoad('ek-later'),
+  pls: ekLoad('ek-pls'),
   plsNew(name) { const id = 'p' + Date.now().toString(36); this.pls[id] = { name, vids: [], ts: Date.now() }; this.save('pls'); return id; },
   plsToggle(pid, vid) { const p = this.pls[pid]; if (!p) return false; const i = p.vids.indexOf(vid); if (i >= 0) p.vids.splice(i, 1); else p.vids.push(vid); this.save('pls'); return i < 0; },
-  save(k) { localStorage.setItem('ek-' + k, JSON.stringify(this[k])); },
+  save(k) { localStorage.setItem(ekKidKey('ek-' + k), JSON.stringify(this[k])); },
   views(v) { return v.views + (this.viewed[v.id] ? 1 : 0); },
   fmtViews(n) { return n >= 1000 ? ((n / 1000).toFixed(1).replace(/\.0$/, '') + ' ألف') : ('' + n); },
   relDate(iso) {

@@ -37,7 +37,9 @@ async function acctFetch(path, opts = {}, retried) {
 
 function collectState() {
   const state = { updatedAt: Date.now() };
-  SYNC_KEYS.forEach(k => { state[k] = EK[k]; });
+  // Store per-child data with kid prefix
+  const kid = EK.activeKid || '_shared';
+  SYNC_KEYS.forEach(k => { state[kid + ':' + k] = EK[k]; });
   state.kids = EK.kids;
   state.activeKid = EK.activeKid;
   return state;
@@ -70,7 +72,12 @@ EK.cloudPull = async function (force) {
     const st = rows[0] && rows[0].state;
     if (!st || !st.updatedAt) return false;
     if (st.updatedAt <= +(localStorage.getItem('ek-sync-ts') || 0)) return false;
-    SYNC_KEYS.forEach(k => { if (st[k]) { EK[k] = st[k]; EK._saveRaw(k); } });
+    // Restore per-child data
+    const kid = st.activeKid || '_shared';
+    SYNC_KEYS.forEach(k => {
+      const key = kid + ':' + k;
+      if (st[key]) { EK[k] = st[key]; EK._saveRaw(k); }
+    });
     if (st.kids) { EK.kids = st.kids; localStorage.setItem('ek-kids', JSON.stringify(st.kids)); }
     EK.activeKid = st.activeKid || '';
     localStorage.setItem('ek-active-kid', EK.activeKid);

@@ -81,7 +81,9 @@ function paintKids() {
     </div>`).join('') : '<div class="ek-empty sm">لسه مفيش ملفات أطفال.. ضيف أول واحد تحت 👇</div>';
 
   $('kidList').querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
-    EK.activeKid = b.dataset.pick; saveKids(); paintKids(); paintSync();
+    EK.activeKid = b.dataset.pick; saveKids();
+    // Reload to load the new child's data
+    location.reload();
   }));
   $('kidList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
     const k = EK.kids.find(x => x.id === b.dataset.del);

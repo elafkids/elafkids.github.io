@@ -414,7 +414,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 103;
+var EK_BUILD = 104;
 (function(){
   function hardRefresh(){
     try{
@@ -508,4 +508,49 @@ var EK_BUILD = 103;
     t(); tick=setInterval(t,5000);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+
+// ---- Keep the screen awake while any video plays (Shorts included) ----
+(function(){
+  var playing = new Set(), lock = null, fb = null;
+  function wantAwake(){ return playing.size > 0 && document.visibilityState === 'visible'; }
+  function mkFallback(){
+    if (fb) return fb;
+    try {
+      fb = document.createElement('video');
+      fb.setAttribute('playsinline', ''); fb.setAttribute('muted', ''); fb.muted = true; fb.loop = true;
+      fb.setAttribute('aria-hidden', 'true'); fb.tabIndex = -1;
+      fb.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;left:0;bottom:0;';
+      fb.src = 'nosleep.mp4';
+      document.body.appendChild(fb);
+    } catch(e) { fb = null; }
+    return fb;
+  }
+  function acquire(){
+    if (!wantAwake()) return;
+    if ('wakeLock' in navigator) {
+      if (lock) return;
+      navigator.wakeLock.request('screen').then(function(l){
+        lock = l;
+        l.addEventListener('release', function(){ if (lock === l) lock = null; });
+        if (!wantAwake()) release();
+      }).catch(function(){ useFallback(); });
+    } else useFallback();
+  }
+  function useFallback(){ var f = mkFallback(); if (f) { var p = f.play(); if (p && p.catch) p.catch(function(){}); } }
+  function release(){
+    if (lock) { try { lock.release(); } catch(e) {} lock = null; }
+    if (fb) { try { fb.pause(); } catch(e) {} }
+  }
+  function sync(){ if (wantAwake()) acquire(); else release(); }
+  function isMedia(t){ return t && t.tagName === 'VIDEO' && t !== fb; }
+  document.addEventListener('playing', function(e){ if (isMedia(e.target)) { playing.add(e.target); sync(); } }, true);
+  ['pause','ended','emptied','abort'].forEach(function(n){
+    document.addEventListener(n, function(e){ if (isMedia(e.target)) { playing.delete(e.target); sync(); } }, true);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') { playing.forEach(function(v){ if (v.paused || v.ended) playing.delete(v); }); lock = null; }
+    sync();
+  });
+  window.addEventListener('pagehide', function(){ playing.clear(); release(); });
 })();

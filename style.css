@@ -563,3 +563,12 @@ a.gm-card:focus,a.gm-card:hover{outline:3px solid var(--ek-purple)}
 .mm-stars{font-size:2.4rem;letter-spacing:4px}
 .mm-wbox .mm-new{margin:10px 6px}
 @media (prefers-reduced-motion:reduce){.mm-in{transition:none}}
+.pz-pic{width:56px;height:56px;margin-inline-end:8px;margin-bottom:6px;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;background:#fff}
+.pz-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-pic.on{border-color:var(--ek-purple)}
+#pzpics{flex-wrap:wrap}
+.pz-board{position:relative;width:100%;max-width:480px;height:0;padding-bottom:min(100%,480px);margin:12px auto;border-radius:18px;background:#e9e1f7;overflow:hidden;direction:ltr;box-shadow:var(--ek-shadow)}
+.pz-tile{position:absolute;padding:0;border:2px solid #fff;border-radius:6px;box-sizing:border-box;transition:left .18s,top .18s;background-repeat:no-repeat}
+.pz-tile:focus{outline:4px solid var(--ek-purple);z-index:2}
+.pz-full{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;opacity:0;pointer-events:none;transition:opacity .25s}
+.pz-board.peek .pz-full{opacity:1}

@@ -5,6 +5,9 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    'لعبة البازل - إيلاف كيدز': 'Puzzle - Elaf Kids', 'لعبة البازل: رتّب قطع صورة إيلاف وأصحابها.': 'Puzzle game: slide the pieces to rebuild the Elaf picture.',
+    '🧩 لعبة البازل': '🧩 Puzzle Game', 'رتّب القطع عشان تكمّل الصورة': 'Slide the pieces to finish the picture', 'شوف الصورة 👀': 'Peek 👀',
+    'كمّلت الصورة في': 'You finished the picture in', 'لعبة البازل': 'Puzzle Game', 'رتّب قطع صورة إيلاف وأصحابها': 'Slide the pieces to rebuild the Elaf picture',
     'الألعاب - إيلاف كيدز': 'Games - Elaf Kids', 'لعبة الذاكرة - إيلاف كيدز': 'Memory Game - Elaf Kids',
     'ألعاب أطفال ممتعة وآمنة مع إيلاف وأصحابها على إيلاف كيدز.': 'Fun and safe kids games with Elaf and her friends on Elaf Kids.',
     'لعبة الذاكرة: دوّر على الصور المتشابهة مع إيلاف وأصحابها.': 'Memory game: find the matching pictures with Elaf and her friends.',

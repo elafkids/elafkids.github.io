@@ -1,9 +1,9 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v57';
+const CACHE = 'elafkids-shell-v58';
 const SHELL = [
   './', './index.html', './watch.html', './shorts.html', './live.html',
-  './style.css', './studio.html', './studio.js', './catalog.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './games.html', './memory.html', './memory.js', './ui.js', './i18n.js', './avatar.js', './thumbs/elaf-avatar.jpg',
+  './style.css', './studio.html', './studio.js', './catalog.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './games.html', './memory.html', './memory.js', './puzzle.html', './puzzle.js', './ui.js', './i18n.js', './avatar.js', './thumbs/elaf-avatar.jpg',
   './splash.js', './pair.html', './pair.js', './tv.js', './tv.css', './qr.js', './tv/index.html', './thumbs/series-elaf.jpg', './splash-logo.jpg', './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 

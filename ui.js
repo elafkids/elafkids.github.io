@@ -298,10 +298,10 @@ const EK_SVG = {
   paintTheme();
 
   // ---- language toggle ----
-  const langSide = document.getElementById('eklangsitem');
-  if (langSide) {
-    langSide.addEventListener('click', (e) => { e.preventDefault(); EK_I18N.toggle(); });
-  }
+  document.addEventListener('click', (e) => {
+    const ls = e.target.closest('#eklangsitem');
+    if (ls) { e.preventDefault(); EK_I18N.toggle(); }
+  });
   const langBtn = document.getElementById('langbtn');
   if (langBtn) {
     langBtn.textContent = EK_I18N.lang === 'ar' ? 'EN' : 'عربي';

@@ -1,0 +1,297 @@
+// Elaf Kids full-site translation engine. Arabic default, English opt-in.
+// Loaded after ui.js on every page. When ek-lang === 'en', every visible
+// string is translated on load and for any content rendered later.
+(function () {
+  if (localStorage.getItem('ek-lang') !== 'en') return;
+
+  var D = {
+    'إيلاف كيدز - قصص أطفال قبل النوم': 'Elaf Kids - Bedtime Stories',
+    'شورتس - إيلاف كيدز': 'Shorts - Elaf Kids',
+    'بث مباشر - إيلاف كيدز': 'Live - Elaf Kids',
+    'حسابي - إيلاف كيدز': 'My Account - Elaf Kids',
+    'الرقابة الأبوية - إيلاف كيدز': 'Parental Controls - Elaf Kids',
+    'الستوديو - إيلاف كيدز': 'Studio - Elaf Kids',
+    'إيلاف كيدز': 'Elaf Kids',
+    'ايلاف كيدز ..خلي طفلك يتفرج بأمان': 'Elaf Kids ..let your child watch safely',
+    'جميع الحقوق محفوظة لإيلاف السيد المهدي': 'All rights reserved to Elaf Elsayed Elmahdy',
+    'قصص أطفال متحركة قبل النوم، حكايات إيلاف وأصحابها بالصوت والصورة.': 'Animated bedtime stories: tales of Elaf and her friends, with sound and picture.',
+    'بث مباشر لقنوات أطفال عربية مفيدة على إيلاف كيدز.': 'Live streams of useful Arabic kids channels on Elaf Kids.',
+    'القائمة': 'Menu', 'الرئيسية': 'Home', 'شورتس': 'Shorts', 'بث مباشر': 'Live',
+    'القنوات': 'Channels', 'الرقابة الأبوية': 'Parental Controls', 'حسابي': 'My Account',
+    'الستوديو': 'Studio', 'ستوديو إيلاف كيدز': 'Elaf Kids Studio',
+    'المفضلة': 'Favorites', 'السجل': 'History', 'المشاهدة لاحقاً': 'Watch Later',
+    'قوائم التشغيل': 'Playlists', 'الأقسام': 'Categories', 'بحث': 'Search',
+    'دوّر على حدوتة...': 'Search for a story...',
+    'حبيتها': 'Like', 'بحبها': 'Like', 'في المفضلة': 'Liked',
+    'شوفها بعدين': 'Watch Later', 'محفوظة': 'Saved',
+    'شير الفيديو': 'Share Video', 'شير': 'Share',
+    'السرعة 1x': 'Speed 1x', 'السرعة': 'Speed',
+    'الجودة تلقائي': 'Quality Auto', 'الجودة': 'Quality', 'جودة الفيديو': 'Video Quality',
+    'تلقائي': 'Auto', 'التشغيل التلقائي': 'Autoplay',
+    'التشغيل التلقائي للفيديو اللي بعده': 'Autoplay next video',
+    'الفيديو اللي بعده يشتغل لوحده': 'The next video plays automatically',
+    'رجوع للرئيسية': 'Back to Home', '→ رجوع للرئيسية': 'Back to Home',
+    'حكايات تانية': 'More Stories', 'مشاهدة': 'views',
+    'الفئة العمرية للمحتوى': 'Content age group', 'الفئة العمرية': 'Age Group',
+    'الفئة العمرية اللي فوق هي اللي بتتطبق': 'The age group above is the one applied',
+    'أضف لقايمة': 'Add to Playlist', 'قايمة جديدة...': 'New playlist...',
+    'خيارات إضافية': 'More Options', 'إبلاغ عن الفيديو': 'Report Video',
+    'التعليقات قريبًا!': 'Comments coming soon!',
+    'شكرًا! هنراجع الفيديو ده.': 'Thank you! We will review this video.',
+    'الوضع الليلي': 'Dark Mode', 'الصوت': 'Sound',
+    'أهلًا بيك يا بطل إيلاف': 'Welcome, little hero', 'أهلًا بيك': 'Welcome',
+    'أحدث مغامرات إيلاف': 'Latest Elaf Adventures',
+    'أكمل المشاهدة': 'Continue Watching', 'كمل المشاهدة': 'Continue Watching',
+    'قصص قد تعجبك': 'Stories You May Like',
+    'قريباً! لسه بنحضّر حكايات جديدة': 'Coming soon! We are preparing new stories',
+    'قريباً! لسه بنحضّر فيديوهات': 'Coming soon! We are preparing new videos',
+    'المزيد': 'More', 'جديد': 'New', 'مباشر': 'LIVE', 'بثوث تانية': 'Other Streams',
+    'كل البثوث': 'All Streams', 'اختار قناة واتفرج': 'Pick a channel and watch',
+    'بث مباشر من قناة': 'Live from channel',
+    'قنوات أطفال عربية مفيدة شغالة دلوقتي': 'Useful Arabic kids channels live now',
+    'مفيش قنوات لسه': 'No channels yet', 'شغال على الموقع دلوقتي': 'Live on the site now',
+    'لحظة...': 'One moment...', 'حصل خطأ': 'Something went wrong',
+    'مشكلة في الاتصال.. جرّب تاني': 'Connection problem.. try again',
+    'الكل': 'All', 'كارتون': 'Cartoons', 'أغاني أطفال': 'Kids Songs',
+    'قصص قبل النوم': 'Bedtime Stories', 'قصص الأنبياء': 'Prophet Stories',
+    'تعليم الحروف': 'Learn Letters', 'تعليم الأرقام': 'Learn Numbers',
+    'تعليم الإنجليزية': 'Learn English', 'رسم وتلوين': 'Drawing & Coloring',
+    'علوم للأطفال': 'Science for Kids', 'عالم الحيوانات': 'Animal World',
+    'حروف وأرقام': 'Letters & Numbers', 'أرقام': 'Numbers', 'مغامرات': 'Adventures',
+    'أغاني إنجليزي للأطفال': 'English Kids Songs', 'قصص إيلاف': 'Elaf Stories',
+    'حكايات وأغاني ومغامرات إيلاف الأصلية': 'Original Elaf stories, songs and adventures',
+    'وأرقام': 'and Numbers'
+  };
+
+  Object.assign(D, {
+    'أنا ولي الأمر': 'I am a Parent', 'إعدادات ولي الأمر': 'Parent Settings',
+    'حساب ولي الأمر': 'Parent Account', 'حساب جديد': 'New Account',
+    'أول مرة هنا': 'First time here', 'دخول': 'Sign In', 'خروج': 'Sign Out', 'ادخل': 'Sign In',
+    'الإيميل': 'Email', 'الباسورد': 'Password',
+    'الباسورد 6 حروف على الأقل': 'Password must be at least 6 characters',
+    'الباسورد الجديد': 'New Password', 'تأكيد الباسورد الجديد': 'Confirm New Password',
+    'الباسوردين مش زي بعض': 'Passwords do not match',
+    'الإيميل أو الباسورد غلط': 'Wrong email or password',
+    'الحساب ده موجود قبل كده أو الإيميل مش صحيح': 'Account already exists or invalid email',
+    'اعمل الحساب': 'Create Account', 'اكتب الإيميل والباسورد': 'Enter email and password',
+    'بنسجّل دخولك...': 'Signing you in...', 'تغيير الباسورد': 'Change Password',
+    'غيّر الباسورد': 'Change Password', 'بنغيّر الباسورد...': 'Changing password...',
+    'اتغيّر الباسورد': 'Password changed',
+    'التغيير فشل.. سجّل خروج وادخل تاني وجرّب': 'Change failed.. sign out, sign back in and try again',
+    'ملفات الأطفال': 'Kids Profiles', 'اسم الطفل': "Child's name", 'السن': 'Age',
+    'اكتب اسم الطفل الأول': "Enter the child's name first", 'ضيف الطفل': 'Add Child',
+    'اعمل ملف لكل طفل باسمه وسنه، واختار مين اللي بيتفرج دلوقتي.': 'Make a profile for each child with name and age, and pick who is watching now.',
+    'بيتفرج دلوقتي': 'Watching now', 'بيتفرج': 'Watching',
+    'لسه مفيش ملفات أطفال.. ضيف أول واحد تحت': 'No kid profiles yet.. add the first one below',
+    'تمسح ملف': 'Delete profile', 'سنة': 'years old', 'سنين': 'years old',
+    'سنه هو اللي بيحدد المحتوى': 'Age decides the content',
+    'لو مختار طفل من صفحة حسابي، سن الطفل هو اللي بيتطبق.': 'If a child is picked on the account page, that child age applies.',
+    'مفيش طفل مختار من صفحة حسابي': 'No child picked on the account page',
+    'من غير حد': 'No limit', 'العمر المناسب': 'Suitable age', 'كل الأعمار': 'All ages',
+    'البين كود': 'PIN Code', 'البين كود غلط': 'Wrong PIN',
+    'البين كود من 4 لـ 8 أرقام': 'PIN must be 4 to 8 digits',
+    'تأكيد البين كود': 'Confirm PIN', 'الرقمين مش زي بعض': 'The two numbers do not match',
+    'اعمل البين كود': 'Create PIN',
+    'اعمل بين كود من 4 أرقام يبقى سرك انت، بيه تدخل الإعدادات وتفتح المشاهدة وقت الحظر.': 'Create a 4-digit PIN that stays your secret; it opens settings and unlocks viewing at bedtime.',
+    'الصفحة دي لولي الأمر بس. اكتب بين كود من 4 أرقام عشان تدخل الإعدادات.': 'This page is for parents only. Enter your 4-digit PIN to open settings.',
+    'غيّر البين كود': 'Change PIN', 'استخدمه في الدخول الجاية': 'Use it next time you sign in',
+    'اختار بين كود': 'Pick a PIN',
+    'مدة المشاهدة اليومية': 'Daily screen time', 'وقت النوم': 'Bedtime', 'من': 'From', 'إلى': 'To',
+    'وقت النوم يا بطل': 'Bedtime, little hero',
+    'دلوقتي وقت الراحة، هنكمل الحكايات بكرة إن شاء الله': 'It is rest time now, we will continue the stories tomorrow',
+    'خلص وقت المشاهدة النهاردة': 'Screen time is over for today',
+    'اخدت وقتك كله النهاردة، العب حاجة تانية شوية': 'You used all your time today, go play something else',
+    'لعبت وتفرجت كتير.. اقفل عينيك دقيقة': 'You played and watched a lot.. rest your eyes a bit',
+    'ريّح شوية يا بطل': 'Take a break, little hero',
+    'النهاردة اتشاف': 'Watched today', 'دقيقة': 'minutes',
+    'السماح بمشاهدة الشورتس': 'Allow watching Shorts',
+    'الشورتس مقفولة من إعدادات ولي الأمر': 'Shorts are locked by parent settings',
+    'الفيديو ده مش متاح من إعدادات ولي الأمر': 'This video is not allowed by parent settings',
+    'عرض المحتوى المعتمد بس': 'Show approved content only',
+    'المحتوى المعتمد بس': 'Approved content only',
+    'اعتماد وحظر الفيديوهات': 'Approve and block videos',
+    'المحظور مش هيظهر خالص. لما تفعّل': 'Blocked videos will not appear at all. When you enable',
+    '، هيظهر المعتمد بس.': ', only approved videos will show.',
+    'معتمد': 'Approved', 'محظور': 'Blocked', 'احظر': 'Block',
+    'احفظ الإعدادات': 'Save Settings', 'احفظ التعديل': 'Save Edit',
+    'بيتطبق على طول على كل أجهزتك': 'Applies right away on all your devices',
+    'اختياري': 'Optional', 'مثال': 'Example', 'اختياري، مثال': 'Optional, example',
+    'آخر مزامنة': 'Last sync', 'لسه مفيش مزامنة': 'Not synced yet',
+    'سجّل دخولك عشان تحفظ ملفات أطفالك ومفضلتهم وسجل المشاهدة، وتتزامن بين كل أجهزتك. المشاهدة بدون حساب شغالة عادي.': 'Sign in to save your kids profiles, favorites and history, synced across all your devices. Watching without an account works fine.'
+  });
+
+  Object.assign(D, {
+    'ارفع فيديو جديد أو عدّل الموجود': 'Upload a new video or edit an existing one',
+    'لوحة التحكم لرفع وإدارة الفيديوهات': 'Dashboard for uploading and managing videos',
+    'الفيديوهات المرفوعة': 'Uploaded Videos',
+    'مفيش فيديوهات مرفوعة من الستوديو لسه': 'No videos uploaded from Studio yet',
+    'العنوان': 'Title', 'الوصف': 'Description', 'القسم': 'Category', 'الفيديو': 'Video',
+    'الصورة': 'Thumbnail', 'صورة الغلاف': 'Cover image',
+    'بتتعمل أوتوماتيك من الفيديو': 'Generated automatically from the video',
+    'بنجهّز الصورة والمدة...': 'Preparing thumbnail and duration...',
+    'اختياري، MP4 قصير': 'Optional, short MP4',
+    'مقطع شورتس': 'Shorts clip', 'انشر الفيديو': 'Publish Video',
+    'بنرفع الفيديو...': 'Uploading video...', 'بنرفع مقطع الشورتس...': 'Uploading shorts clip...',
+    'بننشر...': 'Publishing...', 'اتنشر': 'Published', 'رفع فشل': 'Upload failed',
+    'مشكلة في الاتصال أثناء الرفع': 'Connection problem during upload',
+    'عدّل': 'Edit', 'امسح': 'Delete', 'نهائي؟': 'Permanently?',
+    'وضع التعديل': 'Edit mode', 'اختار الفيديو واكتب العنوان الأول': 'Pick the video and write the title first',
+    'بنحفظ التعديل...': 'Saving edit...', 'اتحفظ': 'Saved', 'الحفظ فشل.. جرّب تاني': 'Save failed.. try again',
+    'لصاحب القناة بس': 'Channel owner only',
+    'حفظ': 'Save', 'اختار': 'Pick', 'افتح': 'Open', 'اتضاف': 'Added', 'اتنسخ!': 'Copied!',
+    'تمسح': 'Deleted', 'على يوتيوب': 'On YouTube',
+    'اعمل قايمة': 'New Playlist', 'اسم القايمة الجديدة...': 'New playlist name...',
+    'القايمة دي مش موجودة': 'This playlist does not exist',
+    'القايمة فاضية.. ضيفلها حلقات من زرار': 'This playlist is empty.. add episodes from the button',
+    'امسح القايمة': 'Delete Playlist',
+    'مفيش قوائم لسه.. اعمل أول قايمة من فوق': 'No playlists yet.. create the first one above',
+    'مفيش قوائم لسه.. اعمل واحدة تحت': 'No playlists yet.. create one below',
+    'لسه مفيش حاجة في المفضلة.. دوس': 'Nothing in favorites yet.. tap',
+    'مفيش حاجة محفوظة للمشاهدة لاحقاً.. دوس': 'Nothing saved for later yet.. tap',
+    'على أي حدوتة تعجبك': 'on any story you like', 'على أي حدوتة': 'on any story',
+    'لسه مفيش مشاهدات.. اختار حدوتة وابدأ': 'No watch history yet.. pick a story and start',
+    'فاضية لسه': 'Empty for now', 'القناة دي مش موجودة': 'This channel does not exist',
+    'لسه مفيش فيديوهات في القناة دي': 'No videos on this channel yet',
+    'مفيش حدوتة بالاسم ده.. جرّب اسم تاني': 'No story with that name.. try another',
+    'مفيش شورتس مناسبة للسن ده دلوقتي': 'No shorts suitable for this age right now',
+    'شوف الحدوتة كاملة': 'Watch the full story', 'تعليقات': 'Comments',
+    'في صفحة الفيديو': 'On the video page',
+    'منذ يومين': '2 days ago', 'منذ يوم': '1 day ago', 'منذ أسبوع': '1 week ago',
+    'منذ ساعات': 'hours ago', 'ألف': 'K',
+    'قناة إيلاف الرسمية': 'Official Elaf Channel', 'قناة أسرتنا': 'Our Family Channel',
+    'كوكوميلون': 'CoComelon', 'ماشا والدب': 'Masha and the Bear',
+    'سوبر سيمبل سونجز': 'Super Simple Songs', 'بيبي باص عربية': 'BabyBus Arabic',
+    'مس ريتشل': 'Ms Rachel', 'ليا تشا تشا': 'Lia ChaCha', 'باونس باترول': 'Bounce Patrol',
+    'إيلاف والقمر المختفي': 'Elaf and the Lost Moon',
+    'إيلاف وسر القمر المختفي': 'Elaf and the Secret of the Lost Moon',
+    'إيلاف ومدينة الألعاب السحرية': 'Elaf and the Magic Toy City',
+    'إيلاف والأرنب اللي مش بيسمع الكلام': 'Elaf and the Bunny Who Would Not Listen',
+    'إيلاف الدكتورة الشطورة': 'Elaf the Clever Doctor',
+    'إيلاف بتحلم تبقى دكتورة لما تكبر، وبتحقق حلمها بالمذاكرة وحب الخير. حدوتة عن الطموح قبل النوم.': 'Elaf dreams of becoming a doctor when she grows up, and reaches her dream through study and kindness. A bedtime story about ambition.',
+    'إيلاف بتزور مدينة الألعاب السحرية وتعيش مغامرة مليانة ألوان ومرح.': 'Elaf visits the magic toy city and lives an adventure full of colors and fun.',
+    'الأرنب مش بيسمع الكلام، وإيلاف بتعلمه درس حلو عن السمع والطاعة بحب.': 'The bunny would not listen, and Elaf teaches him a sweet lesson about listening with love.',
+    'أطول حدوتة! خمس مغامرات مع إيلاف وهي بتدور على القمر المختفي مع أصحابها.': 'The longest story! Five adventures with Elaf searching for the lost moon with her friends.',
+    'أغاني أطفال أصلية تعليمية بالعربية': 'Original educational Arabic kids songs',
+    'أغاني أطفال مرحة بالعربية': 'Fun Arabic kids songs',
+    'أغاني إنجليزي مرحة': 'Fun English songs',
+    'أغاني ورسوم أطفال محبوبة': 'Beloved kids songs and cartoons',
+    'أغاني وكارتون إنجليزي بث مستمر': 'English songs and cartoons, non-stop stream',
+    'تعليم الكلام والحروف والأرقام للصغار': 'Speech, letters and numbers for little ones',
+    'كل الحلقات في بث مستمر': 'All episodes streaming non-stop',
+    'حدوتة عن...': 'A story about...',
+    'إيلاف': 'Elaf', 'كيدز': 'Kids',
+    '٢-٥ سنوات': '2-5 years', '٣-٦ سنوات': '3-6 years', '٣-٧ سنوات': '3-7 years'
+  });
+
+  // Pattern replacements for strings with numbers/variables.
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function toWesternDigits(s) {
+    return s.replace(/[٠-٩]/g, function (d) { return AR_DIGITS.indexOf(d); });
+  }
+  function patterns(s) {
+    var m;
+    m = s.match(/^منذ\s+(\d+)\s+ساعات?$/); if (m) return m[1] + ' hours ago';
+    m = s.match(/^منذ\s+(\d+)\s+أيام$/);   if (m) return m[1] + ' days ago';
+    m = s.match(/^منذ\s+(\d+)\s+أسابيع$/); if (m) return m[1] + ' weeks ago';
+    m = s.match(/^منذ\s+(\d+)\s+شهر$/);    if (m) return m[1] + ' months ago';
+    m = s.match(/^(\d+)\s+مشاهدة$/);       if (m) return m[1] + ' views';
+    m = s.match(/^(\d+(?:\.\d+)?)\s+ألف مشاهدة$/); if (m) return m[1] + 'K views';
+    m = s.match(/^(\d+)\s+دقيقة$/);        if (m) return m[1] + ' min';
+    m = s.match(/^(\d+)\s+سنة$/);          if (m) return m[1] + ' years old';
+    m = s.match(/^(\d+)\s+فيديو$/);        if (m) return m[1] + ' videos';
+    return null;
+  }
+
+  function tr(s) {
+    if (!s) return s;
+    var t = s.trim();
+    if (!/[؀-ۿ]/.test(t)) return toWesternDigits(s) === s ? s : s.replace(/[٠-٩]/g, function(d){return AR_DIGITS.indexOf(d);});
+    var exact = D[t];
+    if (exact) return s.replace(t, exact);
+    var p = patterns(toWesternDigits(t));
+    if (p) return s.replace(t, p);
+    // Partial: replace longest known phrases inside the string.
+    var out = toWesternDigits(t);
+    Object.keys(D).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
+      if (out.indexOf(k) !== -1) out = out.split(k).join(D[k]);
+    });
+    return s.replace(t, out);
+  }
+
+  var SKIP = 'script,style,svg,path,noscript';
+  function walk(root) {
+    if (!root) return;
+    var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/[؀-ۿ٠-٩]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = it.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var v = tr(node.nodeValue);
+      if (v !== node.nodeValue) node.nodeValue = v;
+    });
+  }
+
+  function attrs(root) {
+    var els = (root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label],[value]') : []);
+    Array.prototype.forEach.call(els, function (el) {
+      ['placeholder', 'title', 'aria-label'].forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v && /[؀-ۿ]/.test(v)) el.setAttribute(a, tr(v));
+      });
+      if (el.tagName === 'INPUT' && /^(button|submit)$/.test(el.type) && /[؀-ۿ]/.test(el.value || '')) {
+        el.value = tr(el.value);
+      }
+    });
+  }
+
+  function translateAll(root) { walk(root); attrs(root); }
+
+  function start() {
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    if (document.title) document.title = tr(document.title);
+    translateAll(document.body);
+    var lb = document.getElementById('langbtn');
+    if (lb) lb.textContent = 'عربي';
+    var busy = false;
+    new MutationObserver(function (muts) {
+      if (busy) return;
+      busy = true;
+      muts.forEach(function (m) {
+        m.addedNodes.forEach(function (nd) {
+          if (nd.nodeType === 3) {
+            if (nd.nodeValue && /[؀-ۿ٠-٩]/.test(nd.nodeValue) && nd.parentElement && !nd.parentElement.closest(SKIP)) {
+              var v = tr(nd.nodeValue);
+              if (v !== nd.nodeValue) nd.nodeValue = v;
+            }
+          } else if (nd.nodeType === 1 && !nd.closest(SKIP)) {
+            translateAll(nd);
+          }
+        });
+        if (m.type === 'characterData') {
+          var t = m.target;
+          if (t && t.nodeValue && /[؀-ۿ]/.test(t.nodeValue)) {
+            var v = tr(t.nodeValue);
+            if (v !== t.nodeValue) t.nodeValue = v;
+          }
+        }
+      });
+      busy = false;
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    // Re-run a couple of times for late async renders.
+    setTimeout(function(){ translateAll(document.body); }, 800);
+    setTimeout(function(){ translateAll(document.body); }, 2500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "lion",
+  "prompt_subject": "friendly lion",
+  "ar": "أسد",
+  "en": "Lion",
+  "ar_wrong": [
+   "فيل",
+   "قطة"
+  ],
+  "en_wrong": [
+   "Elephant",
+   "Cat"
+  ],
+  "done": true
+ },
+ {
+  "id": "elephant",
+  "prompt_subject": "friendly baby elephant",
+  "ar": "فيل",
+  "en": "Elephant",
+  "ar_wrong": [
+   "أسد",
+   "أرنب"
+  ],
+  "en_wrong": [
+   "Lion",
+   "Rabbit"
+  ],
+  "done": true
+ },
+ {
+  "id": "giraffe",
+  "prompt_subject": "friendly giraffe",
+  "ar": "زرافة",
+  "en": "Giraffe",
+  "ar_wrong": [
+   "حصان",
+   "بطة"
+  ],
+  "en_wrong": [
+   "Horse",
+   "Duck"
+  ],
+  "done": true
+ },
+ {
+  "id": "penguin",
+  "prompt_subject": "friendly penguin",
+  "ar": "بطريق",
+  "en": "Penguin",
+  "ar_wrong": [
+   "بطة",
+   "دجاجة"
+  ],
+  "en_wrong": [
+   "Duck",
+   "Chicken"
+  ],
+  "done": true
+ },
+ {
+  "id": "rabbit",
+  "prompt_subject": "friendly white rabbit",
+  "ar": "أرنب",
+  "en": "Rabbit",
+  "ar_wrong": [
+   "قطة",
+   "فيل"
+  ],
+  "en_wrong": [
+   "Cat",
+   "Elephant"
+  ],
+  "done": true
+ },
+ {
+  "id": "duck",
+  "prompt_subject": "friendly yellow duckling",
+  "ar": "بطة",
+  "en": "Duck",
+  "ar_wrong": [
+   "بطريق",
+   "أرنب"
+  ],
+  "en_wrong": [
+   "Penguin",
+   "Rabbit"
+  ],
+  "done": true
+ },
+ {
+  "id": "fish",
+  "prompt_subject": "friendly orange fish",
+  "ar": "سمكة",
+  "en": "Fish",
+  "ar_wrong": [
+   "فراشة",
+   "بطة"
+  ],
+  "en_wrong": [
+   "Butterfly",
+   "Duck"
+  ],
+  "done": true
+ },
+ {
+  "id": "butterfly",
+  "prompt_subject": "colorful butterfly",
+  "ar": "فراشة",
+  "en": "Butterfly",
+  "ar_wrong": [
+   "سمكة",
+   "نحلة"
+  ],
+  "en_wrong": [
+   "Fish",
+   "Bee"
+  ],
+  "done": true
+ },
+ {
+  "id": "apple",
+  "prompt_subject": "shiny red apple",
+  "ar": "تفاحة",
+  "en": "Apple",
+  "ar_wrong": [
+   "موزة",
+   "فراولة"
+  ],
+  "en_wrong": [
+   "Banana",
+   "Strawberry"
+  ],
+  "done": true
+ },
+ {
+  "id": "banana",
+  "prompt_subject": "yellow banana",
+  "ar": "موزة",
+  "en": "Banana",
+  "ar_wrong": [
+   "تفاحة",
+   "برتقالة"
+  ],
+  "en_wrong": [
+   "Apple",
+   "Orange"
+  ],
+  "done": true
+ },
+ {
+  "id": "strawberry",
+  "prompt_subject": "red strawberry",
+  "ar": "فراولة",
+  "en": "Strawberry",
+  "ar_wrong": [
+   "تفاحة",
+   "بطيخ"
+  ],
+  "en_wrong": [
+   "Apple",
+   "Watermelon"
+  ],
+  "done": true
+ },
+ {
+  "id": "watermelon",
+  "prompt_subject": "slice of watermelon",
+  "ar": "بطيخ",
+  "en": "Watermelon",
+  "ar_wrong": [
+   "فراولة",
+   "موزة"
+  ],
+  "en_wrong": [
+   "Strawberry",
+   "Banana"
+  ],
+  "done": true
+ },
+ {
+  "id": "car",
+  "prompt_subject": "cute little red car",
+  "ar": "عربية",
+  "en": "Car",
+  "ar_wrong": [
+   "طيارة",
+   "أتوبيس"
+  ],
+  "en_wrong": [
+   "Airplane",
+   "Bus"
+  ],
+  "done": true
+ },
+ {
+  "id": "airplane",
+  "prompt_subject": "cute little airplane",
+  "ar": "طيارة",
+  "en": "Airplane",
+  "ar_wrong": [
+   "عربية",
+   "مركب"
+  ],
+  "en_wrong": [
+   "Car",
+   "Boat"
+  ],
+  "done": true
+ },
+ {
+  "id": "orange",
+  "prompt_subject": "juicy orange",
+  "ar": "برتقالة",
+  "en": "Orange",
+  "ar_wrong": [
+   "تفاحة",
+   "موزة"
+  ],
+  "en_wrong": [
+   "Apple",
+   "Banana"
+  ],
+  "done": false
+ },
+ {
+  "id": "grapes",
+  "prompt_subject": "bunch of purple grapes",
+  "ar": "عنب",
+  "en": "Grapes",
+  "ar_wrong": [
+   "تفاحة",
+   "فراولة"
+  ],
+  "en_wrong": [
+   "Apple",
+   "Strawberry"
+  ],
+  "done": false
+ },
+ {
+  "id": "bus",
+  "prompt_subject": "cute yellow school bus",
+  "ar": "أتوبيس",
+  "en": "Bus",
+  "ar_wrong": [
+   "عربية",
+   "قطر"
+  ],
+  "en_wrong": [
+   "Car",
+   "Train"
+  ],
+  "done": false
+ },
+ {
+  "id": "boat",
+  "prompt_subject": "cute little sailboat",
+  "ar": "مركب",
+  "en": "Boat",
+  "ar_wrong": [
+   "طيارة",
+   "عربية"
+  ],
+  "en_wrong": [
+   "Airplane",
+   "Car"
+  ],
+  "done": false
+ },
+ {
+  "id": "train",
+  "prompt_subject": "cute little train",
+  "ar": "قطر",
+  "en": "Train",
+  "ar_wrong": [
+   "أتوبيس",
+   "مركب"
+  ],
+  "en_wrong": [
+   "Bus",
+   "Boat"
+  ],
+  "done": false
+ },
+ {
+  "id": "ball",
+  "prompt_subject": "colorful beach ball",
+  "ar": "كورة",
+  "en": "Ball",
+  "ar_wrong": [
+   "بالونة",
+   "شمس"
+  ],
+  "en_wrong": [
+   "Balloon",
+   "Sun"
+  ],
+  "done": false
+ },
+ {
+  "id": "house",
+  "prompt_subject": "cute little house",
+  "ar": "بيت",
+  "en": "House",
+  "ar_wrong": [
+   "عربية",
+   "شجرة"
+  ],
+  "en_wrong": [
+   "Car",
+   "Tree"
+  ],
+  "done": false
+ },
+ {
+  "id": "sun",
+  "prompt_subject": "smiling sun",
+  "ar": "شمس",
+  "en": "Sun",
+  "ar_wrong": [
+   "قمر",
+   "نجمة"
+  ],
+  "en_wrong": [
+   "Moon",
+   "Star"
+  ],
+  "done": false
+ },
+ {
+  "id": "moon",
+  "prompt_subject": "smiling crescent moon",
+  "ar": "قمر",
+  "en": "Moon",
+  "ar_wrong": [
+   "شمس",
+   "نجمة"
+  ],
+  "en_wrong": [
+   "Sun",
+   "Star"
+  ],
+  "done": false
+ },
+ {
+  "id": "balloon",
+  "prompt_subject": "red balloon",
+  "ar": "بالونة",
+  "en": "Balloon",
+  "ar_wrong": [
+   "كورة",
+   "نجمة"
+  ],
+  "en_wrong": [
+   "Ball",
+   "Star"
+  ],
+  "done": false
+ },
+ {
+  "id": "icecream",
+  "prompt_subject": "ice cream cone",
+  "ar": "آيس كريم",
+  "en": "Ice cream",
+  "ar_wrong": [
+   "كيكة",
+   "تفاحة"
+  ],
+  "en_wrong": [
+   "Cake",
+   "Apple"
+  ],
+  "done": false
+ },
+ {
+  "id": "cow",
+  "prompt_subject": "friendly cow",
+  "ar": "بقرة",
+  "en": "Cow",
+  "ar_wrong": [
+   "خروف",
+   "حصان"
+  ],
+  "en_wrong": [
+   "Sheep",
+   "Horse"
+  ],
+  "done": false
+ },
+ {
+  "id": "bee",
+  "prompt_subject": "friendly bee",
+  "ar": "نحلة",
+  "en": "Bee",
+  "ar_wrong": [
+   "فراشة",
+   "بطة"
+  ],
+  "en_wrong": [
+   "Butterfly",
+   "Duck"
+  ],
+  "done": false
+ },
+ {
+  "id": "turtle",
+  "prompt_subject": "friendly turtle",
+  "ar": "سلحفاة",
+  "en": "Turtle",
+  "ar_wrong": [
+   "أرنب",
+   "سمكة"
+  ],
+  "en_wrong": [
+   "Rabbit",
+   "Fish"
+  ],
+  "done": false
+ },
+ {
+  "id": "carrot",
+  "prompt_subject": "orange carrot",
+  "ar": "جزرة",
+  "en": "Carrot",
+  "ar_wrong": [
+   "موزة",
+   "طماطم"
+  ],
+  "en_wrong": [
+   "Banana",
+   "Tomato"
+  ],
+  "done": false
+ },
+ {
+  "id": "cake",
+  "prompt_subject": "birthday cake",
+  "ar": "كيكة",
+  "en": "Cake",
+  "ar_wrong": [
+   "آيس كريم",
+   "تفاحة"
+  ],
+  "en_wrong": [
+   "Ice cream",
+   "Apple"
+  ],
+  "done": false
+ }
+]

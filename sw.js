@@ -1,8 +1,8 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v143';
+const CACHE = 'elafkids-shell-v144';
 const SHELL = [
-  './', './index.html', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './audio/applause.mp3', './audio/q-bravo.mp3', './audio/q-retry.mp3', './audio/q-song.mp3', './ytshorts.js', './ytshorts-data.js',
+  './', './index.html', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './audio/applause.mp3', './audio/q-bravo.mp3', './audio/q-retry.mp3', './ytshorts.js', './ytshorts-data.js',
   './style.css', './studio.html', './studio.js', './catalog.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './parent-history.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './games.html', './memory.html', './memory.js', './puzzle.html', './puzzle.js', './colors.html', './colors.js', './coloring.html', './coloring.js', './drawing.html', './drawing.js', './run.html', './run.js', './learn.html', './learn.js', './bedtime.html', './ui.js', './gate.js', './nosleep.mp4', './i18n.js', './avatar.js', './welcome.js', './welcome-elaf.wav', './thumbs/elaf-avatar.jpg',
   './splash.js', './pair.html', './pair.js', './tv.js', './tv-protect.js', './tv.css', './qr.js', './tv/index.html', './thumbs/series-elaf.jpg', './splash-logo.jpg', './manifest.webmanifest', './icon-192.png', './favicon-48.png', './icon-512.png'
 ];

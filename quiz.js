@@ -15,18 +15,19 @@ var box=wrap.querySelector('.qz-opts');
 q.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='qz-opt';b.textContent=o.t;b.addEventListener('click',function(){pick(b,o)});box.appendChild(b)});
 wrap.querySelector('.qz-say').addEventListener('click',function(){say(q.q+' '+q.o.map(function(o){return o.t}).join('، أو '))})}
 var good=['برافو يا بطل! 🎉','شاطر أوي! ⭐','ممتاز! 👏','إجابة صح! 🌟'],bad=['حاول تاني يا بطل 💪','قربت! جرّب مرة كمان'];
-var song=null,primed=false;function prime(){if(primed)return;primed=true;try{song=new Audio('audio/q-song.mp3');song.preload='auto';song.muted=true;var p=song.play();if(p&&p.then)p.then(function(){song.pause();song.currentTime=0;song.muted=false}).catch(function(){song.muted=false})}catch(e){}}
+var SONG='',song=null,primed=false; /* set SONG='audio/xxx.mp3' to play a song on the trophy screen */
+function prime(){if(primed||!SONG)return;primed=true;try{song=new Audio(SONG);song.preload='auto';song.muted=true;var p=song.play();if(p&&p.then)p.then(function(){song.pause();song.currentTime=0;song.muted=false}).catch(function(){song.muted=false})}catch(e){}}
 function stopSong(){try{if(song){song.pause();song.currentTime=0}}catch(e){}}
 function pick(b,o){prime();if(lock)return;var m=document.getElementById('qzmsg');
 if(o.ok){lock=true;score++;b.classList.add('ok');snd('applause');setTimeout(function(){snd('q-bravo')},250);m.textContent=good[Math.floor(Math.random()*good.length)];m.className='qz-msg good';
 setTimeout(function(){i++;lock=false;if(i>=N)end();else show()},1100)}
 else{b.classList.add('bad');b.disabled=true;snd('q-retry');m.textContent=bad[0];m.className='qz-msg'}}
 function end(){wrap.innerHTML='<div class="qz"><div class="qz-card qz-end"><div class="qz-emoji">🏆</div><div class="qz-q">كفاية كده! أنت بطل!</div><div class="qz-stars">'+Array(N+1).join('⭐')+'</div><button class="qz-song" type="button">🎵 شغّل الأغنية</button><button class="qz-again" type="button">نلعب تاني 🔁</button></div></div>';
-snd('applause');var sb=wrap.querySelector('.qz-song');
-function upd(){sb.textContent=song&&!song.paused?'⏸ وقّف الأغنية':'🎵 شغّل الأغنية'}
-function playSong(){try{if(!song){song=new Audio('audio/q-song.mp3')}song.muted=false;song.currentTime=0;var p=song.play();if(p&&p.catch)p.catch(function(){sb.classList.add('pulse');upd()});if(song.onended!==null)song.onended=upd;song.onplay=upd;song.onpause=upd}catch(e){}}
-sb.addEventListener('click',function(){if(song&&!song.paused){song.pause()}else{playSong()}upd()});
-setTimeout(playSong,1800);upd();
+snd('applause');var sb=wrap.querySelector('.qz-song');if(!SONG){sb.remove();sb=null}
+function upd(){if(!sb)return;sb.textContent=song&&!song.paused?'⏸ وقّف الأغنية':'🎵 شغّل الأغنية'}
+function playSong(){try{if(!song){song=new Audio(SONG)}song.muted=false;song.currentTime=0;var p=song.play();if(p&&p.catch)p.catch(function(){if(sb)sb.classList.add('pulse');upd()});if(song.onended!==null)song.onended=upd;song.onplay=upd;song.onpause=upd}catch(e){}}
+if(sb)sb.addEventListener('click',function(){if(song&&!song.paused){song.pause()}else{playSong()}upd()});
+if(sb){setTimeout(playSong,1800);upd()}
 wrap.querySelector('.qz-again').addEventListener('click',function(){stopSong();start()})}
 start();
 })();

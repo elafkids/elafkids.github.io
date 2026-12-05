@@ -677,3 +677,8 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 @keyframes wlHeart{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}12%{opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r));opacity:0}}
 /* keep the header inside narrow phones (search input has an intrinsic min width) */
 .ek-search{min-width:0}.ek-search input{min-width:0;width:100%}
+
+.yt-h{margin:16px 0 6px;font-size:22px}.yt-note{color:#6b6b80;font-size:14px;line-height:1.7;margin:8px 0}
+.yt-grid{display:flex;flex-wrap:wrap;margin:0 -6px}.yt-card{box-sizing:border-box;width:calc(50% - 12px);margin:6px;padding:18px 12px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;text-align:center;display:block;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.yt-card b{display:block;font-size:17px;margin:8px 0 4px}.yt-card small{font-size:12px;opacity:.95}.yt-ic{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:rgba(255,255,255,.28);font-size:18px}
+@media(min-width:700px){.yt-card{width:calc(33.3% - 12px)}}

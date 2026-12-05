@@ -222,7 +222,7 @@ const EK_I18N = {
   t: {
     ar: {
       home: 'الرئيسية',
-      shorts: 'شورتس',
+      shorts: 'إيلاف شورتس',
       live: 'بث مباشر',
       channels: 'القنوات',
       parental: 'الرقابة الأبوية',
@@ -397,7 +397,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 136;
+var EK_BUILD = 137;
 (function(){
   function hardRefresh(){
     try{

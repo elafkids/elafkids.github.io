@@ -196,6 +196,7 @@
   }
   function back(){
     if (exitOpen()) { exitClose(); return true; }
+    if (qMenuClose()) return true;
     if (playerOpen()) { closePlayer(); return true; }
     if (!stack.length) { exitAsk(); return true; }
     cur = stack.pop(); render(); return true;
@@ -239,6 +240,8 @@
   // ---------- actions ----------
   function act(el){
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (a === 'p-q') { qMenuOpen(); return; }
+    if (a === 'p-qset') { qSet(id); return; }
     if (a === 'ex-no') { exitClose(); return; }
     if (a === 'ex-yes') { exitApp(); return; }
     if (a === 'play') openPlayer(id);
@@ -269,13 +272,36 @@
   function playerOpen(){ return !!P; }
   function fmt(t){ t = Math.max(0, t | 0); var h = (t / 3600) | 0, m = ((t % 3600) / 60) | 0, s = t % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; }
   function epList(v){ return v.series ? seriesEps(v.series).filter(okV) : vids(); }
+  var QS = [['auto', 'تلقائي'], ['720', '720p HD'], ['480', '480p'], ['360', '360p']];
+  function qPref(){ var q = ''; try { q = localStorage.getItem('ek-quality') || 'auto'; } catch (e) {} return /^(720|480|360)$/.test(q) ? q : 'auto'; }
+  function qLabel(q){ return q === 'auto' ? 'تلقائي' : q + 'p'; }
+  function qSrc(v, q){ var b = String(v.src).replace(/\?.*$/, ''); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
+  function qMenuClose(){ var m = $('#tvqm'); if (m) { m.remove(); focus($('#tvq')); return true; } return false; }
+  function qMenuOpen(){
+    if (!P || $('#tvqm')) return; var cur = qPref();
+    var m = document.createElement('div'); m.id = 'tvqm';
+    m.innerHTML = '<div class="tvq-h">جودة الفيديو</div>' + QS.map(function(x){ return '<div class="tvf tv-btn' + (x[0] === cur ? ' pri' : '') + '" data-key="q:' + x[0] + '" data-act="p-qset" data-id="' + x[0] + '">' + (x[0] === cur ? '✓ ' : '') + x[1] + '</div>'; }).join('');
+    $('#tvplayer').appendChild(m); showOv(true); clearTimeout(P.hideT); focus($('.tvf[data-id="' + cur + '"]', m));
+  }
+  function qSet(q){
+    try { localStorage.setItem('ek-quality', q); } catch (e) {}
+    var m = $('#tvqm'); if (m) m.remove();
+    if (!P) return; var vid = P.vid, t = vid.currentTime || 0, was = !vid.paused, ns = qSrc(P.v, q);
+    var b = $('#tvq'); if (b) b.textContent = '⚙ ' + qLabel(q);
+    if (vid.getAttribute('src') !== ns) {
+      var sp = $('#tvspin'); if (sp) sp.classList.add('show');
+      vid.src = ns; vid.load();
+      vid.addEventListener('loadedmetadata', function f(){ vid.removeEventListener('loadedmetadata', f); try { vid.currentTime = t; } catch (e) {} if (was) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } });
+    }
+    focus($('#tvq')); showOv();
+  }
   function openPlayer(id){
     var v = VIDEOS.find(function(x){ return x.id === id; }); if (!v || !okV(v)) return;
     if (EK.pBlocked && EK.pBlocked()) { document.dispatchEvent(new Event('ek-block')); }
     closePlayer(true);
     var el = $('#tvplayer'); if (!el) { el = document.createElement('div'); el.id = 'tvplayer'; document.body.appendChild(el); }
     var ser = seriesOf(v), en = !!EN_AUDIO_IDS[v.id];
-    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(v.src) + '" poster="' + esc(v.thumb) + '">' +
+    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(qSrc(v, qPref())) + '" poster="' + esc(v.thumb) + '">' +
       (en ? '<track kind="subtitles" srclang="ar" label="عربي" src="subs/' + v.id + '.vtt"><track kind="subtitles" srclang="en" label="English" src="subs/' + v.id + '.en.vtt">' : '') + '</video>' +
       '<div class="tv-spin" id="tvspin"></div><div class="tv-flash" id="tvflash">▶</div><div class="tv-err" id="tverr"></div>' +
       '<div class="tv-seek" id="tvseek"></div>' +
@@ -290,6 +316,7 @@
       '<div class="tv-time"><span id="tvt1">0:00</span> / <span id="tvt2">' + esc(v.dur) + '</span></div></div>' +
       '<div class="tv-r">' +
       (en ? '<div class="tvf tv-btn" data-key="pl:cc" data-act="p-cc" id="tvcc">CC: مقفولة</div><div class="tvf tv-btn" data-key="pl:aud" data-act="p-aud" id="tvaud">🔊 عربي</div>' : '') +
+      '<div class="tvf tv-btn" data-key="pl:q" data-act="p-q" id="tvq">⚙ ' + esc(qLabel(qPref())) + '</div>' +
       '<div class="tvf tv-btn" data-key="pl:exit" data-act="p-exit">✕ خروج</div></div></div></div></div>' +
       '<div class="tv-next" id="tvnext"></div>';
     el.classList.add('show'); document.documentElement.classList.add('tv-playing');
@@ -406,7 +433,7 @@
       if (k === 412 || e.key === 'MediaRewind') { seekBy(-30); showOv(); e.preventDefault(); return; }
       if (k === 413 || e.key === 'MediaStop') { closePlayer(); e.preventDefault(); return; }
       if ($('#tvnext') && $('#tvnext').classList.contains('show')) { if (d) { move(d); e.preventDefault(); } else if (k === 13) { var o = $('.tvf.on'); if (o) act(o); e.preventDefault(); } return; }
-      if (!ovShown()) {
+      if (!ovShown() && !$('#tvqm')) {
         if (d === 'left') { seekBy(-10); e.preventDefault(); return; }
         if (d === 'right') { seekBy(10); e.preventDefault(); return; }
         if (d === 'up' || d === 'down') { showOv(); e.preventDefault(); return; }

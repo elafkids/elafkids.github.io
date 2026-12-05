@@ -485,6 +485,51 @@ const VIDEOS = [
     views: 0,
     published: "2026-12-05",
     credit: { by: "Doosun Shin", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Tale_-_Official_(2015).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
+  },
+  {
+    id: "cc-coop",
+    title: "الفرخة والطيارة",
+    desc: "فرخة بتبني طيارة صغيرة وتطير مع البط. من غير كلام.",
+    src: "videos/cc-coop.mp4",
+    short: "videos/cc-coop.mp4",
+    thumb: "thumbs/cc-coop.jpg",
+    dur: "1:22",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٧ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Koral Valladolid", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Koral_Valladolid_-_Flying_the_Coop_(2021)_(without_audio_variant).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
+  },
+  {
+    id: "cc-wormdog",
+    title: "الكلب الدودة",
+    desc: "بنت بجاكيت أصفر بتقابل كلب وردي غريب في الحديقة. فيلم لطيف وهادي.",
+    src: "videos/cc-wormdog.mp4",
+    short: "videos/cc-wormdog.mp4",
+    thumb: "thumbs/cc-wormdog.jpg",
+    dur: "1:28",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٣-٧ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Simone Kousol Graham", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Simone_Kousol_Graham_-_Wormdog_(2019).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
+  },
+  {
+    id: "cc-cat",
+    title: "القطة والأيس كريم",
+    desc: "قطة شقية بتحاول تسرق أيس كريم الولد وتعمل فوضى. من غير كلام.",
+    src: "videos/cc-cat.mp4",
+    short: "videos/cc-cat.mp4",
+    thumb: "thumbs/cc-cat.jpg",
+    dur: "1:00",
+    cat: "كارتون",
+    badge: "جديد",
+    age: "٤-٨ سنوات",
+    views: 0,
+    published: "2026-12-05",
+    credit: { by: "Fox Dark", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Dark_-_Cat_(2017).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

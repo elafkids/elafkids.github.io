@@ -23,7 +23,7 @@
       mark(cur);
       var f = found().length;
       body.insertAdjacentHTML('beforeend', '<div class="st-end">' + (EN ? 'The End 🌟 You found ' + f + ' of ' + S.ends.length + ' endings' : 'النهاية 🌟 اكتشفت ' + f + ' من ' + S.ends.length + ' نهايات') + '</div>');
-      ch.innerHTML = '<button class="st-ch" data-act="again">' + (EN ? 'Play again 🔄' : 'العب تاني 🔄') + '</button><a class="st-ch st-alt" href="world.html">' + (EN ? 'All stories' : 'كل القصص') + '</a>';
+      ch.innerHTML = '<button class="st-ch" data-act="again">' + (EN ? 'Play again 🔄' : 'العب تاني 🔄') + '</button><a class="st-ch st-alt" href="index.html">' + (EN ? 'Home' : 'الرئيسية') + '</a>';
     } else {
       n.c.forEach(function (c, i) {
         var b = document.createElement('button'); b.className = 'st-ch'; b.setAttribute('data-to', c[2]);

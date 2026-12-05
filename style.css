@@ -724,3 +724,4 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .gt-cancel{margin-top:12px;border:0;background:none;color:#888;font:700 15px Cairo,sans-serif;padding:8px 20px}
 .gt-inst .gt-cancel{background:#ff5d73;color:#fff;border-radius:14px;padding:10px 30px}
 .gt-card.shake{animation:gtShake .4s}@keyframes gtShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ys-tap{height:calc(100% - 66px)}

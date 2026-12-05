@@ -173,25 +173,8 @@ document.addEventListener('click', (e) => {
 }, true);
 
 
-// Welcome voice: a child says "نورت يا بطل" once per visit on the first
-// tap anywhere (browsers block autoplay before a user gesture).
+// (Old tap-anywhere welcome voice removed; the big Elaf welcome is in welcome.js.)
 let ekWelcomeAt = 0;
-(function () {
-  if (sessionStorage.getItem('ek-welcomed')) return;
-  let played = false;
-  function welcome() {
-    if (played) return;
-    played = true;
-    sessionStorage.setItem('ek-welcomed', '1');
-    ekWelcomeAt = Date.now();
-    try {
-      const a = new Audio('welcome.wav');
-      a.play().catch(() => {});
-    } catch (e) {}
-    ['pointerdown', 'touchstart', 'click'].forEach((ev) => document.removeEventListener(ev, welcome));
-  }
-  ['pointerdown', 'touchstart', 'click'].forEach((ev) => document.addEventListener(ev, welcome, { passive: true }));
-})();
 
 
 // ---- Share sheet: link + destination apps (WhatsApp, Facebook, Messenger, Telegram...) ----
@@ -414,7 +397,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 131;
+var EK_BUILD = 132;
 (function(){
   function hardRefresh(){
     try{

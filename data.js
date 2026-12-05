@@ -530,6 +530,20 @@ const VIDEOS = [
     views: 0,
     published: "2026-12-05",
     credit: { by: "Fox Dark", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", src: "https://commons.wikimedia.org/wiki/File:Fox_Dark_-_Cat_(2017).webm", note: "تم التعديل: اختصار الفيلم (من غير الكريديت)، وتغيير الإطار لطولي بخلفية ضبابية، وإضافة لوجو إيلاف كيدز وسطر الحقوق. Changes made: shortened (end credits removed), reframed to portrait with a blurred background, Elaf Kids logo and credit line added." }
+  },
+  {
+    id: "song-bunny",
+    title: "أرنوبة والدوارة",
+    desc: "أرنوبة الصغيرة راكبة بطتها الصفرا مع القطة والأرنب والدبدوب، وبتلف على الدوارة وتغني.",
+    src: "videos/song-bunny.mp4",
+    short: "videos/song-bunny.mp4",
+    thumb: "thumbs/song-bunny.jpg",
+    dur: "0:58",
+    cat: "أغاني أطفال",
+    badge: "جديد",
+    age: "٢-٦ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

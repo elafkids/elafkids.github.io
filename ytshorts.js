@@ -17,7 +17,7 @@ s.querySelector('img').src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';s.que
 s.querySelector('span').textContent='القناة: '+v.c+' (يوتيوب)';s.querySelector('a').href='https://www.youtube.com/shorts/'+v.id;s.dataset.i=i}
 function cue(p,i,play){var v=vid(i);if(!v||!ready[p])return;var pl=P[p];
 try{if(play){pl.loadVideoById(v.id);if(sound){pl.unMute();pl.setVolume(100)}else pl.mute()}else{pl.mute();pl.cueVideoById(v.id)}}catch(e){}}
-function pos(dy,anim){H=stage.clientHeight;for(var k=0;k<3;k++){var s=panels[order[k]];s.style.transition=anim||'none';s.style.transform='translate3d(0,'+((k-1)*H+dy)+'px,0)'}}
+function pos(dy,anim){H=stage.clientHeight;stage.style.setProperty('--sh',H+'px');stage.style.setProperty('--sw',stage.clientWidth+'px');for(var k=0;k<3;k++){var s=panels[order[k]];s.style.transition=anim||'none';s.style.transform='translate3d(0,'+((k-1)*H+dy)+'px,0)'}}
 function layout(){fill(order[0],idx-1);fill(order[1],idx);fill(order[2],idx+1);pos(0)}
 function setup(){layout();for(var k=0;k<3;k++){cue(order[k],idx+k-1,k===1)}}
 window.onYouTubeIframeAPIReady=function(){apiReady=true;

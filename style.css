@@ -758,3 +758,11 @@ body.ys-nav .ek-barnav{transform:none!important}
 body.ys-nav .ys-menu{bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:80}
 body[data-page="ytshorts"] .ys-feed .ys-cap{padding-bottom:6px}
 body[data-page="ytshorts"]{overflow:hidden;overscroll-behavior:none}html:has(body[data-page="ytshorts"]){overflow:hidden}
+/* wide screens / tablets: full 9:16 video centered, no crop */
+@media (min-aspect-ratio:7/10){
+.ys-feed{background:linear-gradient(135deg,#ff5d73,#6a4cff 55%,#1b1b3a)}
+.ys-feed .ys-box{left:50%;width:calc(var(--sh,100vh)*.5625);margin-left:calc(var(--sh,100vh)*-.28125);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 40px rgba(0,0,0,.5)}
+.ys-box img{object-fit:contain;background:#000}
+.ys-pl{top:0;left:0;width:100%;height:100%;transform:none}
+.ys-feed .ys-cap{left:50%;right:auto;width:calc(var(--sh,100vh)*.5625);margin-left:calc(var(--sh,100vh)*-.28125);border-radius:0 0 14px 14px}
+}

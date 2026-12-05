@@ -615,6 +615,20 @@ const VIDEOS = [
     age: "٢-٥ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "song-fruits",
+    title: "رقصة الفواكه",
+    desc: "الموزة والفراولة والعنب وباقي الفواكه بيرقصوا ويغنوا في حفلة مرحة.",
+    src: "videos/song-fruits.mp4",
+    short: "videos/song-fruits.mp4",
+    thumb: "thumbs/song-fruits.jpg",
+    dur: "0:58",
+    cat: "أغاني أطفال",
+    badge: "جديد",
+    age: "٢-٥ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

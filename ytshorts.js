@@ -9,7 +9,7 @@ stage.appendChild(s);return s}
 for(var n=0;n<3;n++)panels.push(mk(n));
 var layer=document.createElement('div');layer.className='ys-tap';layer.innerHTML='<span class="ys-hint">🔊 اضغط عشان الصوت</span><span class="ys-ico"></span>';stage.appendChild(layer);
 var hint=layer.firstChild,ico=layer.lastChild;
-var bar=document.createElement('div');bar.className='ys-filter';bar.innerHTML='<button data-f="all" class="on">الكل</button><button data-f="ar">عربي</button><button data-f="en">English</button>';
+var bar=document.createElement('div');bar.className='ys-filter';bar.innerHTML='<button data-f="all" class="on">الكل</button><button data-f="ar">عربي</button><button data-f="q">🧠 تفاعلي</button><button data-f="en">English</button>';
 stage.parentNode.insertBefore(bar,stage);
 function vid(i){return (i>=0&&i<D.length)?D[i]:null}
 function fill(p,i){var v=vid(i),s=panels[p];s.style.visibility=v?'visible':'hidden';if(!v)return;
@@ -62,7 +62,7 @@ layer.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>30&&!busy)commi
 document.addEventListener('keydown',function(e){if(e.key==='ArrowDown')commit(1);if(e.key==='ArrowUp')commit(-1)});
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.dataset.f;
 Array.prototype.forEach.call(bar.children,function(x){x.classList.toggle('on',x===b)});
-D=f==='all'?ALL:ALL.filter(function(v){return v.l===f});idx=0;order=[0,1,2];busy=false;setup()});
+D=f==='all'?ALL:ALL.filter(function(v){return f==='q'?v.q:v.l===f});idx=0;order=[0,1,2];busy=false;setup()});
 window.addEventListener('resize',function(){pos(0)});
 layout();
 })();

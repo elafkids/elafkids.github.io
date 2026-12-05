@@ -587,6 +587,20 @@ const VIDEOS = [
     age: "٢-٥ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "song-candy",
+    title: "حفلة الحلويات",
+    desc: "حفلة مرحة في بلاد الحلويات مع البطة والقطة والأرنب والبنت الضاحكة.",
+    src: "videos/song-candy.mp4",
+    short: "videos/song-candy.mp4",
+    thumb: "thumbs/song-candy.jpg",
+    dur: "0:29",
+    cat: "أغاني أطفال",
+    badge: "جديد",
+    age: "٢-٥ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>

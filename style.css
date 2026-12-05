@@ -689,3 +689,9 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .ys-box img,.ys-frame,.ys-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;object-fit:cover}
 .ys-cap{color:#fff;text-align:center;padding:8px 14px;height:70px;box-sizing:border-box;overflow:hidden;font-size:13px}
 .ys-cap b{display:block;font-size:14px;max-height:36px;overflow:hidden}.ys-cap span{opacity:.8;margin-inline-end:8px}.ys-cap a{color:#ff6b6b;font-weight:700}
+
+.ys-player{position:fixed;z-index:5;border-radius:14px;overflow:hidden;background:#000}
+.ys-player.hide{visibility:hidden}.ys-player iframe{width:100%;height:100%;border:0;display:block}
+.ys-tap{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y}
+.ys-tap span{margin-bottom:60px;background:rgba(0,0,0,.65);color:#fff;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px}
+.ys-player.snd .ys-tap{display:none}

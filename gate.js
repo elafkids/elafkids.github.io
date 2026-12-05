@@ -1,5 +1,5 @@
 (function(){
-var PROT=/\/(parent|account|studio|pair)\.html$/;
+var PROT=/\/(parent|account|studio|pair|android)\.html$/;
 var AD='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
 function passed(){try{return Date.now()-parseInt(sessionStorage.getItem('ek-gate-ok')||'0',10)<90000}catch(e){return false}}
 function mark(){try{sessionStorage.setItem('ek-gate-ok',String(Date.now()))}catch(e){}}

@@ -360,7 +360,8 @@ const EK_SVG = {
     '<div class="ek-scrim" id="ekscrim"></div>' +
     '<aside class="ek-side" id="ekside">' +
       sitem('index.html', EK_SVG.home, 'الرئيسية', page === 'index') +
-      sitem('shorts.html', EK_SVG.shorts, 'شورتس', page === 'shorts') +
+      sitem('shorts.html', EK_SVG.shorts, 'إيلاف شورتس', page === 'shorts') +
+      sitem('ytshorts.html', EK_SVG.shorts, 'يوتيوب شورتس', page === 'ytshorts') +
       sitem('live.html', EK_SVG.tv, 'بث مباشر', page === 'live') +
       sitem('world.html', '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4.1 13H8v1a2 2 0 0 0 2 2h1zm6.9-2.5A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 2.9 12.8z"/></svg>', 'عالم إيلاف 🌍', page === 'world') +
       sitem('bedtime.html', '<svg viewBox="0 0 24 24"><path d="M9 2a10 10 0 1 0 13 13A8 8 0 0 1 9 2z"/></svg>', 'وقت النوم 🌙', page === 'bed') +
@@ -397,7 +398,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 138;
+var EK_BUILD = 139;
 (function(){
   function hardRefresh(){
     try{

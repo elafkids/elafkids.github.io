@@ -15,7 +15,7 @@ var box=wrap.querySelector('.qz-opts');
 q.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='qz-opt';b.textContent=o.t;b.addEventListener('click',function(){pick(b,o)});box.appendChild(b)});
 wrap.querySelector('.qz-say').addEventListener('click',function(){say(q.q+' '+q.o.map(function(o){return o.t}).join('، أو '))})}
 var good=['برافو يا بطل! 🎉','شاطر أوي! ⭐','ممتاز! 👏','إجابة صح! 🌟'],bad=['حاول تاني يا بطل 💪','قربت! جرّب مرة كمان'];
-var SONG='',song=null,primed=false; /* set SONG='audio/xxx.mp3' to play a song on the trophy screen */
+var SONG='audio/trophy-song.mp3',song=null,primed=false; /* set SONG='audio/xxx.mp3' to play a song on the trophy screen */
 function prime(){if(primed||!SONG)return;primed=true;try{song=new Audio(SONG);song.preload='auto';song.muted=true;var p=song.play();if(p&&p.then)p.then(function(){song.pause();song.currentTime=0;song.muted=false}).catch(function(){song.muted=false})}catch(e){}}
 function stopSong(){try{if(song){song.pause();song.currentTime=0}}catch(e){}}
 function pick(b,o){prime();if(lock)return;var m=document.getElementById('qzmsg');

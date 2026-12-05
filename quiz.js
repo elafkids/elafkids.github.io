@@ -21,7 +21,7 @@ var good=['برافو يا بطل! 🎉','شاطر أوي! ⭐','ممتاز! �
 var SONG='audio/trophy-song.mp3',song=null,primed=false; /* set SONG='audio/xxx.mp3' to play a song on the trophy screen */
 function prime(){if(primed||!SONG)return;primed=true;try{song=new Audio(SONG);song.preload='auto';song.muted=true;var p=song.play();if(p&&p.then)p.then(function(){song.pause();song.currentTime=0;song.muted=false}).catch(function(){song.muted=false})}catch(e){}}
 function stopSong(){try{if(song){song.pause();song.currentTime=0}}catch(e){}}
-function pick(b,o){prime();if(lock)return;var m=document.getElementById('qzmsg');
+function pick(b,o){prime();if(lock)return;var m=document.getElementById('qzmsg');m.dir=round[i].l==='en'?'ltr':'rtl';
 if(o.ok){lock=true;score++;b.classList.add('ok');snd('applause');setTimeout(function(){snd('q-bravo')},250);m.textContent=round[i].l==='en'?['Bravo, champ! 🎉','Great job! ⭐','Well done! 👏','Correct! 🌟'][Math.floor(Math.random()*4)]:good[Math.floor(Math.random()*good.length)];m.className='qz-msg good';
 setTimeout(function(){i++;lock=false;if(i>=N)end();else show()},1100)}
 else{b.classList.add('bad');b.disabled=true;snd('q-retry');m.textContent=round[i].l==='en'?'Try again, champ! 💪':bad[0];m.className='qz-msg'}}

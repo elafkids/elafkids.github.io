@@ -544,11 +544,54 @@ const VIDEOS = [
     age: "٢-٦ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "ek-wishtree",
+    series: "elaf-adventures", season: 1, ep: 5,
+    title: "إيلاف وشجرة الأمنيات",
+    desc: "إيلاف بتزرع بذرة سحرية وتطلع منها شجرة الأمنيات، وبتتعلم إن أحلى أمنية هي اللي بتفرح الناس.",
+    src: "videos/ek-wishtree.mp4",
+    short: "videos/ek-wishtree.mp4",
+    thumb: "thumbs/ek-wishtree.jpg",
+    dur: "5:41",
+    cat: "قصص إيلاف",
+    badge: "جديد",
+    age: "٣-٦ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "song-koti",
+    title: "أغنية كوتي",
+    desc: "أغنية مرحة عن كوتي الكتكوت الحبيب اللي منور البيت وفرحة العيلة.",
+    src: "videos/song-koti.mp4",
+    short: "videos/song-koti.mp4",
+    thumb: "thumbs/song-koti.jpg",
+    dur: "0:37",
+    cat: "أغاني أطفال",
+    badge: "جديد",
+    age: "٢-٦ سنوات",
+    views: 0,
+    published: "2026-12-05"
+  },
+  {
+    id: "song-chick",
+    title: "ضحكة الكتكوت",
+    desc: "طفل ضاحك بلبس كتكوت راكب بطة صفرا في بلاد الحلويات.",
+    src: "videos/song-chick.mp4",
+    short: "videos/song-chick.mp4",
+    thumb: "thumbs/song-chick.jpg",
+    dur: "0:17",
+    cat: "أغاني أطفال",
+    badge: "جديد",
+    age: "٢-٥ سنوات",
+    views: 0,
+    published: "2026-12-05"
   }
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>
 const SERIES = [
-  { id: "elaf-adventures", title: "مغامرات إيلاف", desc: "إيلاف بنت شاطرة وخيالها واسع، وكل حلقة بتاخدها في مغامرة جديدة بتتعلم منها حاجة حلوة. حكايات قبل النوم للصغيرين.", art: "thumbs/series-elaf.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] },
+  { id: "elaf-adventures", title: "مغامرات إيلاف وصحبتها", desc: "إيلاف بنت شاطرة وخيالها واسع، وكل حلقة بتاخدها في مغامرة جديدة بتتعلم منها حاجة حلوة. حكايات قبل النوم للصغيرين.", art: "thumbs/series-elaf.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] },
   { id: "prophets", title: "قصص الأنبياء", desc: "قصص الأنبياء عليهم السلام للأطفال، بأسلوب بسيط وجميل.", art: "thumbs/series-prophets.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] }
 ];
 function seriesOf(v){ return v && v.series ? SERIES.find(s => s.id === v.series) : null; }

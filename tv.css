@@ -151,3 +151,25 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 .tv-prot h3{font-size:1.6rem;margin:0 0 .6rem}.tv-prot h3 small{opacity:.8;font-size:1.2rem}
 .tv-prot .tv-btns>*{margin-inline-end:1rem}
 .tv-prot .pn{font-size:1.2rem;opacity:.75}
+
+/* YouTube-style player */
+.tv-ov{background:linear-gradient(rgba(0,0,0,.7),transparent 22%,transparent 62%,rgba(0,0,0,.9))}
+.tv-ctl{padding:0 3rem 2rem}
+.tv-bar{position:relative;height:.5rem;background:rgba(255,255,255,.3);border-radius:0;overflow:visible;margin-bottom:1rem;direction:ltr}
+.tv-bar b{position:absolute;left:0;top:0;height:100%;width:0;background:rgba(255,255,255,.45)}
+.tv-bar i{position:absolute;left:0;top:0;height:100%;width:0;background:#f00}
+.tv-bar u{position:absolute;top:50%;left:0;width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem;border-radius:50%;background:#f00;text-decoration:none}
+.tv-cb{display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.tv-l,.tv-r{display:flex;align-items:center}
+.tv-l>*+*,.tv-r>*+*{margin-left:.8rem}
+.tv-time{font-size:1.5rem;font-weight:600;margin-left:1.4rem;direction:ltr}
+.tv-cb .tv-btn{background:transparent;border-color:transparent;min-width:0;font-size:1.5rem;padding:.5rem 1.1rem}
+.tv-cb .tv-ic{font-size:2rem;border-radius:50%}
+.tv-cb .tv-btn.on{background:rgba(255,255,255,.28);border-color:#fff;color:#fff}
+.tv-spin{position:absolute;top:50%;left:50%;width:5rem;height:5rem;margin:-2.5rem 0 0 -2.5rem;border:.5rem solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;display:none;animation:tvsp .9s linear infinite}
+.tv-spin.show{display:block}
+@keyframes tvsp{to{transform:rotate(360deg)}}
+.tv-flash{position:absolute;top:50%;left:50%;width:8rem;height:8rem;margin:-4rem 0 0 -4rem;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:3.4rem;line-height:8rem;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.tv-flash.show{opacity:1}
+.tv-err{position:absolute;left:10%;right:10%;top:42%;text-align:center;font-size:2rem;font-weight:700;background:rgba(0,0,0,.75);padding:1.2rem;border-radius:1rem;display:none}
+.tv-err.show{display:block}

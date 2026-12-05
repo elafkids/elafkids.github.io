@@ -179,9 +179,25 @@
     if (!replace) { stack.push({ s: cur.s, a: cur.a }); if (stack.length > 20) stack.shift(); }
     cur = { s: s, a: a || {} }; render();
   }
+  function exitOpen(){ return !!$('#tvexit'); }
+  function exitClose(){ var d = $('#tvexit'); if (d) d.remove(); if (!playerOpen()) { var f = $('.tvf.on'); if (!f) focus($('.tvf')); } }
+  function exitAsk(){
+    if (exitOpen()) return;
+    var d = document.createElement('div'); d.id = 'tvexit';
+    d.innerHTML = '<div class="tvx-box"><div class="tvx-t">تخرج من إيلاف كيدز؟</div><div class="tvx-b"><div class="tvf tv-btn pri" data-key="ex:no" data-act="ex-no">▶ كمّل</div><div class="tvf tv-btn" data-key="ex:yes" data-act="ex-yes">✕ خروج</div></div></div>';
+    document.body.appendChild(d); focus($('[data-act=ex-no]', d));
+  }
+  function exitApp(){
+    try { if (window.webOS && webOS.platformBack) { webOS.platformBack(); } } catch (e) {}
+    try { if (window.PalmSystem && PalmSystem.platformBack) { PalmSystem.platformBack(); } } catch (e) {}
+    try { if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit(); } catch (e) {}
+    try { window.close(); } catch (e) {}
+    setTimeout(function(){ try { history.back(); } catch (e) {} }, 300);
+  }
   function back(){
+    if (exitOpen()) { exitClose(); return true; }
     if (playerOpen()) { closePlayer(); return true; }
-    if (!stack.length) return false;
+    if (!stack.length) { exitAsk(); return true; }
     cur = stack.pop(); render(); return true;
   }
   function focus(el, instant){
@@ -202,7 +218,7 @@
   }
   function vis(el){ return el.offsetParent !== null || el.getClientRects().length; }
   function move(dir){
-    var scope = playerOpen() ? $('#tvplayer') : root;
+    var scope = exitOpen() ? $('#tvexit') : playerOpen() ? $('#tvplayer') : root;
     var all = [].slice.call(scope.querySelectorAll('.tvf')).filter(vis);
     var c = $('.tvf.on'); if (!c || all.indexOf(c) < 0) { focus(all[0]); return; }
     var r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, best = null, bs = 1e9;
@@ -223,6 +239,8 @@
   // ---------- actions ----------
   function act(el){
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (a === 'ex-no') { exitClose(); return; }
+    if (a === 'ex-yes') { exitApp(); return; }
     if (a === 'play') openPlayer(id);
     else if (a === 'series') go('sp', { id: id });
     else if (a === 'season') go('sp', { id: id, n: +el.getAttribute('data-n') }, true);
@@ -402,7 +420,7 @@
     if (k === 13 || k === 32) { var el = $('.tvf.on'); if (el) { act(el); e.preventDefault(); } }
   });
   root.addEventListener('click', function(e){ var el = e.target.closest('.tvf'); if (el) { focus(el); act(el); } });
-  document.addEventListener('click', function(e){ var el = e.target.closest('#tvplayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
+  document.addEventListener('click', function(e){ var ex = e.target.closest('#tvexit .tvf'); if (ex) { focus(ex); act(ex); return; } var el = e.target.closest('#tvplayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
   root.addEventListener('mouseover', function(e){ var el = e.target.closest('.tvf'); if (el && !el.classList.contains('on')) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
   try { if (window.tizen && tizen.tvinputdevice) ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'].forEach(function(k){ try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); } catch (e) {}
 

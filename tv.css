@@ -173,3 +173,10 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 .tv-flash.show{opacity:1}
 .tv-err{position:absolute;left:10%;right:10%;top:42%;text-align:center;font-size:2rem;font-weight:700;background:rgba(0,0,0,.75);padding:1.2rem;border-radius:1rem;display:none}
 .tv-err.show{display:block}
+
+#tvexit{position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;background:rgba(0,0,20,.82);display:flex;align-items:center;justify-content:center}
+.tvx-box{background:#1b2a8f;border-radius:2rem;padding:3rem 4rem;text-align:center;min-width:34rem;border:.2rem solid rgba(255,255,255,.25)}
+.tvx-t{font-size:2.6rem;font-weight:800;margin-bottom:2.2rem}
+.tvx-b{display:flex;justify-content:center}
+.tvx-b>*+*{margin-right:1.6rem}
+.tvx-b .tv-btn{font-size:2rem;padding:.8rem 2.4rem}

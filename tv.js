@@ -292,7 +292,7 @@
       (en ? '<div class="tvf tv-btn" data-key="pl:cc" data-act="p-cc" id="tvcc">CC: مقفولة</div><div class="tvf tv-btn" data-key="pl:aud" data-act="p-aud" id="tvaud">🔊 عربي</div>' : '') +
       '<div class="tvf tv-btn" data-key="pl:exit" data-act="p-exit">✕ خروج</div></div></div></div></div>' +
       '<div class="tv-next" id="tvnext"></div>';
-    el.classList.add('show');
+    el.classList.add('show'); document.documentElement.classList.add('tv-playing');
     var vid = $('#tvvid'); P = { v: v, vid: vid, aud: null, lang: 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
     EK.hist[v.id] = Date.now(); EK.save('hist');
     vid.addEventListener('loadedmetadata', function(){
@@ -390,7 +390,7 @@
     clearInterval(P.saveT); clearInterval(P.nextT); clearTimeout(P.hideT);
     try { P.vid.pause(); P.vid.removeAttribute('src'); P.vid.load(); } catch (e) {}
     if (P.aud) { try { P.aud.pause(); P.aud.src = ''; } catch (e) {} }
-    P = null; var el = $('#tvplayer'); if (el) { el.classList.remove('show'); el.innerHTML = ''; }
+    P = null; document.documentElement.classList.remove('tv-playing'); var el = $('#tvplayer'); if (el) { el.classList.remove('show'); el.innerHTML = ''; }
     if (!silent) render();
   }
 
@@ -427,6 +427,7 @@
   window.EKTV = { render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P; }, closePlayer: function(){ closePlayer(); } };
 
   // ---------- boot ----------
+  try { if (/Web0S|webOS|NetCast|SmartTV/i.test(navigator.userAgent)) document.documentElement.classList.add('tv-os'); } catch (e) {}
   var booted = false;
   function boot(){
     if (booted) return; booted = true;

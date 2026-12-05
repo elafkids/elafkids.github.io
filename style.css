@@ -748,3 +748,9 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .qz-msg{min-height:34px;margin-top:12px;font-size:20px;font-weight:800;color:#d9534f}.qz-msg.good{color:#2e9e4f}
 .qz-stars{font-size:26px;margin:12px 0;word-break:break-all}.qz-again{border:0;border-radius:20px;background:#ff5d73;color:#fff;font:800 22px Cairo,sans-serif;padding:14px 30px}
 @keyframes qzPop{50%{transform:scale(1.08)}}
+
+/* shorts: header hidden, full screen (v8) */
+body[data-page="ytshorts"] .ek-header{display:none}
+body[data-page="ytshorts"] .ys-feed{height:calc(100vh - 67px - env(safe-area-inset-bottom,0px));height:calc(100dvh - 67px - env(safe-area-inset-bottom,0px))}
+body[data-page="ytshorts"] .ys-filter{top:10px;padding:0 64px}
+.ys-menu{position:fixed;top:10px;right:10px;z-index:8;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;font-size:22px;line-height:42px;text-align:center;padding:0}

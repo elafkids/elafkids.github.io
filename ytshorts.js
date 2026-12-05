@@ -9,6 +9,7 @@ stage.appendChild(s);return s}
 for(var n=0;n<3;n++)panels.push(mk(n));
 var layer=document.createElement('div');layer.className='ys-tap';layer.innerHTML='<span class="ys-hint">🔊 اضغط عشان الصوت</span><span class="ys-ico"></span>';stage.appendChild(layer);
 var hint=layer.firstChild,ico=layer.lastChild;
+var mb=document.createElement('button');mb.className='ys-menu';mb.type='button';mb.setAttribute('aria-label','القائمة');mb.textContent='☰';mb.addEventListener('click',function(){var b=document.getElementById('burger');if(b)b.click()});document.body.appendChild(mb);
 var bar=document.createElement('div');bar.className='ys-filter';bar.innerHTML='<button data-f="all" class="on">الكل</button><button data-f="ar">عربي</button><button data-f="q">🧠 تفاعلي</button><button data-f="en">English</button>';
 stage.parentNode.insertBefore(bar,stage);
 function vid(i){return (i>=0&&i<D.length)?D[i]:null}

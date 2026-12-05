@@ -1,41 +1,46 @@
-/* Big Elaf welcome: home page only, once per visit. Voice plays on the first tap (autoplay is blocked). */
+/* Welcome: hearts burst on entry (home page, once per visit); the voice plays on the first tap, with another burst. */
 (function(){
   try { if (sessionStorage.getItem('ek-bigwelcome')) return; } catch(e){}
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
   var q = location.search;
   if (q.indexOf('series=') > -1 || q.indexOf('v=') > -1) return;
-  function show(){
-    if (document.getElementById('ekwel')) return;
-    
-    try { sessionStorage.setItem('ek-bigwelcome', '1'); sessionStorage.setItem('ek-av-seen', '1'); } catch(e){}
-    var el = document.createElement('div');
-    el.id = 'ekwel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'ترحيب إيلاف');
-    el.innerHTML =
-      '<div class="wl-card">' +
-      '<button class="wl-x" aria-label="إغلاق">×</button>' +
-      '<div class="wl-bub"><b>منور جزيرتي يا بطل!</b></div>' +
-      '<div class="wl-av" id="wlav"><img src="thumbs/elaf-avatar.jpg" alt="إيلاف" width="240" height="240" decoding="async"><span class="wl-wave">👋</span></div>' +
-      '<button class="wl-tap" id="wltap">🔊 اضغط عشان تسمع إيلاف</button>' +
-      '</div>';
-    document.body.appendChild(el);
-    var closed = false, audio = null;
-    function close(){ if (closed) return; closed = true; try { if (audio) audio.pause(); } catch(e){} el.classList.add('out'); setTimeout(function(){ el.remove(); }, 350); }
-    var started = false;
-    function speak(){
-      var av = el.querySelector('#wlav'), tap = el.querySelector('#wltap');
-      try {
-        audio = new Audio('welcome-elaf.wav');
-        audio.onplay = function(){ av.classList.add('talk'); tap.textContent = '💖 أهلاً بيك!'; };
-        audio.onended = function(){ av.classList.remove('talk'); setTimeout(close, 1500); };
-        var p = audio.play(); if (p && p.catch) p.catch(function(){ started = false; tap.textContent = '🔊 اضغط تاني'; });
-      } catch(e){}
+  try { sessionStorage.setItem('ek-bigwelcome', '1'); sessionStorage.setItem('ek-av-seen', '1'); } catch(e){}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HEARTS = ['💖','💗','💕','❤️','💘','💝'];
+  function burst(n){
+    if (reduce) n = Math.min(n, 8);
+    var w = innerWidth, h = innerHeight;
+    var box = document.createElement('div');
+    box.className = 'wl-hearts';
+    var f = document.createDocumentFragment();
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i');
+      s.textContent = HEARTS[i % HEARTS.length];
+      var x0 = w * (0.1 + Math.random() * 0.8);
+      s.style.left = x0 + 'px';
+      s.style.top = (h * (0.55 + Math.random() * 0.4)) + 'px';
+      s.style.fontSize = (18 + Math.random() * 30) + 'px';
+      s.style.setProperty('--dx', ((Math.random() - 0.5) * 160) + 'px');
+      s.style.setProperty('--dy', (-(h * (0.45 + Math.random() * 0.5))) + 'px');
+      s.style.setProperty('--r', ((Math.random() - 0.5) * 50) + 'deg');
+      s.style.animationDelay = (Math.random() * 0.7) + 's';
+      s.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      f.appendChild(s);
     }
-    el.addEventListener('click', function(e){
-      if (e.target.closest('.wl-x') || e.target === el) { close(); return; }
-      if (!started) { started = true; speak(); }
-    });
-    setTimeout(close, 30000);
+    box.appendChild(f);
+    document.body.appendChild(box);
+    setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 4800);
   }
-  function go(){ setTimeout(show, 600); }
+  var played = false;
+  var evs = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  function off(){ evs.forEach(function(e){ document.removeEventListener(e, onTap, true); }); }
+  function onTap(){
+    if (played) return;
+    played = true; off();
+    burst(22);
+    try { var a = new Audio('welcome-elaf.wav'); var p = a.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+  }
+  evs.forEach(function(e){ document.addEventListener(e, onTap, { capture: true, passive: true }); });
+  function go(){ setTimeout(function(){ burst(26); }, 500); }
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();

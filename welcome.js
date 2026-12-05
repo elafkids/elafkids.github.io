@@ -38,7 +38,7 @@
     if (played) return;
     played = true; off();
     burst(22);
-    try { var a = new Audio('welcome-elaf5.mp3'); var p = a.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+    try { var a = new Audio('welcome-elaf6.mp3'); var p = a.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
   }
   evs.forEach(function(e){ document.addEventListener(e, onTap, { capture: true, passive: true }); });
   function go(){ setTimeout(function(){ burst(26); }, 500); }

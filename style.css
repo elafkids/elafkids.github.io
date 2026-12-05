@@ -690,3 +690,5 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 @keyframes wlWave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-14deg)}}
 @keyframes wlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.wl-av,.wl-wave,.wl-tap,.wl-card{animation:none}}
+/* keep the header inside narrow phones (search input has an intrinsic min width) */
+.ek-search{min-width:0}.ek-search input{min-width:0;width:100%}

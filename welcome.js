@@ -20,16 +20,16 @@
     document.body.appendChild(el);
     var closed = false, audio = null;
     function close(){ if (closed) return; closed = true; try { if (audio) audio.pause(); } catch(e){} el.classList.add('out'); setTimeout(function(){ el.remove(); }, 350); }
+    var started = false;
     function speak(){
       var av = el.querySelector('#wlav'), tap = el.querySelector('#wltap');
       try {
         audio = new Audio('welcome-elaf.wav');
         audio.onplay = function(){ av.classList.add('talk'); tap.textContent = '💖 أهلاً بيك!'; };
         audio.onended = function(){ av.classList.remove('talk'); setTimeout(close, 1500); };
-        var p = audio.play(); if (p && p.catch) p.catch(function(){ tap.textContent = '🔊 اضغط تاني'; });
+        var p = audio.play(); if (p && p.catch) p.catch(function(){ started = false; tap.textContent = '🔊 اضغط تاني'; });
       } catch(e){}
     }
-    var started = false;
     el.addEventListener('click', function(e){
       if (e.target.closest('.wl-x') || e.target === el) { close(); return; }
       if (!started) { started = true; speak(); }

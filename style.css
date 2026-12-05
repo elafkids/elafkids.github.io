@@ -702,3 +702,15 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .ys-feed{height:calc(100vh - 160px);height:calc(100dvh - 160px)}
 
 .ek-barnav .yt-ico{width:28px;height:28px}.ek-barnav a:not(.on) .yt-ico{opacity:.8}
+
+/* TikTok-style stage (v5) */
+.ys-feed{position:relative;overflow:hidden;overflow-y:hidden;scroll-snap-type:none;touch-action:none;overscroll-behavior:none}
+.ys-feed .ys-slide{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform;scroll-snap-align:none}
+.ys-pl{position:absolute;top:0;left:0;width:100%;height:100%}.ys-pl iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none}
+.ys-box img{z-index:0}.ys-pl{z-index:1}
+.ys-tap{z-index:5;position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+.ys-hint{margin-bottom:96px;background:rgba(0,0,0,.65);color:#fff;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px;pointer-events:none}
+.ys-tap.snd .ys-hint{display:none}
+.ys-ico{position:absolute;top:44%;left:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:34px;line-height:76px;text-align:center;opacity:0;pointer-events:none}
+.ys-ico.go{animation:ysIco .6s ease-out}
+@keyframes ysIco{0%{opacity:.95;transform:scale(.8)}60%{opacity:.9;transform:scale(1.05)}100%{opacity:0;transform:scale(1.15)}}

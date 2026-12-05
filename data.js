@@ -547,7 +547,7 @@ const VIDEOS = [
   },
   {
     id: "ek-wishtree",
-    series: "elaf-adventures", season: 1, ep: 5,
+    series: "elaf-adventures", season: 99, ep: 99, special: true,
     title: "إيلاف وشجرة الأمنيات",
     desc: "إيلاف بتزرع بذرة سحرية وتطلع منها شجرة الأمنيات، وبتتعلم إن أحلى أمنية هي اللي بتفرح الناس.",
     src: "videos/ek-wishtree.mp4",
@@ -591,7 +591,7 @@ const VIDEOS = [
 ];
 // Series & seasons (Netflix-style). A video joins a series with: series: "<id>", season: <n>, ep: <n>
 const SERIES = [
-  { id: "elaf-adventures", title: "مغامرات إيلاف وصحبتها", desc: "إيلاف بنت شاطرة وخيالها واسع، وكل حلقة بتاخدها في مغامرة جديدة بتتعلم منها حاجة حلوة. حكايات قبل النوم للصغيرين.", art: "thumbs/series-elaf.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] },
+  { id: "elaf-adventures", title: "مغامرات إيلاف وصحبتها", desc: "إيلاف بنت شاطرة وخيالها واسع، وكل حلقة بتاخدها في مغامرة جديدة بتتعلم منها حاجة حلوة. حكايات قبل النوم للصغيرين.", art: "thumbs/series-elaf.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" }, { n: 99, title: "حلقة خاصة" } ] },
   { id: "prophets", title: "قصص الأنبياء", desc: "قصص الأنبياء عليهم السلام للأطفال، بأسلوب بسيط وجميل.", art: "thumbs/series-prophets.jpg", ch: "elaf", seasons: [ { n: 1, title: "الموسم الأول" } ] }
 ];
 function seriesOf(v){ return v && v.series ? SERIES.find(s => s.id === v.series) : null; }
@@ -599,7 +599,9 @@ function seriesEps(sid, season){
   return VIDEOS.filter(v => v.series === sid && (season == null || (v.season || 1) === season))
     .sort((a, b) => ((a.season || 1) - (b.season || 1)) || ((a.ep || 99) - (b.ep || 99)));
 }
+function epW(v){ return v.special ? 'حلقة خاصة' : 'الحلقة ' + v.ep; }
 function epTxt(v){
+  if (v.special) return (localStorage.getItem('ek-lang') || 'ar') === 'en' ? 'Special episode' : 'حلقة خاصة';
   const en = (localStorage.getItem('ek-lang') || 'ar') === 'en';
   const sn = (v.season || 1);
   return en ? 'S' + sn + ' · Episode ' + v.ep : 'الموسم ' + sn + ' · الحلقة ' + v.ep;

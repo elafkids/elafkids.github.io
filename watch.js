@@ -73,7 +73,7 @@ document.getElementById('watch').innerHTML = `
   <aside class="ek-next">
     ${(function(){ var s = seriesOf(v); if (!s) return ''; var eps = seriesEps(s.id, v.season || 1).filter(function(x){ return !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x); });
       return '<div class="ek-serpanel"><a class="ek-serh" href="index.html?series=' + s.id + '&season=' + (v.season || 1) + '">📺 ' + s.title + ' · ' + ((s.seasons || []).find(function(z){ return z.n === (v.season || 1); }) || {}).title + '</a>' +
-        eps.map(function(o){ return '<a class="ek-nitem' + (o.id === v.id ? ' cur' : '') + '" href="watch.html?v=' + o.id + '"><span class="ek-ep-n">' + o.ep + '</span><span class="nth"><img src="' + o.thumb + '" alt="" loading="lazy"><span class="ek-dur">' + o.dur + '</span></span><span><span class="nt">' + o.title + '</span><div class="ns">الحلقة ' + o.ep + (o.id === v.id ? ' · بتشاهد دلوقتي' : '') + '</div></span></a>'; }).join('') + '</div>'; })()}
+        eps.map(function(o){ return '<a class="ek-nitem' + (o.id === v.id ? ' cur' : '') + '" href="watch.html?v=' + o.id + '"><span class="ek-ep-n">' + (o.special ? '★' : o.ep) + '</span><span class="nth"><img src="' + o.thumb + '" alt="" loading="lazy"><span class="ek-dur">' + o.dur + '</span></span><span><span class="nt">' + o.title + '</span><div class="ns">' + epW(o) + (o.id === v.id ? ' · بتشاهد دلوقتي' : '') + '</div></span></a>'; }).join('') + '</div>'; })()}
     <h2>حكايات تانية</h2>
     ${others.map(o => `<a class="ek-nitem" href="watch.html?v=${o.id}">
       <span class="nth"><img src="${o.thumb}" alt="${o.title}" loading="lazy"><span class="ek-dur">${o.dur}</span></span>

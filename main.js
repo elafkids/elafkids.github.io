@@ -243,9 +243,9 @@ function renderSeries(sid, sn){
   const row = e => {
     const p = EK.pos[e.id] && durSec(e) ? Math.min(1, EK.pos[e.id] / durSec(e)) : 0;
     return `<a class="ek-ep-row" href="watch.html?v=${e.id}">
-      <span class="ek-ep-n">${e.ep}</span>
+      <span class="ek-ep-n">${e.special ? '★' : e.ep}</span>
       <span class="ek-ep-th"><img src="${e.thumb}" alt="" loading="lazy"><span class="ek-dur">${e.dur}</span>${p ? `<div class="ek-prog"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</span>
-      <span class="ek-ep-t"><b>الحلقة ${e.ep}: ${e.title}</b><span>${e.desc || ''}</span></span>
+      <span class="ek-ep-t"><b>${epW(e)}: ${e.title}</b><span>${e.desc || ''}</span></span>
     </a>`;
   };
   grid.innerHTML = `<div class="ek-shero">

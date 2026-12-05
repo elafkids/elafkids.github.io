@@ -33,7 +33,7 @@
     o = o || {}; var p = prog(v), ser = seriesOf(v);
     return '<div class="tvf tv-card" data-key="v:' + v.id + '" data-act="play" data-id="' + v.id + '">' +
       '<div class="im"><img src="' + esc(v.thumb) + '" alt="">' +
-      (o.ep && v.ep ? '<span class="b">الحلقة ' + v.ep + '</span>' : (v.badge ? '<span class="b">' + esc(v.badge) + '</span>' : '')) +
+      (o.ep && v.ep ? '<span class="b">' + epW(v) + '</span>' : (v.badge ? '<span class="b">' + esc(v.badge) + '</span>' : '')) +
       '<span class="d">' + esc(v.dur) + '</span>' + (p ? '<div class="pg"><i style="width:' + Math.round(p * 100) + '%"></i></div>' : '') + '</div>' +
       '<div class="t">' + esc(v.title) + '</div></div>';
   }

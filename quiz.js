@@ -22,9 +22,9 @@ var SONG='audio/trophy-song.mp3',song=null,primed=false; /* set SONG='audio/xxx.
 function prime(){if(primed||!SONG)return;primed=true;try{song=new Audio(SONG);song.preload='auto';song.muted=true;var p=song.play();if(p&&p.then)p.then(function(){song.pause();song.currentTime=0;song.muted=false}).catch(function(){song.muted=false})}catch(e){}}
 function stopSong(){try{if(song){song.pause();song.currentTime=0}}catch(e){}}
 function pick(b,o){prime();if(lock)return;var m=document.getElementById('qzmsg');m.dir=round[i].l==='en'?'ltr':'rtl';
-if(o.ok){lock=true;score++;b.classList.add('ok');snd('applause');setTimeout(function(){snd('q-bravo')},250);m.textContent=round[i].l==='en'?['Bravo, champ! 🎉','Great job! ⭐','Well done! 👏','Correct! 🌟'][Math.floor(Math.random()*4)]:good[Math.floor(Math.random()*good.length)];m.className='qz-msg good';
+if(o.ok){lock=true;score++;b.classList.add('ok');snd('applause');setTimeout(function(){snd(round[i].l==='en'?'q-bravo-en':'q-bravo')},250);m.textContent=round[i].l==='en'?['Bravo, champ! 🎉','Great job! ⭐','Well done! 👏','Correct! 🌟'][Math.floor(Math.random()*4)]:good[Math.floor(Math.random()*good.length)];m.className='qz-msg good';
 setTimeout(function(){i++;lock=false;if(i>=N)end();else show()},1100)}
-else{b.classList.add('bad');b.disabled=true;snd('q-retry');m.textContent=round[i].l==='en'?'Try again, champ! 💪':bad[0];m.className='qz-msg'}}
+else{b.classList.add('bad');b.disabled=true;snd(round[i].l==='en'?'q-retry-en':'q-retry');m.textContent=round[i].l==='en'?'Try again, champ! 💪':bad[0];m.className='qz-msg'}}
 function end(){wrap.innerHTML='<div class="qz"><div class="qz-card qz-end"><div class="qz-emoji">🏆</div><div class="qz-q">كفاية كده! أنت بطل!</div><div class="qz-stars">'+Array(N+1).join('⭐')+'</div><button class="qz-song" type="button">🎵 شغّل الأغنية</button><button class="qz-again" type="button">نلعب تاني 🔁</button></div></div>';
 snd('applause');var sb=wrap.querySelector('.qz-song');if(!SONG){sb.remove();sb=null}
 function upd(){if(!sb)return;sb.textContent=song&&!song.paused?'⏸ وقّف الأغنية':'🎵 شغّل الأغنية'}

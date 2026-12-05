@@ -55,7 +55,7 @@
     'جميع الحقوق محفوظة لإيلاف السيد المهدي': 'All rights reserved to Elaf Elsayed Elmahdy',
     'قصص أطفال متحركة قبل النوم، حكايات إيلاف وأصحابها بالصوت والصورة.': 'Animated bedtime stories: tales of Elaf and her friends, with sound and picture.',
     'بث مباشر لقنوات أطفال عربية مفيدة على إيلاف كيدز.': 'Live streams of useful Arabic kids channels on Elaf Kids.',
-    'القائمة': 'Menu', 'الرئيسية': 'Home', 'شورتس': 'Shorts', 'إيلاف شورتس': 'Elaf Shorts', 'يوتيوب شورتس': 'YouTube Shorts', 'يوتيوب شورتس - إيلاف كيدز': 'YouTube Shorts - Elaf Kids', 'بث مباشر': 'Live',
+    'القائمة': 'Menu', 'الرئيسية': 'Home', 'شورتس': 'Shorts', 'إيلاف شورتس': 'Elaf Shorts', 'يوتيوب شورتس': 'YouTube Shorts', 'عربي': 'Arabic', 'يوتيوب شورتس - إيلاف كيدز': 'YouTube Shorts - Elaf Kids', 'بث مباشر': 'Live',
     'القنوات': 'Channels', 'الرقابة الأبوية': 'Parental Controls', 'حسابي': 'My Account',
     'الستوديو': 'Studio', 'ستوديو إيلاف كيدز': 'Elaf Kids Studio',
     'المفضلة': 'Favorites', 'السجل': 'History', 'المشاهدة لاحقاً': 'Watch Later',

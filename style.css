@@ -695,3 +695,8 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .ys-tap{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y}
 .ys-tap span{margin-bottom:60px;background:rgba(0,0,0,.65);color:#fff;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px}
 .ys-player.snd .ys-tap{display:none}
+
+.ys-filter{display:flex;justify-content:center;background:#111;padding:8px 0 4px}
+.ys-filter button{border:0;margin:0 4px;padding:6px 16px;border-radius:16px;background:#2a2a2a;color:#fff;font:700 13px Cairo,sans-serif}
+.ys-filter button.on{background:#ff5d73}
+.ys-feed{height:calc(100vh - 160px);height:calc(100dvh - 160px)}

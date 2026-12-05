@@ -714,3 +714,13 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .ys-ico{position:absolute;top:44%;left:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:34px;line-height:76px;text-align:center;opacity:0;pointer-events:none}
 .ys-ico.go{animation:ysIco .6s ease-out}
 @keyframes ysIco{0%{opacity:.95;transform:scale(.8)}60%{opacity:.9;transform:scale(1.05)}100%{opacity:0;transform:scale(1.15)}}
+/* parental gate */
+.ek-gate{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;background:rgba(20,20,40,.72);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.gt-card{background:#fff;color:#222;border-radius:24px;padding:22px 20px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4);font-family:Cairo,sans-serif}
+.gt-card h3{margin:4px 0 6px;font-size:22px}.gt-card p{margin:6px 0;font-size:14px;line-height:1.7;color:#555}
+.gt-lock{font-size:38px}.gt-q{font-size:32px;font-weight:800;margin:12px 0;direction:rtl;color:#ff5d73}
+.gt-opts{display:flex;flex-wrap:wrap;justify-content:center}.gt-opts button{width:calc(50% - 10px);margin:5px;padding:14px 0;font:800 24px Cairo,sans-serif;border:0;border-radius:16px;background:#f1f1f7;color:#222}
+.gt-opts button.bad{background:#ffb3b3}
+.gt-cancel{margin-top:12px;border:0;background:none;color:#888;font:700 15px Cairo,sans-serif;padding:8px 20px}
+.gt-inst .gt-cancel{background:#ff5d73;color:#fff;border-radius:14px;padding:10px 30px}
+.gt-card.shake{animation:gtShake .4s}@keyframes gtShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}

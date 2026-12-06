@@ -162,27 +162,27 @@
   function ms(i) { return minarets[i]; }
   var STOPS = [
     { n: 'نظرة من فوق', e: '🕌', t: [0, 4, 0], d: 150, th: 0.75, ph: 0.82, mk: [0, 24, 0],
-      x: 'أهلاً يا بطل! أنا إيلاف. النهارده هناخد جولة جوه المسجد الحرام في مكة المكرمة. ده أكبر مسجد في الدنيا، والمسلمين بيجوله من كل بلاد العالم عشان يعبدوا ربنا. يلا نبدأ!' },
+      x: 'بص من فوق! ده المسجد الحرام، أكبر مسجد في الدنيا. المسلمين بييجوا له من كل بلاد العالم، عشان يعبدوا ربنا.' },
     { n: 'الكعبة المشرفة', e: '🕋', t: [0, 7, 0], d: 40, th: 1.25, ph: 1.32, mk: [0, 17.5, 0],
-      x: 'دي الكعبة المشرفة، بيت الله الحرام. بناها سيدنا إبراهيم وابنه سيدنا إسماعيل عليهما السلام. كل المسلمين في الدنيا بيتجهوا ناحيتها وهما بيصلوا. وعليها كسوة سودا مطرزة بخيوط دهبي.' },
+      x: 'دي الكعبة المشرفة، بيت ربنا. بناها سيدنا إبراهيم وابنه سيدنا إسماعيل، عليهم السلام. وكل المسلمين بيتجهوا ناحيتها وهما بيصلّوا.' },
     { n: 'الحجر الأسود', e: '⚫', t: [6, 2, 5], d: 13, th: 0.8, ph: 1.4, mk: [6.4, 4.4, 5.4],
-      x: 'ده الحجر الأسود، في ركن الكعبة وحواليه إطار فضي. بنبدأ الطواف من عنده، والنبي محمد صلى الله عليه وسلم قبّله. ولو الزحمة كبيرة بنشاور له بإيدينا من بعيد.' },
+      x: 'ده الحجر الأسود. هنا بنبدأ الطواف. والنبي محمد، صلى الله عليه وسلم، باسه. ولو الزحمة كبيرة، بنشاور له بإيدينا من بعيد.' },
     { n: 'مقام إبراهيم', e: '👣', t: [19, 1.8, -3], d: 15, th: 1.1, ph: 1.3, mk: [19, 5.6, -3],
-      x: 'ده مقام إبراهيم. هو الحجر اللي وقف عليه سيدنا إبراهيم وهو بيبني الكعبة، وفيه أثر قدميه الشريفتين. بعد ما نخلص الطواف بنصلي ركعتين وراء المقام.' },
+      x: 'ده مقام إبراهيم. هو الحجر اللي وقف عليه سيدنا إبراهيم وهو بيبني الكعبة. وفيه أثر رجليه. وبعد الطواف، بنصلّي ركعتين ورا المقام.' },
     { n: 'حِجر إسماعيل', e: '🌙', t: [0, 1.6, -12], d: 26, th: 3.1, ph: 1.28, mk: [0, 5, -12],
-      x: 'ده الحِجر، حيطة على شكل نص دايرة جنب الكعبة. جزء منه كان من الكعبة نفسها. وإحنا بنطوف من برّاه عشان نلف حوالين الكعبة كلها.' },
+      x: 'ده الحِجر، حيطة على شكل نص دايرة جنب الكعبة. جزء منه كان من الكعبة نفسها. وإحنا بنطوف من بره، عشان نلف حوالين الكعبة كلها.' },
     { n: 'المطاف', e: '🔄', t: [0, 1, 0], d: 58, th: 2.3, ph: 1.12, mk: [26, 5, 14],
-      x: 'شايف الناس اللي بتلف حوالين الكعبة؟ دي اسمها الطواف. بنلف سبع مرات عكس عقارب الساعة، وإحنا بنقول ذكر ودعاء. والمكان اللي بنلف فيه اسمه المطاف.' },
+      x: 'شايف الناس بتلف حوالين الكعبة؟ ده اسمه الطواف. بنلف سبع مرات، عكس عقارب الساعة، وإحنا بنقول أذكار ودعاء.' },
     { n: 'بئر زمزم', e: '💧', t: [25, 1.5, 19], d: 17, th: 0.9, ph: 1.3, mk: [25, 6.5, 19],
-      x: 'ده بئر زمزم. ربنا فجّر الميه دي لسيدنا إسماعيل وهو رضيع، لما أمه السيدة هاجر كانت بتدور على ميه. ولسه بتنزل لحد النهارده، والناس بتشرب منها.' },
+      x: 'ده بئر زمزم. ربنا فجّر الميه دي لسيدنا إسماعيل وهو لسه رضيع، لما أمه السيدة هاجر كانت بتدور له على ميه. ولحد النهارده الناس بتشرب منها.' },
     { n: 'المنارات', e: '🗼', t: [ms(0).x, 28, ms(0).z], d: 95, th: ms(0).a + 0.0, ph: 1.3, mk: [ms(0).x, 78, ms(0).z],
-      x: 'بص للأبراج الطويلة دي. دي المنارات، وفي المسجد الحرام تسع منارات. من زمان كان المؤذن بيطلع فوقها ويأذن عشان الناس تسمع وتيجي تصلي.' },
+      x: 'بص للأبراج الطويلة دي. دي المنارات، وفي المسجد الحرام تسع منارات. زمان كان المؤذن بيطلع فوقها ويأذن، عشان الناس تسمع وتيجي تصلّي.' },
     { n: 'جبل الصفا', e: '⛰️', t: [62, 3, 36], d: 36, th: 0.0, ph: 1.25, mk: [62, 17, 38],
-      x: 'وصلنا للصفا. هنا بيبدأ السعي. السيدة هاجر جرت بين الصفا والمروة سبع مرات وهي بتدور على ميه لابنها إسماعيل، والمسلمين بيمشوا نفس الطريق في العمرة والحج.' },
+      x: 'وصلنا للصفا! من هنا بيبدأ السعي. السيدة هاجر جريت بين الصفا والمروة سبع مرات وهي بتدور على ميه لابنها إسماعيل. والمسلمين بيمشوا نفس الطريق في العمرة والحج.' },
     { n: 'جبل المروة', e: '🏔️', t: [62, 3, -58], d: 40, th: 0.0, ph: 1.22, mk: [62, 17, -62],
-      x: 'وده المروة، آخر الطريق. من الصفا للمروة شوط واحد، ونمشي سبع أشواط، وبننتهي هنا. الأخضر في الأرض علامة المكان اللي بنسرع فيه شوية.' },
+      x: 'وده المروة، آخر الطريق. من الصفا للمروة شوط واحد، وبنمشي سبع أشواط، وبننتهي هنا. والأخضر اللي في الأرض علامة المكان اللي بنسرّع فيه شوية.' },
     { n: 'الختام', e: '🌟', t: [0, 4, 0], d: 150, th: 2.2, ph: 0.82, mk: null,
-      x: 'برافو عليك! عرفت دلوقتي الكعبة والحجر الأسود والمقام وزمزم والصفا والمروة. وكل مرة تفتكر المسجد الحرام قول: اللهم ارزقنا زيارة بيتك الحرام. شكراً إنك لفيت معايا!' }
+      x: 'برافو عليك! عرفت دلوقتي الكعبة والحجر الأسود والمقام وزمزم والصفا والمروة. وكل ما تفتكر المسجد الحرام، قول: اللهم ارزقنا زيارة بيتك الحرام. شكراً إنك لفيت معايا!' }
   ];
 
   // ---------- markers + Elaf billboard ----------
@@ -241,9 +241,8 @@
   var gEl = document.getElementById('trGuide'), gT = document.getElementById('trTitle'), gX = document.getElementById('trText'),
     chips = document.getElementById('trChips'), intro = document.getElementById('trIntro');
   chips.innerHTML = STOPS.map(function (s, i) { return '<button data-i="' + i + '">' + s.e + ' ' + s.n + '</button>'; }).join('');
-  var voiceOn = true;
-  function speak(t) {
-    if (!voiceOn) return;
+  var voiceOn = true, au = null;
+  function deviceSpeak(t) {
     try {
       if (window.ElafNative && ElafNative.speak) { ElafNative.speak(t); return; }
       if (window.speechSynthesis) {
@@ -252,6 +251,17 @@
       }
     } catch (e) {}
   }
+  function stopVoice() { try { if (au) { au.pause(); au.onerror = null; au = null; } if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  // Pre-rendered Elaf voice (audio/tour/<id>.mp3); device speech only if the file is missing.
+  function speak(t, id) {
+    stopVoice();
+    if (!voiceOn) return;
+    try {
+      var a = new Audio('audio/tour/' + id + '.mp3?v=1'); au = a;
+      a.onerror = function () { if (au === a) { au = null; deviceSpeak(t); } };
+      var p = a.play(); if (p && p.catch) p.catch(function (err) { if (au === a && err && err.name !== 'NotAllowedError') { au = null; deviceSpeak(t); } });
+    } catch (e) { deviceSpeak(t); }
+  }
   function paintGuide(i) {
     var s = STOPS[i];
     gT.textContent = s.e + ' ' + s.n; gX.textContent = s.x;
@@ -259,19 +269,27 @@
     [].forEach.call(chips.children, function (b, k) { b.className = k === i ? 'on' : ''; if (k === i && b.scrollIntoView) { try { chips.scrollLeft = b.offsetLeft - chips.clientWidth / 2 + b.clientWidth / 2; } catch (e) {} } });
     document.getElementById('trPrev').style.visibility = i > 0 ? 'visible' : 'hidden';
     document.getElementById('trNext').textContent = i < STOPS.length - 1 ? 'التالي ▶' : 'من الأول ↺';
-    speak(s.x);
+    speak(s.x, 'tour-' + i);
   }
   function next() { goStop(cur < STOPS.length - 1 ? cur + 1 : 0); }
   function prev() { goStop(Math.max(0, cur - 1)); }
   document.getElementById('trNext').addEventListener('click', next);
   document.getElementById('trPrev').addEventListener('click', prev);
   document.getElementById('trSay').addEventListener('click', function () {
-    if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); voiceOn = false; this.textContent = '🔇'; return; }
-    voiceOn = true; this.textContent = '🔊'; if (cur >= 0) speak(STOPS[cur].x);
+    if (au && !au.paused || (window.speechSynthesis && speechSynthesis.speaking)) { stopVoice(); voiceOn = false; this.textContent = '🔇'; return; }
+    voiceOn = true; this.textContent = '🔊'; if (cur >= 0) speak(STOPS[cur].x, 'tour-' + cur);
   });
   chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) goStop(+b.getAttribute('data-i')); });
   document.getElementById('trStart').addEventListener('click', function () {
-    intro.style.display = 'none'; goStop(0);
+    intro.style.display = 'none';
+    var done = false;
+    function go0() { if (done) return; done = true; goStop(0); }
+    try {
+      var a = new Audio('audio/tour/tour-intro.mp3?v=1'); au = a;
+      a.onended = go0; a.onerror = go0;
+      var p = a.play(); if (p && p.catch) p.catch(go0);
+      setTimeout(go0, 9000);
+    } catch (e) { go0(); }
   });
 
   // ---------- input: drag = look, pinch/wheel = zoom, joystick = walk ----------

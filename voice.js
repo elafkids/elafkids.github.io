@@ -260,12 +260,20 @@
     if (NAT) { try { NAT.resumeLoop(); } catch (e) {} }
     else startWeb();
   }
+  var localOK = {};
+  try {
+    if (SR && SR.available) LANGS.forEach(function (l) {
+      SR.available({ langs: [l], processLocally: true }).then(function (r) { if (r === 'available') localOK[l] = true; }, function () {});
+    });
+  } catch (e) {}
   function startWeb() {
     if (!SR || !enabled || paused || rec && listening) return;
     try {
       rec = new SR();
       rec.lang = LANGS[langIdx % 2];
       rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
+      // privacy: keep audio on the device when the browser already has this language pack installed
+      try { if (localOK[rec.lang]) rec.processLocally = true; } catch (e) {}
       var got = false;
       rec.onstart = function () { listening = true; acted = false; paintFab(); };
       rec.onresult = function (e) {

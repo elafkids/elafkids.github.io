@@ -422,6 +422,53 @@
     if (!silent) render();
   }
 
+  // ---------- idle showcase (cinematic screensaver) ----------
+  var IDLE = { ms: 90000, last: Date.now(), on: false, list: [], i: 0, t: 0, el: null, cur: 0 };
+  function idleItems(){
+    var a = vids().filter(function(v){ return !/^cc-/.test(v.id) && v.thumb; });
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a.slice(0, 24);
+  }
+  function idleEsc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function idleSlide(v){
+    var u = 'url(' + String(v.thumb).replace(/[()'" ]/g, encodeURIComponent) + ')';
+    var s = document.createElement('div'); s.className = 'ti-s';
+    s.innerHTML = '<div class="ti-bg" style="background-image:' + u + '"></div><div class="ti-art" style="background-image:' + u + '"></div><div class="ti-shade"></div>' +
+      '<div class="ti-txt"><div class="ti-tag">' + idleEsc(v.badge || v.cat) + '</div><div class="ti-h">' + idleEsc(v.title) + '</div><div class="ti-d">' + idleEsc(v.desc) + '</div><div class="ti-m">' + idleEsc(v.cat) + (v.dur ? ' · ' + idleEsc(v.dur) : '') + '</div></div>';
+    return s;
+  }
+  function idleShow(){
+    var it = IDLE.list[IDLE.i % IDLE.list.length]; IDLE.i++;
+    var s = idleSlide(it), old = IDLE.el.querySelector('.ti-s.on');
+    IDLE.el.insertBefore(s, IDLE.el.firstChild);
+    setTimeout(function(){ s.classList.add('on'); if (old) { old.classList.remove('on'); setTimeout(function(){ if (old.parentNode) old.parentNode.removeChild(old); }, 1600); } }, 60);
+  }
+  function idleStart(){
+    if (IDLE.on || P || $('#pblock') || document.hidden) return;
+    IDLE.list = idleItems(); if (!IDLE.list.length) return;
+    IDLE.on = true; IDLE.i = 0;
+    var el = document.createElement('div'); el.id = 'tvidle';
+    el.innerHTML = '<img class="ti-logo" src="/icon-192.png" alt=""><div class="ti-hint">اضغط أي زرار للرجوع</div>';
+    document.body.appendChild(el); IDLE.el = el;
+    document.documentElement.classList.add('tv-idle');
+    el.offsetWidth; el.classList.add('show');
+    idleShow(); IDLE.t = setInterval(idleShow, 9000);
+  }
+  function idleStop(){
+    if (!IDLE.on) return;
+    IDLE.on = false; clearInterval(IDLE.t);
+    document.documentElement.classList.remove('tv-idle');
+    if (IDLE.el && IDLE.el.parentNode) IDLE.el.parentNode.removeChild(IDLE.el); IDLE.el = null;
+  }
+  setInterval(function(){ if (!IDLE.on && !P && Date.now() - IDLE.last > IDLE.ms) idleStart(); }, 5000);
+  document.addEventListener('keydown', function(e){
+    IDLE.last = Date.now();
+    if (IDLE.on) { idleStop(); e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  ['mousedown', 'wheel', 'touchstart'].forEach(function(n){ document.addEventListener(n, function(e){ IDLE.last = Date.now(); if (IDLE.on) { idleStop(); e.preventDefault(); e.stopImmediatePropagation(); } }, true); });
+  var _mx = -1, _my = -1;
+  document.addEventListener('mousemove', function(e){ if (Math.abs(e.clientX - _mx) + Math.abs(e.clientY - _my) > 12) { _mx = e.clientX; _my = e.clientY; IDLE.last = Date.now(); if (IDLE.on) idleStop(); } }, true);
+
   // ---------- input ----------
   function isBack(e){ var k = e.keyCode; return k === 27 || k === 10009 || k === 461 || k === 166 || e.key === 'GoBack' || e.key === 'BrowserBack' || (k === 8 && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')); }
   document.addEventListener('keydown', function(e){
@@ -496,5 +543,6 @@
   })();
   document.addEventListener('ek-catalog', function(){ if (!booted) boot(); else if (!P && (cur.s === 'home' || cur.s === 'all' || cur.s === 'series')) render(); });
   setTimeout(boot, 3500);
+  if (/[?&]idle=1/.test(location.search)) setTimeout(idleStart, 6500);
   if (navigator.serviceWorker) addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(function(){}); });
 })();

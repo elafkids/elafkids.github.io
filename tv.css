@@ -192,3 +192,24 @@ html.tv-os.tv-playing #tvplayer video{background:transparent}
 #tvqm .tv-btn{display:block;text-align:center;margin-top:.6rem;font-size:1.7rem;background:rgba(255,255,255,.12)}
 #tvqm .tv-btn.pri{background:#fff;color:#111}
 #tvqm .tv-btn.on{background:#f00;color:#fff;border-color:#fff}
+
+/* idle showcase (screensaver) */
+#tvidle{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9000;background:#0b0a1a;opacity:0;transition:opacity 1s;overflow:hidden;direction:rtl}
+#tvidle.show{opacity:1}
+#tvidle .ti-s{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 1.5s}
+#tvidle .ti-s.on{opacity:1}
+#tvidle .ti-bg{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center 30%;filter:brightness(.42);transform:scale(1.25)}
+#tvidle .ti-s.on .ti-bg{animation:tiz 14s linear forwards}
+#tvidle .ti-art{position:absolute;top:0;bottom:0;left:0;width:60vh;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}
+#tvidle .ti-s.on .ti-art{animation:tiz2 14s linear forwards}
+#tvidle .ti-shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to left,rgba(11,10,26,.94) 0%,rgba(11,10,26,.8) 40%,rgba(11,10,26,0) 78%)}
+#tvidle .ti-txt{position:absolute;right:6vw;top:50%;width:46vw;margin-top:-18vh;text-align:right;color:#fff;text-shadow:0 .3vh 1.2vh rgba(0,0,0,.6)}
+#tvidle .ti-tag{display:inline-block;background:#ff5d73;color:#fff;font-size:2.4vh;font-weight:800;padding:.5vh 1.6vh;border-radius:2vh;margin-bottom:2vh}
+#tvidle .ti-h{font-size:7vh;font-weight:800;line-height:1.3;margin-bottom:2vh}
+#tvidle .ti-d{font-size:3vh;line-height:1.7;color:#e7e3f7;max-height:10.5vh;overflow:hidden;margin-bottom:2.4vh}
+#tvidle .ti-m{font-size:2.6vh;color:#ffb3c0;font-weight:700}
+#tvidle .ti-logo{position:absolute;left:3vw;bottom:4vh;width:9vh;height:9vh;border-radius:50%;z-index:3;box-shadow:0 0 2vh rgba(0,0,0,.5)}
+#tvidle .ti-hint{position:absolute;right:6vw;bottom:4vh;font-size:2.2vh;color:rgba(255,255,255,.55);z-index:3}
+@keyframes tiz{from{transform:scale(1.25)}to{transform:scale(1.4)}}
+@keyframes tiz2{from{transform:scale(1)}to{transform:scale(1.06)}}
+html.tv-idle #tv{visibility:hidden}

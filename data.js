@@ -1,6 +1,20 @@
 // Elaf Kids video catalog
 const VIDEOS = [
   {
+    id: "elaf-hands",
+    title: "مغامرات إيلاف وصحبتها: الأيدي النضيفة",
+    desc: "إيلاف وصحبتها لعبوا في الطين، وقبل الغدا لازم يغسلوا إيديهم. حدوتة عن النضافة.",
+    src: "videos/elaf-hands.mp4",
+    short: "videos/elaf-hands.mp4",
+    thumb: "thumbs/elaf-hands.jpg",
+    dur: "1:31",
+    cat: "قصص إيلاف",
+    badge: "جديد",
+    age: "٣-٦ سنوات",
+    views: 0,
+    published: "2026-12-07"
+  },
+  {
     id: "elaf-glass",
     title: "مغامرات إيلاف وصحبتها: الكوباية المكسورة",
     desc: "الكوباية اتكسرت، وإيلاف لازم تختار بين الكدب والصدق. حدوتة عن الصدق.",
@@ -872,7 +886,7 @@ function epTxt(v){
   return en ? 'S' + sn + ' · Episode ' + v.ep : 'الموسم ' + sn + ' · الحلقة ' + v.ep;
 }
 // videos that have an English AI-voice track (audio/<id>.en.m4a) and subtitles (subs/<id>[.en].vtt)
-const EN_AUDIO_IDS = { 'prophet-nuh': 1, 'prophet-idris': 1, 'prophet-hud': 1, 'prophet-adam': 1, 'car-teeth': 1, 'car-honesty': 1, 'car-sharing': 1, 'ani-penguin': 1, 'ani-whale': 1, 'ani-lion': 1, 'sci-volcano': 1, 'sci-sky': 1, 'sci-plant': 1, 'draw-butterfly': 1, 'draw-house': 1, 'draw-cat': 1, 'adv-forest': 1, 'adv-space': 1, 'adv-sea': 1, 'song-colors': 1, 'song-cleanup': 1, 'sleep-train': 1, 'sleep-teddy': 1, 'sleep-star': 1, rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
+const EN_AUDIO_IDS = { 'elaf-hands': 1, 'prophet-nuh': 1, 'prophet-idris': 1, 'prophet-hud': 1, 'prophet-adam': 1, 'car-teeth': 1, 'car-honesty': 1, 'car-sharing': 1, 'ani-penguin': 1, 'ani-whale': 1, 'ani-lion': 1, 'sci-volcano': 1, 'sci-sky': 1, 'sci-plant': 1, 'draw-butterfly': 1, 'draw-house': 1, 'draw-cat': 1, 'adv-forest': 1, 'adv-space': 1, 'adv-sea': 1, 'song-colors': 1, 'song-cleanup': 1, 'sleep-train': 1, 'sleep-teddy': 1, 'sleep-star': 1, rabbit: 1, doctor: 1, 'magic-city': 1, moon: 1 };
 // Homepage hero carousel. v: video id (watch) or s: series id. baked: the artwork already contains the title.
 const HERO = [
   { v: "moon", art: "thumbs/hero-moon.jpg", full: true, tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },

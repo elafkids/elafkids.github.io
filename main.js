@@ -335,7 +335,7 @@ function searchRank(list, term){
 function paintChips(){
   chipsEl.innerHTML = CATS.map(c =>
     `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>` +
-    (c === 'قصص قبل النوم' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button>' : '')
+    (c === 'قصص قبل النوم' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button><button class="ek-chip" data-href="tour.html">🕋 لف جوه الحرم المكي</button>' : '')
   ).join('');
 }
 chipsEl.addEventListener('click', e => {

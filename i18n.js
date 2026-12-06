@@ -97,7 +97,7 @@
     'تعليم الإنجليزية': 'Learn English', 'رسم وتلوين': 'Drawing & Coloring',
     'علوم للأطفال': 'Science for Kids', 'عالم الحيوانات': 'Animal World',
     'حروف وأرقام': 'Letters & Numbers', 'أرقام': 'Numbers', 'مغامرات': 'Adventures',
-    'أغاني إنجليزي للأطفال': 'English Kids Songs', 'قصص إيلاف': 'Elaf Stories', 'القرآن الكريم': 'Holy Quran', 'قرآن كريم': 'Holy Quran',
+    'أغاني إنجليزي للأطفال': 'English Kids Songs', 'قصص إيلاف': 'Elaf Stories', 'القرآن الكريم': 'Holy Quran', 'قرآن كريم': 'Holy Quran', 'لف جوه الحرم المكي 🕋': 'Tour of the Holy Mosque 🕋', 'لف جوه الحرم المكي': 'Tour of the Holy Mosque',
     'حكايات وأغاني ومغامرات إيلاف الأصلية': 'Original Elaf stories, songs and adventures',
     'وأرقام': 'and Numbers'
   };

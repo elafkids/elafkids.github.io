@@ -427,11 +427,14 @@
   function idleItems(){
     var a = vids().filter(function(v){ return !/^cc-/.test(v.id) && v.thumb; });
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    var f = a.filter(function(v){ return window.EK_IDLE && window.EK_IDLE[v.id]; });
+    if (f.length >= 6) a = f;
     return a.slice(0, 24);
   }
   function idleEsc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function idleSlide(v){
-    var u = 'url(' + String(v.thumb).replace(/[()'" ]/g, encodeURIComponent) + ')';
+    var src = (window.EK_IDLE && window.EK_IDLE[v.id]) ? '/idle/' + encodeURIComponent(v.id) + '.jpg' : String(v.thumb);
+    var u = 'url(' + src.replace(/[()'" ]/g, encodeURIComponent) + ')';
     var s = document.createElement('div'); s.className = 'ti-s';
     s.innerHTML = '<div class="ti-bg" style="background-image:' + u + '"></div><div class="ti-art" style="background-image:' + u + '"></div><div class="ti-shade"></div>' +
       '<div class="ti-txt"><div class="ti-tag">' + idleEsc(v.badge || v.cat) + '</div><div class="ti-h">' + idleEsc(v.title) + '</div><div class="ti-d">' + idleEsc(v.desc) + '</div><div class="ti-m">' + idleEsc(v.cat) + (v.dur ? ' · ' + idleEsc(v.dur) : '') + '</div></div>';

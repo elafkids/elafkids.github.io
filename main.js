@@ -453,7 +453,7 @@ document.addEventListener('ek-catalog', () => { paintChips(); render(); });
     };
     rec.onerror = function(e){
       stop();
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') note('محتاج تسمح للمتصفح يستخدم المايك 🎤');
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') note('المايك مقفول للموقع 🎤<br>دوس على القفل 🔒 جنب عنوان الموقع، اختار الأذونات ← الميكروفون ← سماح، وجرّب تاني. أو ثبّت تطبيق الأندرويد.');
       else if (e.error === 'no-speech') note('مسمعتش حاجة.. جرّب تاني 🎤');
       else if (e.error === 'language-not-supported') { rec = null; note('اللغة العربية مش مدعومة هنا 🎤'); }
       else note('مقدرتش أسمعك.. جرّب تاني 🎤');

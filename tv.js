@@ -275,7 +275,8 @@
   var QS = [['auto', 'تلقائي'], ['720', '720p HD'], ['480', '480p'], ['360', '360p']];
   function qPref(){ var q = ''; try { q = localStorage.getItem('ek-quality') || 'auto'; } catch (e) {} return /^(720|480|360)$/.test(q) ? q : 'auto'; }
   function qLabel(q){ return q === 'auto' ? 'تلقائي' : q + 'p'; }
-  function qSrc(v, q){ var b = String(v.src).replace(/\?.*$/, ''); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
+  var TVOK = {};
+  function qSrc(v, q){ var b = String(v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b) && TVOK[b.replace(/^.*videos\//, '').replace(/\.mp4$/, '')] !== 0) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + (q === '360' ? '360' : '480') + '.mp4'); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
   function qMenuClose(){ var m = $('#tvqm'); if (m) { m.remove(); focus($('#tvq')); return true; } return false; }
   function qMenuOpen(){
     if (!P || $('#tvqm')) return; var cur = qPref();
@@ -343,7 +344,7 @@
     // If the file will not play, retry with the lighter versions before giving up.
     vid.addEventListener('error', function(){
       if (!P || P.vid !== vid) return;
-      var base = v.src.replace(/\.mp4.*$/, ''), alt = [base + '-480.mp4', base + '-360.mp4'][tried++];
+      var base = v.src.replace(/\.mp4.*$/, ''), alt = [base + '-480.mp4', base + '-360.mp4'][tried++]; if (/\/videos\/tv\//.test(vid.currentSrc || vid.src)) { TVOK[v.src.replace(/^.*videos\//, '').replace(/\.mp4.*$/, '')] = 0; alt = v.src; base = ''; }
       if (alt && !/-(480|360)$/.test(base)) { sp(true); var t0 = vid.currentTime || 0; vid.src = alt; vid.load(); vid.addEventListener('loadedmetadata', function f(){ vid.removeEventListener('loadedmetadata', f); try { vid.currentTime = t0; } catch (e) {} var q = vid.play(); if (q && q.catch) q.catch(function(){}); }); return; }
       sp(false); if (errEl) { errEl.textContent = 'الفيديو مش راضي يشتغل 😔 (' + ((vid.error && vid.error.code) || '?') + ') اضغط OK تجرب تاني'; errEl.classList.add('show'); }
       showOv(true);

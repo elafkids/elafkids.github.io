@@ -401,7 +401,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 187;
+var EK_BUILD = 188;
 (function(){
   function hardRefresh(){
     try{
@@ -425,7 +425,12 @@ var EK_BUILD = 187;
       // A newer build exists on the server.
       var tries = 0;
       try { tries = parseInt(sessionStorage.getItem('ek-upd-tries') || '0', 10); } catch(e){}
-      if (tries >= 2) { hardRefresh(); return; }
+      if (tries >= 2) {
+        var hd = 0; try { hd = parseInt(sessionStorage.getItem('ek-hard') || '0', 10); } catch(e){}
+        if (hd >= 1) return;   // already tried a hard refresh this session: stop, never loop
+        try { sessionStorage.setItem('ek-hard', '1'); } catch(e){}
+        hardRefresh(); return;
+      }
       try { sessionStorage.setItem('ek-upd-tries', String(tries + 1)); } catch(e){}
       try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function(r){ r && r.update(); }); } catch(e){}
       setTimeout(function(){ location.reload(); }, 800);

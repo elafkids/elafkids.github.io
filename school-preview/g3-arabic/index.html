@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - تالتة ابتدائي لغة عربية - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#ff5d73">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color:#3a2a2a;font-size:18px;line-height:1.6}
+.top{background:#ff5d73;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #ff5d73;color:#c2253d;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.book{background:#ffd95a;border-radius:18px;padding:14px 16px;margin:10px 0}
+.book b{display:block;font-size:21px}
+.book span{font-size:16px}
+.bigplay{display:block;width:100%;border:0;border-radius:18px;background:#2bb673;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer}
+.bigplay.playing{background:#e8590c}
+.card{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.ch{display:block;width:100%;border:0;background:#fff;text-align:right;font-family:inherit;font-size:20px;font-weight:800;padding:14px 16px;color:#3a2a2a;cursor:pointer}
+.ch small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.lessons{padding:0 12px 12px;display:none}
+.card.open .lessons{display:block}
+.les{display:block;width:100%;border:0;border-radius:14px;background:#fff0f2;margin:8px 0 0;padding:12px 14px;text-align:right;font-family:inherit;font-size:18px;font-weight:700;color:#3a2a2a;cursor:pointer}
+.les small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.les.soon{background:#eee;color:#999;cursor:default}
+.mini{display:inline-block;border:0;border-radius:12px;background:#2bb673;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:8px 14px;margin:8px 0 0 8px;cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.back{border:0;background:#fff;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;padding:8px 14px;margin-bottom:8px;cursor:pointer;color:#c2253d}
+.q{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.q h3{margin:0 0 8px;font-size:19px}
+.opt{display:block;width:100%;border:2px solid #ffc2cb;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:12px;margin:8px 0;cursor:pointer;color:#3a2a2a}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.fb{min-height:24px;font-weight:700;margin-top:4px}
+.score{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:22px;font-weight:800;margin:14px 0;display:none}
+.foot{text-align:center;color:#8a6d6d;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>المدرسة 🎓</h1><p>تالتة ابتدائي · لغة عربية · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+
+<div id="home" class="view on">
+ <div class="book"><b>📖 افتح كتابك معانا!</b><span>كتاب اللغة العربية، الصف التالت الابتدائي، الترم الأول. حطه قدامك وخلّي معاك قلم.</span></div>
+ <button class="bigplay" id="introBtn">▶ اسمع إيلاف: أهلاً بيك في المدرسة</button>
+ <div id="chapters"></div>
+</div>
+
+<div id="lesson" class="view">
+ <button class="back" id="backBtn">⬅ رجوع للدروس</button>
+ <div class="card" style="padding:14px"><h2 id="lt" style="margin:0 0 4px;font-size:22px"></h2>
+  <div class="book" style="margin:8px 0"><b>📖 افتح كتابك معانا</b><span id="lp"></span></div>
+  <button class="bigplay" id="lessonBtn">▶ اسمع الشرح</button></div>
+ <h2 style="font-size:20px;margin:14px 0 0">جاوب على الأسئلة</h2>
+ <div id="quiz"></div>
+ <div class="score" id="score"></div>
+</div>
+
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"unit": "الوحدة", "intro": "a3u1_opener", "chapters": [{"n": 1, "t": "العمل والأمل", "p": 7, "lessons": [{"id": "1-1", "t": "ازرع نبتة", "p": 7, "a": "a3u1_1-1"}, {"id": "1-2", "t": "من فضلك كرر المحاولة", "p": 9, "a": "a3u1_1-2"}, {"id": "1-3", "t": "أدوات الاستفهام", "p": 15, "a": "a3u1_1-3"}, {"id": "1-4", "t": "المقاطع الصوتية", "p": 17, "a": "a3u1_1-4"}, {"id": "1-5", "t": "كتابة قصة مصورة", "p": 19, "a": "a3u1_1-5"}, {"id": "1-6", "t": "البطل الخفي", "p": 22, "a": "a3u1_1-6"}, {"id": "1-7", "t": "أسماء الإشارة", "p": 28, "a": "a3u1_1-7"}, {"id": "1-8", "t": "نشيد: أسرار النجاح", "p": 35, "a": "a3u1_1-8"}, {"id": "1-9", "t": "قصة للتوعية: موقف محرج", "p": 40, "a": "a3u1_1-9"}], "open": null, "wrap": "a3u1_wrap"}, {"n": 2, "t": "صفاتي الجميلة", "p": 45, "lessons": [], "open": null, "wrap": null}, {"n": 3, "t": "أحب بلدي", "p": 84, "lessons": [], "open": null, "wrap": null}], "quiz": {"1-1": [{"q": "مريم بتحب إيه؟", "options": ["الرياضة", "النباتات والورد", "الرسم"], "answer": "النباتات والورد"}, {"q": "إيه اللي حصل لما زرعت مريم البذور أول مرة؟", "options": ["اتسرقت", "ما نبتتش", "نبتت على طول"], "answer": "ما نبتتش"}, {"q": "إيه نصيحة بابا لمريم؟", "options": ["تبطل زراعة", "تشتري ورد", "تحاول تاني"], "answer": "تحاول تاني"}, {"q": "إيه اللي عملته مريم عشان النبتة تكبر؟", "options": ["حطتها في الضلمة", "سقتها كل يوم", "سابتها من غير ماية"], "answer": "سقتها كل يوم"}, {"q": "إيه الدرس من القصة؟", "options": ["نزعل ونبطل", "نصبر ونحاول تاني", "ننسى المحاولة"], "answer": "نصبر ونحاول تاني"}], "1-2": [{"q": "هبة اشتركت في مسابقة إيه؟", "options": ["جري", "غنا", "رسم"], "answer": "رسم"}, {"q": "لما لوحة هبة ما اتختارتش، حست بإيه؟", "options": ["اتضايقت", "ما فرقش معاها", "اتبسطت جداً"], "answer": "اتضايقت"}, {"q": "باباها قالها إيه؟", "options": ["اتركي الرسم", "ما تشتركيش تاني", "حاولي تاني"], "answer": "حاولي تاني"}, {"q": "إيه اللي حصل للوحة هبة بعد أسبوع؟", "options": ["اتقطعت", "ضاعت", "اتعلقت على حيطة المدرسة"], "answer": "اتعلقت على حيطة المدرسة"}, {"q": "إيه معنى كلمة جدار؟", "options": ["شباك", "باب", "حيطة"], "answer": "حيطة"}], "1-3": [{"q": "بنسأل بـ من عن إيه؟", "options": ["سبب", "حاجة", "إنسان"], "answer": "إنسان"}, {"q": "أي أداة جوابها نعم أو لا؟", "options": ["هل", "لماذا", "من"], "answer": "هل"}, {"q": "اختار الأداة: ___ تلعب رياضة؟ عشان أحافظ على صحتي.", "options": ["هل", "من", "لماذا"], "answer": "لماذا"}, {"q": "اختار الأداة: ___ هذا؟ هذا بطريق.", "options": ["من", "هل", "ما"], "answer": "ما"}, {"q": "اختار الأداة: ___ أمجد؟ ولد بيحب المغامرات.", "options": ["من", "لماذا", "ما"], "answer": "من"}], "1-4": [{"q": "المقطع الصوتي هو إيه؟", "options": ["حرف واحد بس", "جملة كاملة", "جزء من الكلمة بننطقه"], "answer": "جزء من الكلمة بننطقه"}, {"q": "لو ركبنا سَ + مَك هتطلع كلمة إيه؟", "options": ["سمك", "سمر", "سلم"], "answer": "سمك"}, {"q": "كلمة معلم اتقسمت لمقاطع صح إزاي؟", "options": ["مع، لم", "مُ، عَل، لِم", "معل، م"], "answer": "مُ، عَل، لِم"}, {"q": "كلمة عصفور اتقسمت لمقاطع إزاي؟", "options": ["ع، صفور", "عصف، ور", "عُص، فُور"], "answer": "عُص، فُور", "hint": "اسمعها وانت بتنطقها"}, {"q": "بنقسم الكلمة لمقاطع على حسب إيه؟", "options": ["لونها", "نطقها", "شكلها"], "answer": "نطقها"}], "1-5": [{"q": "القصة المصورة فيها كام عنصر؟", "options": ["اتنين", "أربعة", "ستة"], "answer": "أربعة"}, {"q": "اسم القصة بنسميه إيه؟", "options": ["النهاية", "العنوان", "الأحداث"], "answer": "العنوان"}, {"q": "بنعرف الشخصيات في أنهي جزء؟", "options": ["النهاية", "البداية", "الأحداث"], "answer": "البداية"}, {"q": "اللي بيحصل في نص القصة اسمه إيه؟", "options": ["الأحداث", "البداية", "العنوان"], "answer": "الأحداث"}, {"q": "إيه عنوان القصة المثال في الكتاب؟", "options": ["مسابقة الرسم", "ازرع نبتة", "البطل الخفي"], "answer": "مسابقة الرسم"}], "1-6": [{"q": "مين معلم اللغة العربية في القصة؟", "options": ["الأستاذ أحمد", "عم أمين", "أنس"], "answer": "الأستاذ أحمد"}, {"q": "بدأ المعلم الحصة بإيه؟", "options": ["لغز", "رسمة", "امتحان"], "answer": "لغز"}, {"q": "مين عرف الإجابة؟", "options": ["هبة", "سامي", "أنس"], "answer": "أنس"}, {"q": "مين هو البطل الخفي؟", "options": ["المدير", "حارس المدرسة عم أمين", "التلميذ المتفوق"], "answer": "حارس المدرسة عم أمين"}, {"q": "إيه الدرس من القصة؟", "options": ["اللغز صعب", "الحراس مش مهمين", "كل شخص ليه دور مهم ولازم نحترمه"], "answer": "كل شخص ليه دور مهم ولازم نحترمه"}], "1-7": [{"q": "نستخدم هؤلاء للناس إزاي؟", "options": ["القريبين", "البعيدين", "الغايبين"], "answer": "القريبين"}, {"q": "نستخدم أولئك للناس إزاي؟", "options": ["البعيدين", "اللي جنبنا", "القريبين"], "answer": "البعيدين"}, {"q": "اكمل: ___ أصدقائي، وهما واقفين جنبي.", "options": ["ذلك", "هؤلاء", "أولئك"], "answer": "هؤلاء"}, {"q": "اكمل: ___ الأطفال بيلعبوا بعيد عننا.", "options": ["هذه", "هؤلاء", "أولئك"], "answer": "أولئك"}, {"q": "هؤلاء وأولئك بنستخدمهم للمفرد ولا للجمع؟", "options": ["للمثنى", "للمفرد", "للجمع"], "answer": "للجمع"}], "1-8": [{"q": "اسم النشيد إيه؟", "options": ["أخلاقنا", "وطني", "أسرار النجاح"], "answer": "أسرار النجاح"}, {"q": "الناجح بيعيش يومه زي مين؟", "options": ["السلحفاة", "النحلة", "القطة"], "answer": "النحلة"}, {"q": "إيه معنى كلمة رفيقه؟", "options": ["عدوه", "صاحبه", "جاره"], "answer": "صاحبه"}, {"q": "إيه معنى كلمة سعى؟", "options": ["جد واجتهد", "نام", "جري"], "answer": "جد واجتهد"}, {"q": "الناجح بيعمل إيه في وقته؟", "options": ["بيحافظ عليه", "بينساه", "بيضيعه"], "answer": "بيحافظ عليه"}], "1-9": [{"q": "اسم القصة إيه؟", "options": ["موقف محرج", "البطل الخفي", "أسرار النجاح"], "answer": "موقف محرج"}, {"q": "مين اللي جاوب السؤال في الفصل؟", "options": ["سامي", "أنس", "أمجد"], "answer": "سامي"}, {"q": "إيه اللي حصل لما غلط سامي في النطق؟", "options": ["المعلم زعق", "الفصل سكت", "زمايله ضحكوا"], "answer": "زمايله ضحكوا"}, {"q": "إيه اللي قاله المعلم لسامي؟", "options": ["إنت شجاع", "اقعد", "إنت غلطان"], "answer": "إنت شجاع"}, {"q": "لو شفنا زميلنا غلط، نعمل إيه؟", "options": ["نضحك عليه", "نساعده ونشجعه", "نسيبه"], "answer": "نساعده ونشجعه"}]}, "introLabel": "▶ اسمع إيلاف: افتتاحية اللغة العربية"};
+var au=document.getElementById('au'),cur=null;
+function $(i){return document.getElementById(i)}
+function play(btn,file,idle){
+  if(cur===btn&&!au.paused){au.pause();btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle;return}
+  if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}
+  cur=btn;btn.setAttribute('data-idle',idle);au.src='audio/'+file+'.mp3';au.play();
+  btn.className+=' playing';btn.firstChild.nodeValue='⏸ وقّف';
+  au.onended=function(){btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle};
+}
+function stopAudio(){au.pause();if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}cur=null}
+$('introBtn').onclick=function(){play(this,DATA.intro||'00_intro',DATA.introLabel||'▶ اسمع إيلاف: أهلاً بيك في المدرسة')};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+(function build(){
+  var box=$('chapters');
+  DATA.chapters.forEach(function(c,i){
+    var card=el('div','card'+(i===0?' open':''));
+    var h=el('button','ch',(DATA.unit||'الفصل')+' '+ad(c.n)+': '+c.t);h.appendChild(el('small','','صفحة '+ad(c.p)+(c.lessons.length?' - '+ad(c.lessons.length)+' دروس':' - قريباً')));
+    h.onclick=function(){card.className=card.className.indexOf(' open')>-1?'card':'card open'};
+    card.appendChild(h);var ls=el('div','lessons');
+    if(c.open){var ob=el('button','mini','▶ مقدمة الفصل');ob.onclick=function(){play(ob,c.open,'▶ مقدمة الفصل')};ls.appendChild(ob)}
+    c.lessons.forEach(function(l){var b=el('button','les',l.id+'  '+l.t);b.appendChild(el('small','','افتح كتابك على صفحة '+ad(l.p)));b.onclick=function(){openLesson(l)};ls.appendChild(b)});
+    if(!c.lessons.length){ls.appendChild(el('div','les soon','الدروس جاية قريب'))}
+    if(c.wrap){var wb=el('button','mini','▶ ملخص الفصل');wb.onclick=function(){play(wb,c.wrap,'▶ ملخص الفصل')};ls.appendChild(wb)}
+    card.appendChild(ls);box.appendChild(card);
+  });
+})();
+function openLesson(l){
+  stopAudio();$('home').className='view';$('lesson').className='view on';window.scrollTo(0,0);
+  $('lt').firstChild&&($('lt').innerHTML='');$('lt').appendChild(document.createTextNode('الدرس '+l.id+': '+l.t));
+  $('lp').innerHTML='';$('lp').appendChild(document.createTextNode('على صفحة '+ad(l.p)+' في الكتاب'));
+  var lb=$('lessonBtn');lb.className='bigplay';lb.firstChild.nodeValue='▶ اسمع الشرح';lb.onclick=function(){play(lb,l.a,'▶ اسمع الشرح')};
+  var qs=DATA.quiz[l.id]||[],qb=$('quiz'),score=$('score'),right=0,done=0;qb.innerHTML='';score.style.display='none';
+  qs.forEach(function(q,qi){
+    var d=el('div','q');d.appendChild(el('h3','',ad(qi+1)+') '+q.q));var fb=el('div','fb','');var answered=false;
+    var opts=q.options.slice(),rot=qi%3;while(rot--){opts.push(opts.shift())}
+    opts.forEach(function(o){var b=el('button','opt',o);b.onclick=function(){
+      if(answered)return;
+      if(o===q.answer){answered=true;b.className='opt good';fb.appendChild(document.createTextNode('برافو! إجابة صح 🎉'));right++;done++;fin()}
+      else{b.className='opt bad';fb.innerHTML='';fb.appendChild(document.createTextNode('قربت! جرّب تاني'+(q.hint?' (تلميح: '+q.hint+')':'')))}
+    };d.appendChild(b)});
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  function fin(){if(done===qs.length){score.style.display='block';score.innerHTML='';score.appendChild(document.createTextNode('خلّصت الأسئلة! 🌟'))}}
+}
+(function(){var h=location.hash.replace('#','');DATA.chapters.forEach(function(c){c.lessons.forEach(function(l){if(l.id===h)openLesson(l)})})})();
+$('backBtn').onclick=function(){stopAudio();$('lesson').className='view';$('home').className='view on'};
+</script>
+</body>
+</html>

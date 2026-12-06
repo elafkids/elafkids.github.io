@@ -1,6 +1,20 @@
 // Elaf Kids video catalog
 const VIDEOS = [
   {
+    id: "elaf-glass",
+    title: "مغامرات إيلاف وصحبتها: الكوباية المكسورة",
+    desc: "الكوباية اتكسرت، وإيلاف لازم تختار بين الكدب والصدق. حدوتة عن الصدق.",
+    src: "videos/elaf-glass.mp4",
+    short: "videos/elaf-glass.mp4",
+    thumb: "thumbs/elaf-glass.jpg",
+    dur: "1:31",
+    cat: "قصص إيلاف",
+    badge: "جديد",
+    age: "٣-٦ سنوات",
+    views: 0,
+    published: "2026-12-06"
+  },
+  {
     id: "elaf-biscuit",
     title: "مغامرات إيلاف وصحبتها: البسكوتة الواحدة",
     desc: "إيلاف معاها بسكوتة واحدة بس. هتاكلها لوحدها ولا تتقاسمها مع صحابها؟ حدوتة عن المشاركة والفرحة.",

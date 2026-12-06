@@ -275,7 +275,7 @@
   var QS = [['auto', 'تلقائي'], ['720', '720p HD'], ['480', '480p'], ['360', '360p']];
   function qPref(){ var q = ''; try { q = localStorage.getItem('ek-quality') || 'auto'; } catch (e) {} return /^(720|480|360)$/.test(q) ? q : 'auto'; }
   function qLabel(q){ return q === 'auto' ? 'تلقائي' : q + 'p'; }
-  var TVOK = {'prophet-salih': 1,'prophet-ibrahim': 1,'prophet-lut': 1,'prophet-ismail': 1,'prophet-ishaq': 1,'prophet-yaqub': 1,'prophet-yusuf': 1,'prophet-ayyub': 1,'prophet-shuayb': 1,'prophet-musa': 1,'prophet-harun': 1,'prophet-dawud': 1,'prophet-sulayman': 1}; // 1 = site file is already TV-safe (432x768 CFR), 0 = tv file failed
+  var TVOK = {'elaf-glass': 1,'prophet-salih': 1,'prophet-ibrahim': 1,'prophet-lut': 1,'prophet-ismail': 1,'prophet-ishaq': 1,'prophet-yaqub': 1,'prophet-yusuf': 1,'prophet-ayyub': 1,'prophet-shuayb': 1,'prophet-musa': 1,'prophet-harun': 1,'prophet-dawud': 1,'prophet-sulayman': 1}; // 1 = site file is already TV-safe (432x768 CFR), 0 = tv file failed
   function qSrc(v, q){ var b = String(v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b) && TVOK[b.replace(/^.*videos\//, '').replace(/\.mp4$/, '')] === undefined) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + (q === '360' ? '360' : '480') + '.mp4'); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
   function qMenuClose(){ var m = $('#tvqm'); if (m) { m.remove(); focus($('#tvq')); return true; } return false; }
   function qMenuOpen(){

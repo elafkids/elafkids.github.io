@@ -420,6 +420,26 @@ document.addEventListener('ek-catalog', () => { paintChips(); render(); });
     box.innerHTML = '<div class="ek-sg-none">' + msg + '</div>'; box.hidden = false;
   }
   function stop(){ on = false; mic.classList.remove('on'); try { rec && rec.stop(); } catch(e){} }
+  // Android app (WebView has no Web Speech API): use the native recognizer bridge, starts on tap.
+  if (!SR && window.ElafNative && window.ElafNative.startVoice) {
+    window.ekVoice = {
+      start: function(){ on = true; mic.classList.add('on'); note('بسمعك.. قول اسم الحدوتة 🎤'); },
+      text: function(t){ q.value = String(t).trim(); q.dispatchEvent(new Event('input')); },
+      end: function(){ on = false; mic.classList.remove('on'); },
+      err: function(c){
+        on = false; mic.classList.remove('on');
+        if (c === 'not-allowed') note('محتاج تسمح للتطبيق يستخدم المايك 🎤');
+        else if (c === 'no-speech') note('مسمعتش حاجة.. جرّب تاني 🎤');
+        else if (c === 'unavailable') note('البحث بالصوت مش متاح على التليفون ده 🎤 اكتب اسم الحدوتة');
+        else note('مقدرتش أسمعك.. جرّب تاني 🎤');
+      }
+    };
+    mic.addEventListener('click', function(){
+      if (on) { try { ElafNative.stopVoice(); } catch(e){} on = false; mic.classList.remove('on'); return; }
+      mic.classList.add('on'); try { ElafNative.startVoice(); } catch(e){ mic.classList.remove('on'); }
+    });
+    return;
+  }
   mic.addEventListener('click', function(){
     if (!SR) { note('المتصفح ده مش بيدعم البحث بالصوت 🎤 اكتب اسم الحدوتة'); return; }
     if (on) { stop(); return; }

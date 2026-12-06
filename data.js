@@ -1,6 +1,20 @@
 // Elaf Kids video catalog
 const VIDEOS = [
   {
+    id: "elaf-biscuit",
+    title: "مغامرات إيلاف وصحبتها: البسكوتة الواحدة",
+    desc: "إيلاف معاها بسكوتة واحدة بس. هتاكلها لوحدها ولا تتقاسمها مع صحابها؟ حدوتة عن المشاركة والفرحة.",
+    src: "videos/elaf-biscuit.mp4",
+    short: "videos/elaf-biscuit.mp4",
+    thumb: "thumbs/elaf-biscuit.jpg",
+    dur: "1:36",
+    cat: "قصص إيلاف",
+    badge: "جديد",
+    age: "٣-٦ سنوات",
+    views: 0,
+    published: "2026-12-06"
+  },
+  {
     id: "doctor",
     series: "elaf-adventures", season: 1, ep: 4,
     title: "إيلاف الدكتورة الشطورة",

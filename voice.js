@@ -6,15 +6,17 @@
   if (typeof VIDEOS === 'undefined') return;
 
   var NAT = window.ElafNative && window.ElafNative.startLoop ? window.ElafNative : null;
+  var NAT_ANY = window.ElafNative && window.ElafNative.startVoice ? window.ElafNative : null;
   var NAT_OLD = !NAT && window.ElafNative && window.ElafNative.startVoice ? window.ElafNative : null;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!NAT && !NAT_OLD && !SR) return;
+  if (!NAT_ANY && !SR) return;
 
   var LS = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var enabled = LS.get('ek-voice-off') !== '1';
+  var enabled = true;  // tap-to-talk only: nothing starts until the mic button is tapped
+  var oneShotTries = 0;
   var listening = false, paused = false, acted = false, busy = false;
   var rec = null, langIdx = 0, errs = 0, stableT = null, restartT = null;
   var LANGS = ['ar-EG', 'en-US', 'ar-SA'];
@@ -233,7 +235,7 @@
     }).join('') + '</div>';
     sg.style.display = 'block';
     speak('مش متأكدة سمعتك صح، تقصد إيه؟', function () {});
-    setTimeout(function () { sg.style.display = 'none'; acted = false; busy = false; resumeListen(); }, 9000);
+    setTimeout(function () { sg.style.display = 'none'; acted = false; busy = false; }, 9000);
   }
   function handle(texts, final) {
     if (!texts.length || busy) return false;
@@ -262,7 +264,7 @@
     if (!SR || !enabled || paused || rec && listening) return;
     try {
       rec = new SR();
-      rec.lang = LANGS[langIdx % LANGS.length];
+      rec.lang = LANGS[langIdx % 2];
       rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
       var got = false;
       rec.onstart = function () { listening = true; acted = false; paintFab(); };
@@ -279,15 +281,15 @@
       rec.onerror = function (e) {
         errs++;
         if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-          enabled = false; paintFab();
+          paintFab();
           if (!hintShown) { hintShown = true; say('دوس على المايك 🎤 وسمح للمتصفح بالمايك عشان أسمعك', 6000); }
         }
         if (e.error === 'language-not-supported') langIdx++;
       };
       rec.onend = function () {
         listening = false; paintFab();
-        if (!got) langIdx++;
-        if (enabled && !paused) { clearTimeout(restartT); restartT = setTimeout(startWeb, Math.min(4000, 150 + errs * 300)); }
+        if (!got && !acted && !paused && oneShotTries < 1 && errs === 0) { oneShotTries++; langIdx++; clearTimeout(restartT); restartT = setTimeout(startWeb, 150); return; }
+        if (!got && !acted && !paused) say('مسمعتش حاجة.. دوس على المايك وجرّب تاني 🎤', 3000);
       };
       rec.start();
     } catch (e) { errs++; restartT = setTimeout(startWeb, 1000); }
@@ -307,9 +309,14 @@
   }
 
   fab.addEventListener('click', function () {
-    if (NAT_OLD) { try { NAT_OLD.startVoice(); } catch (e) {} return; }
-    if (enabled && (listening || !paused)) { enabled = false; LS.set('ek-voice-off', '1'); stopAll(); say('وقفت المايك', 1800); return; }
-    enabled = true; LS.set('ek-voice-off', '0'); acted = false; busy = false; startAll(); say('بسمعك 🎤 قول اسم الحدوتة', 2500);
+    if (listening) {
+      paused = true;
+      if (NAT_ANY) { try { NAT_ANY.stopVoice(); } catch (e) {} } else if (rec) { try { rec.abort(); } catch (e) {} }
+      listening = false; paintFab(); return;
+    }
+    acted = false; busy = false; paused = false; errs = 0; oneShotTries = 0; langIdx = 0;
+    if (NAT_ANY) { try { NAT_ANY.startVoice(); } catch (e) {} say('بسمعك 🎤 قول اسم الحدوتة', 2500); }
+    else startWeb();
   });
 
   // native callbacks (app v1.2+ also v1.1 single-shot)
@@ -329,16 +336,6 @@
       else if (c === 'unavailable') { say('التعرف على الصوت مش متاح على التليفون ده', 6000); }
     }
   };
-
-  // pause listening while a video plays (avoid hearing the video), resume when it stops
-  ['play', 'playing'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { if (e.target && e.target.tagName === 'VIDEO' && !busy) pauseListen(); }, true);
-  });
-  ['pause', 'ended'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      if (e.target && e.target.tagName === 'VIDEO') setTimeout(function () { if (e.target.paused || e.target.ended) { busy = false; acted = false; resumeListen(); } }, 700);
-    }, true);
-  });
 
   // ---------- watch page: make sure the chosen video starts by itself ----------
   function autoplayWatch() {
@@ -365,8 +362,6 @@
 
   function init() {
     mount(); autoplayWatch();
-    if (NAT_OLD) { say('دوس على المايك 🎤 وقول اسم الحدوتة', 3500); return; }
-    setTimeout(startAll, 400);
   }
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
 })();

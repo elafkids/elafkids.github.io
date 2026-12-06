@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - تالتة ابتدائي رياضيات - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#ff5d73">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color:#3a2a2a;font-size:18px;line-height:1.6}
+.top{background:#ff5d73;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #ff5d73;color:#c2253d;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.book{background:#ffd95a;border-radius:18px;padding:14px 16px;margin:10px 0}
+.book b{display:block;font-size:21px}
+.book span{font-size:16px}
+.bigplay{display:block;width:100%;border:0;border-radius:18px;background:#2bb673;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer}
+.bigplay.playing{background:#e8590c}
+.card{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.ch{display:block;width:100%;border:0;background:#fff;text-align:right;font-family:inherit;font-size:20px;font-weight:800;padding:14px 16px;color:#3a2a2a;cursor:pointer}
+.ch small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.lessons{padding:0 12px 12px;display:none}
+.card.open .lessons{display:block}
+.les{display:block;width:100%;border:0;border-radius:14px;background:#fff0f2;margin:8px 0 0;padding:12px 14px;text-align:right;font-family:inherit;font-size:18px;font-weight:700;color:#3a2a2a;cursor:pointer}
+.les small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.les.soon{background:#eee;color:#999;cursor:default}
+.mini{display:inline-block;border:0;border-radius:12px;background:#2bb673;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:8px 14px;margin:8px 0 0 8px;cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.back{border:0;background:#fff;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;padding:8px 14px;margin-bottom:8px;cursor:pointer;color:#c2253d}
+.q{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.q h3{margin:0 0 8px;font-size:19px}
+.opt{display:block;width:100%;border:2px solid #ffc2cb;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:12px;margin:8px 0;cursor:pointer;color:#3a2a2a}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.fb{min-height:24px;font-weight:700;margin-top:4px}
+.score{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:22px;font-weight:800;margin:14px 0;display:none}
+.foot{text-align:center;color:#8a6d6d;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>المدرسة 🎓</h1><p>تالتة ابتدائي · رياضيات · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+
+<div id="home" class="view on">
+ <div class="book"><b>📖 افتح كتابك معانا!</b><span>كتاب الرياضيات، الصف التالت الابتدائي، الترم الأول. حطه قدامك وخلّي معاك قلم.</span></div>
+ <button class="bigplay" id="introBtn">▶ اسمع إيلاف: أهلاً بيك في المدرسة</button>
+ <div id="chapters"></div>
+</div>
+
+<div id="lesson" class="view">
+ <button class="back" id="backBtn">⬅ رجوع للدروس</button>
+ <div class="card" style="padding:14px"><h2 id="lt" style="margin:0 0 4px;font-size:22px"></h2>
+  <div class="book" style="margin:8px 0"><b>📖 افتح كتابك معانا</b><span id="lp"></span></div>
+  <button class="bigplay" id="lessonBtn">▶ اسمع الشرح</button></div>
+ <h2 style="font-size:20px;margin:14px 0 0">جاوب على الأسئلة</h2>
+ <div id="quiz"></div>
+ <div class="score" id="score"></div>
+</div>
+
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"chapters": [{"n": 1, "t": "قواعد الضرب", "p": 6, "lessons": [{"id": "1-1", "t": "خواص الضرب (الجزء الأول)", "p": 6, "a": "01-1_properties_1"}, {"id": "1-2", "t": "خواص الضرب (الجزء الثاني)", "p": 8, "a": "01-2_properties_2"}, {"id": "1-3", "t": "الضرب في ١٠ وفي ٠ (الجزء الأول)", "p": 10, "a": "01-3_times_10_and_0_a"}, {"id": "1-4", "t": "الضرب في ١٠ وفي ٠ (الجزء الثاني)", "p": 12, "a": "01-4_times_10_and_0_b"}, {"id": "1-5", "t": "إيجاد العدد المجهول", "p": 14, "a": "01-5_unknown_number"}], "open": "01_ch1_opener", "wrap": "01_wrap"}, {"n": 2, "t": "الوقت والمدة الزمنية", "p": 18, "lessons": [], "open": null, "wrap": null}, {"n": 3, "t": "القسمة", "p": 30, "lessons": [], "open": null, "wrap": null}, {"n": 4, "t": "الجمع والطرح", "p": 42, "lessons": [], "open": null, "wrap": null}, {"n": 5, "t": "الطول", "p": 52, "lessons": [], "open": null, "wrap": null}, {"n": 6, "t": "تنظيم البيانات", "p": 60, "lessons": [], "open": null, "wrap": null}, {"n": 7, "t": "الحساب الذهني", "p": 74, "lessons": [], "open": null, "wrap": null}, {"n": 8, "t": "القسمة مع الباقي", "p": 80, "lessons": [], "open": null, "wrap": null}, {"n": 9, "t": "أعداد أكبر من ١٠ ٠٠٠", "p": 90, "lessons": [], "open": null, "wrap": null}, {"n": 10, "t": "الضرب الرأسي (الجزء الأول)", "p": 104, "lessons": [], "open": null, "wrap": null}], "quiz": {"1-1": [{"q": "٥ × ٧ = ٣٥. كام ناتج ٦ × ٧؟", "options": ["٤٢", "٤٠", "٣٦"], "answer": "٤٢", "hint": "زوّد ٧"}, {"q": "٤ × ٨ = ٣٢. كام ناتج ٣ × ٨؟", "options": ["٢٤", "٢٨", "٢٦"], "answer": "٢٤", "hint": "نقّص ٨"}, {"q": "٩ × ٣ = ٢٧. كام ناتج ٣ × ٩؟", "options": ["٢٧", "٢٤", "٣٦"], "answer": "٢٧", "hint": "بدّل الترتيب"}, {"q": "٢ × ٧ = ١٤ و ٣ × ٧ = ٢١. الناتج زاد بكام؟", "options": ["٧", "٣", "١"], "answer": "٧"}, {"q": "نسيت ناتج ٦ × ٩. إنت عارف إن ٥ × ٩ = ٤٥. كام ناتج ٦ × ٩؟", "options": ["٥٤", "٥٠", "٦٣"], "answer": "٥٤", "hint": "زوّد ٩ على ٤٥"}], "1-2": [{"q": "٩ × ٥: قسّم ٩ لـ ٤ و ٥. كام ناتج ٩ × ٥؟", "options": ["٤٥", "٤٠", "٥٤"], "answer": "٤٥", "hint": "٢٠ + ٢٥"}, {"q": "٧ × ٦ = ٥ × ٦ + ٢ × ٦. كام ناتج ٧ × ٦؟", "options": ["٤٢", "٣٦", "٤٨"], "answer": "٤٢", "hint": "٣٠ + ١٢"}, {"q": "٨ × ٧: قسّم ٨ لـ ٥ و ٣. كام ناتج ٨ × ٧؟", "options": ["٥٦", "٤٩", "٦٣"], "answer": "٥٦", "hint": "٣٥ + ٢١"}, {"q": "٩ × ٦ = ٤ × ٦ + □ × ٦. كام العدد في المربع؟", "options": ["٥", "٤", "٦"], "answer": "٥"}, {"q": "٦ × ٨ = ٦ × ٣ + ٦ × ٥. كام ناتج ٦ × ٨؟", "options": ["٤٨", "٤٢", "٥٤"], "answer": "٤٨", "hint": "١٨ + ٣٠"}], "1-3": [{"q": "كام ناتج ٨ × ١٠؟", "options": ["٨٠", "١٨", "٨٠٠"], "answer": "٨٠"}, {"q": "كام ناتج ١٣ × ٠؟", "options": ["٠", "١٣", "١٣٠"], "answer": "٠"}, {"q": "كام ناتج ٠ × ٩٩؟", "options": ["٠", "٩٩", "٩٩٠"], "answer": "٠"}, {"q": "اشترى عبد الله ٥ علب أقلام. في كل علبة ١٠ أقلام. كام قلم معاه؟", "options": ["٥٠", "١٥", "٥٠٠"], "answer": "٥٠"}, {"q": "كام ناتج ١٠ × ١٠؟", "options": ["١٠٠", "٢٠", "١٠٠٠"], "answer": "١٠٠"}], "1-4": [{"q": "إيلاف رمت ٥ كور في منطقة الـ ١٠ نقاط. كام نقطة كسبت؟", "options": ["٥٠", "١٥", "١٠"], "answer": "٥٠"}, {"q": "٤ كور في منطقة الـ ٥ نقاط. كام نقطة؟", "options": ["٢٠", "٩", "٢٥"], "answer": "٢٠"}, {"q": "إيلاف رمت صفر كور في منطقة الـ ٣ نقاط. كام نقطة كسبت؟", "options": ["٠", "٣", "٣٠"], "answer": "٠"}, {"q": "٦ كور في منطقة الـ ٣ نقاط. كام نقطة؟", "options": ["١٨", "٩", "٣٦"], "answer": "١٨"}, {"q": "كورتين في منطقة الـ ١٠ نقاط و ٣ كور في منطقة الـ ٥ نقاط. كام المجموع؟", "options": ["٣٥", "٢٥", "٥٠"], "answer": "٣٥", "hint": "٢٠ + ١٥"}], "1-5": [{"q": "□ × ٣ = ٢١. كام العدد في المربع؟", "options": ["٧", "٦", "٨"], "answer": "٧"}, {"q": "٦ × □ = ٣٦. كام العدد في المربع؟", "options": ["٦", "٥", "٧"], "answer": "٦"}, {"q": "□ × ٥ = ٤٥. كام العدد في المربع؟", "options": ["٩", "٨", "١٠"], "answer": "٩"}, {"q": "٨ × □ = ٢٤. كام العدد في المربع؟", "options": ["٣", "٤", "٢"], "answer": "٣"}, {"q": "٥ أكياس فيها ٢٠ حلوى، في كل كيس نفس العدد. ٥ × □ = ٢٠. كام حلوى في الكيس؟", "options": ["٤", "٥", "٣"], "answer": "٤"}]}};
+var au=document.getElementById('au'),cur=null;
+function $(i){return document.getElementById(i)}
+function play(btn,file,idle){
+  if(cur===btn&&!au.paused){au.pause();btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle;return}
+  if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}
+  cur=btn;btn.setAttribute('data-idle',idle);au.src='audio/'+file+'.mp3';au.play();
+  btn.className+=' playing';btn.firstChild.nodeValue='⏸ وقّف';
+  au.onended=function(){btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle};
+}
+function stopAudio(){au.pause();if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}cur=null}
+$('introBtn').onclick=function(){play(this,'00_intro','▶ اسمع إيلاف: أهلاً بيك في المدرسة')};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+(function build(){
+  var box=$('chapters');
+  DATA.chapters.forEach(function(c,i){
+    var card=el('div','card'+(i===0?' open':''));
+    var h=el('button','ch','الفصل '+ad(c.n)+': '+c.t);h.appendChild(el('small','','صفحة '+ad(c.p)+(c.lessons.length?' - '+ad(c.lessons.length)+' دروس':' - قريباً')));
+    h.onclick=function(){card.className=card.className.indexOf(' open')>-1?'card':'card open'};
+    card.appendChild(h);var ls=el('div','lessons');
+    if(c.open){var ob=el('button','mini','▶ مقدمة الفصل');ob.onclick=function(){play(ob,c.open,'▶ مقدمة الفصل')};ls.appendChild(ob)}
+    c.lessons.forEach(function(l){var b=el('button','les',l.id+'  '+l.t);b.appendChild(el('small','','افتح كتابك على صفحة '+ad(l.p)));b.onclick=function(){openLesson(l)};ls.appendChild(b)});
+    if(!c.lessons.length){ls.appendChild(el('div','les soon','الدروس جاية قريب'))}
+    if(c.wrap){var wb=el('button','mini','▶ ملخص الفصل');wb.onclick=function(){play(wb,c.wrap,'▶ ملخص الفصل')};ls.appendChild(wb)}
+    card.appendChild(ls);box.appendChild(card);
+  });
+})();
+function openLesson(l){
+  stopAudio();$('home').className='view';$('lesson').className='view on';window.scrollTo(0,0);
+  $('lt').firstChild&&($('lt').innerHTML='');$('lt').appendChild(document.createTextNode('الدرس '+l.id+': '+l.t));
+  $('lp').innerHTML='';$('lp').appendChild(document.createTextNode('على صفحة '+ad(l.p)+' في الكتاب'));
+  var lb=$('lessonBtn');lb.className='bigplay';lb.firstChild.nodeValue='▶ اسمع الشرح';lb.onclick=function(){play(lb,l.a,'▶ اسمع الشرح')};
+  var qs=DATA.quiz[l.id]||[],qb=$('quiz'),score=$('score'),right=0,done=0;qb.innerHTML='';score.style.display='none';
+  qs.forEach(function(q,qi){
+    var d=el('div','q');d.appendChild(el('h3','',ad(qi+1)+') '+q.q));var fb=el('div','fb','');var answered=false;
+    var opts=q.options.slice(),rot=qi%3;while(rot--){opts.push(opts.shift())}
+    opts.forEach(function(o){var b=el('button','opt',o);b.onclick=function(){
+      if(answered)return;
+      if(o===q.answer){answered=true;b.className='opt good';fb.appendChild(document.createTextNode('برافو! إجابة صح 🎉'));right++;done++;fin()}
+      else{b.className='opt bad';fb.innerHTML='';fb.appendChild(document.createTextNode('قربت! جرّب تاني'+(q.hint?' (تلميح: '+q.hint+')':'')))}
+    };d.appendChild(b)});
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  function fin(){if(done===qs.length){score.style.display='block';score.innerHTML='';score.appendChild(document.createTextNode('خلّصت الأسئلة! 🌟'))}}
+}
+(function(){var h=location.hash.replace('#','');DATA.chapters.forEach(function(c){c.lessons.forEach(function(l){if(l.id===h)openLesson(l)})})})();
+$('backBtn').onclick=function(){stopAudio();$('lesson').className='view';$('home').className='view on'};
+</script>
+</body>
+</html>

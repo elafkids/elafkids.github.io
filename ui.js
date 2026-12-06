@@ -363,10 +363,10 @@ const EK_SVG = {
       sitem('shorts.html', EK_SVG.shorts, 'إيلاف شورتس', page === 'shorts') +
       sitem('quiz.html', '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.1-7.7l-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.5-2.1 1.2-2.8l1.2-1.3c.4-.3.6-.8.6-1.4 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.2 1.8-4 4-4s4 1.8 4 4c0 .9-.4 1.7-.9 2.3z"/></svg>', 'أجاوب 🧠', page === 'quiz') +
       sitem('ytshorts.html', '<svg viewBox="0 0 24 24" class="yt-ico"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.7v6.6l5.6-3.3z" fill="#fff"/></svg>', 'يوتيوب شورتس', page === 'ytshorts') +
-      sitem('quran.html', '<svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 4h4v7l-2-1.5L8 11z"/></svg>', 'قرآن كريم', page === 'quran') +
       sitem('ytseries.html', EK_SVG.tv, 'مسلسلات اليوتيوب', page === 'ytseries') +
       sitem('live.html', EK_SVG.tv, 'بث مباشر', page === 'live') +
       sitem('bedtime.html', '<svg viewBox="0 0 24 24"><path d="M9 2a10 10 0 1 0 13 13A8 8 0 0 1 9 2z"/></svg>', 'وقت النوم 🌙', page === 'bed') +
+      sitem('quran.html', '<svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 4h4v7l-2-1.5L8 11z"/></svg>', 'قرآن كريم', page === 'quran') +
       sitem('games.html', '<svg viewBox="0 0 24 24"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', 'الألعاب 🎮', page === 'games') +
       sitem('index.html?view=series', '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm2-4h12v2H6zm14 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-10 9v-6l5 3z"/></svg>', 'المسلسلات 🍿', false) +
       sitem('tv/', '<svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18z"/></svg>', 'وضع التلفزيون 📺', false) +
@@ -401,7 +401,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 183;
+var EK_BUILD = 184;
 (function(){
   function hardRefresh(){
     try{

@@ -97,7 +97,7 @@
     'تعليم الإنجليزية': 'Learn English', 'رسم وتلوين': 'Drawing & Coloring',
     'علوم للأطفال': 'Science for Kids', 'عالم الحيوانات': 'Animal World',
     'حروف وأرقام': 'Letters & Numbers', 'أرقام': 'Numbers', 'مغامرات': 'Adventures',
-    'أغاني إنجليزي للأطفال': 'English Kids Songs', 'قصص إيلاف': 'Elaf Stories',
+    'أغاني إنجليزي للأطفال': 'English Kids Songs', 'قصص إيلاف': 'Elaf Stories', 'القرآن الكريم': 'Holy Quran', 'قرآن كريم': 'Holy Quran',
     'حكايات وأغاني ومغامرات إيلاف الأصلية': 'Original Elaf stories, songs and adventures',
     'وأرقام': 'and Numbers'
   };

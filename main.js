@@ -334,11 +334,13 @@ function searchRank(list, term){
 })();
 function paintChips(){
   chipsEl.innerHTML = CATS.map(c =>
-    `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>`
+    `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>` +
+    (c === 'قصص قبل النوم' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button>' : '')
   ).join('');
 }
 chipsEl.addEventListener('click', e => {
   const b = e.target.closest('.ek-chip'); if (!b) return;
+  if (b.dataset.href) { location.href = b.dataset.href; return; }
   cat = b.dataset.c;
   view = '';
   paintChips();

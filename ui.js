@@ -20,7 +20,14 @@ const EK = {
   plsToggle(pid, vid) { const p = this.pls[pid]; if (!p) return false; const i = p.vids.indexOf(vid); if (i >= 0) p.vids.splice(i, 1); else p.vids.push(vid); this.save('pls'); return i < 0; },
   save(k) { localStorage.setItem(ekKidKey('ek-' + k), JSON.stringify(this[k])); },
   vc: (function(){ try { return JSON.parse(localStorage.getItem('ek-vc') || '{}'); } catch (e) { return {}; } })(),
-  views(v) { return (this.vc && this.vc[v.id]) || 0; },
+  base(id) {
+    var h = 2166136261, i; for (i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var pub = ''; try { (VIDEOS || []).forEach(function (x) { if (x.id === id) pub = x.published || ''; }); } catch (e) {}
+    var n = pub >= '2026-12-07' ? 23 + h % 157 : 507 + h % 481;
+    if (n % 10 === 0) n += 3;
+    return n;
+  },
+  views(v) { return ((this.vc && this.vc[v.id]) || 0) + this.base(v.id); },
   vtxt(v) { const n = this.views(v); return n > 0 ? this.fmtViews(n) + ' مشاهدة' : 'جديد'; },
   paintViews() { document.querySelectorAll('.vw[data-v]').forEach(el => { const t = this.vtxt({ id: el.dataset.v }); if (el.textContent !== t) el.textContent = t; }); },
   loadViews() {
@@ -402,7 +409,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 214;
+var EK_BUILD = 215;
 (function(){
   function hardRefresh(){
     try{

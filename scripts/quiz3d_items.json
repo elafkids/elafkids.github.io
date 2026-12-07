@@ -222,7 +222,7 @@
    "Apple",
    "Banana"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "grapes",
@@ -237,7 +237,7 @@
    "Apple",
    "Strawberry"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "bus",
@@ -252,7 +252,7 @@
    "Car",
    "Train"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "boat",
@@ -267,7 +267,7 @@
    "Airplane",
    "Car"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "train",

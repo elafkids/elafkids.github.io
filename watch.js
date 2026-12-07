@@ -22,7 +22,7 @@ document.title = `${v.title} - إيلاف كيدز`;
     var ab=function(u){return new URL(u,location.href).href};
     var ldj={"@context":"https://schema.org","@type":"VideoObject","name":v.title,"description":v.desc||v.title,"thumbnailUrl":[ab(v.thumb)],"uploadDate":v.published||"2026-12-03","duration":iso,"contentUrl":ab(v.src),"inLanguage":"ar","isFamilyFriendly":true,"publisher":{"@type":"Organization","name":"إيلاف كيدز","url":"https://elafkids.com/","logo":{"@type":"ImageObject","url":"https://elafkids.com/icon-512.png"}}};
     var sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ldj);document.head.appendChild(sc);
-    var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.setAttribute("href","https://elafkids.com/watch.html?v="+encodeURIComponent(v.id));
+    var cn=document.querySelector('link[rel="canonical"]');if(!cn){cn=document.createElement("link");cn.rel="canonical";document.head.appendChild(cn);}cn.setAttribute("href","https://elafkids.com/watch.html?v="+encodeURIComponent(v.id));
   }catch(e){}
 const others = VIDEOS.filter(x => x.id !== v.id && !(v.series && x.series === v.series) && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
 const liked = !!EK.likes[id];

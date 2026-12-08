@@ -490,6 +490,7 @@ const VIDEOS = [
     title: "إيلاف في دبي",
     desc: "حدوة قبل النوم: إيلاف ومغامرة يوم كامل في مدينة دبي.",
     src: "https://videos.elafkids.com/videos/dubai.mp4",
+    srcEn: "https://videos.elafkids.com/videos/dubai-en.mp4",
     short: "https://videos.elafkids.com/videos/dubai.mp4",
     thumb: "thumbs/dubai.jpg",
     dur: "14:29",

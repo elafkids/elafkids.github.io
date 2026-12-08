@@ -287,7 +287,7 @@
   function qPref(){ var q = ''; try { q = localStorage.getItem('ek-quality') || 'auto'; } catch (e) {} return /^(720|480|360)$/.test(q) ? q : 'auto'; }
   function qLabel(q){ return q === 'auto' ? 'تلقائي' : q + 'p'; }
   var TVOK = {'elaf-words': 1,'elaf-kitten': 1,'elaf-seed': 1,'elaf-hands': 1,'elaf-glass': 1,'prophet-salih': 1,'prophet-ibrahim': 1,'prophet-lut': 1,'prophet-ismail': 1,'prophet-ishaq': 1,'prophet-yaqub': 1,'prophet-yusuf': 1,'prophet-ayyub': 1,'prophet-shuayb': 1,'prophet-musa': 1,'prophet-harun': 1,'prophet-dawud': 1,'prophet-sulayman': 1}; // 1 = site file is already TV-safe (432x768 CFR), 0 = tv file failed
-  function qSrc(v, q){ var b = String(v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b) && TVOK[b.replace(/^.*videos\//, '').replace(/\.mp4$/, '')] === undefined) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + (q === '360' ? '360' : '480') + '.mp4'); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
+  function qSrc(v, q, base){ var b = String(base || v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b) && TVOK[b.replace(/^.*videos\//, '').replace(/\.mp4$/, '')] === undefined) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + (q === '360' ? '360' : '480') + '.mp4'); return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
   function qMenuClose(){ var m = $('#tvqm'); if (m) { m.remove(); focus($('#tvq')); return true; } return false; }
   function qMenuOpen(){
     if (!P || $('#tvqm')) return; var cur = qPref();
@@ -298,7 +298,7 @@
   function qSet(q){
     try { localStorage.setItem('ek-quality', q); } catch (e) {}
     var m = $('#tvqm'); if (m) m.remove();
-    if (!P) return; var vid = P.vid, t = vid.currentTime || 0, was = !vid.paused, ns = qSrc(P.v, q);
+    if (!P) return; var vid = P.vid, t = vid.currentTime || 0, was = !vid.paused, ns = qSrc(P.v, q, P.lang === 'en' && P.v.srcEn ? P.v.srcEn : null);
     var b = $('#tvq'); if (b) b.textContent = '⚙ ' + qLabel(q);
     if (vid.getAttribute('src') !== ns) {
       var sp = $('#tvspin'); if (sp) sp.classList.add('show');
@@ -312,9 +312,10 @@
     if (EK.pBlocked && EK.pBlocked()) { document.dispatchEvent(new Event('ek-block')); }
     closePlayer(true);
     var el = $('#tvplayer'); if (!el) { el = document.createElement('div'); el.id = 'tvplayer'; document.body.appendChild(el); }
-    var ser = seriesOf(v), en = !!EN_AUDIO_IDS[v.id];
-    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(qSrc(v, qPref())) + '" poster="' + esc(v.thumb) + '">' +
-      (en ? '<track kind="subtitles" srclang="ar" label="عربي" src="subs/' + v.id + '.vtt"><track kind="subtitles" srclang="en" label="English" src="subs/' + v.id + '.en.vtt">' : '') + '</video>' +
+    var ser = seriesOf(v), enAud = !!EN_AUDIO_IDS[v.id], en = enAud || !!v.srcEn;
+    var startEn = !!v.srcEn && localStorage.getItem('ek-al') === 'en';
+    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(qSrc(v, qPref(), startEn ? v.srcEn : null)) + '" poster="' + esc(v.thumb) + '">' +
+      (enAud ? '<track kind="subtitles" srclang="ar" label="عربي" src="subs/' + v.id + '.vtt"><track kind="subtitles" srclang="en" label="English" src="subs/' + v.id + '.en.vtt">' : '') + '</video>' +
       '<div class="tv-spin" id="tvspin"></div><div class="tv-flash" id="tvflash">▶</div><div class="tv-err" id="tverr"></div>' +
       '<div class="tv-seek" id="tvseek"></div>' +
       '<div class="tv-ov" id="tvov"><div class="tt">' + esc(v.title) + '<small>' + (ser && v.ep ? esc(ser.title) + ' · ' + esc(epTxt(v)) : esc(v.cat || '')) + '</small></div>' +
@@ -327,12 +328,12 @@
       '<div class="tvf tv-btn tv-ic" data-key="pl:f10" data-act="p-fwd10">10⏩</div>' +
       '<div class="tv-time"><span id="tvt1">0:00</span> / <span id="tvt2">' + esc(v.dur) + '</span></div></div>' +
       '<div class="tv-r">' +
-      (en ? '<div class="tvf tv-btn" data-key="pl:cc" data-act="p-cc" id="tvcc">CC: مقفولة</div><div class="tvf tv-btn" data-key="pl:aud" data-act="p-aud" id="tvaud">🔊 عربي</div>' : '') +
+      (enAud ? '<div class="tvf tv-btn" data-key="pl:cc" data-act="p-cc" id="tvcc">CC: مقفولة</div>' : '') + (en ? '<div class="tvf tv-btn" data-key="pl:aud" data-act="p-aud" id="tvaud">' + (startEn ? '🔊 English (AI)' : '🔊 عربي') + '</div>' : '') +
       '<div class="tvf tv-btn" data-key="pl:q" data-act="p-q" id="tvq">⚙ ' + esc(qLabel(qPref())) + '</div>' +
       '<div class="tvf tv-btn" data-key="pl:exit" data-act="p-exit">✕ خروج</div></div></div></div></div>' +
       '<div class="tv-next" id="tvnext"></div>';
     el.classList.add('show'); document.documentElement.classList.add('tv-playing');
-    var vid = $('#tvvid'); P = { v: v, vid: vid, aud: null, lang: 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
+    var vid = $('#tvvid'); P = { v: v, vid: vid, aud: null, lang: startEn ? 'en' : 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
     EK.hist[v.id] = Date.now(); EK.save('hist');
     vid.addEventListener('loadedmetadata', function(){
       var p = EK.pos[v.id]; if (p && p > 3 && p < vid.duration - 8) { try { vid.currentTime = p; } catch (e) {} }
@@ -355,7 +356,7 @@
     // If the file will not play, retry with the lighter versions before giving up.
     vid.addEventListener('error', function(){
       if (!P || P.vid !== vid) return;
-      var base = v.src.replace(/\.mp4.*$/, ''), alt = [base + '-480.mp4', base + '-360.mp4'][tried++]; if (/\/videos\/tv\//.test(vid.currentSrc || vid.src)) { TVOK[v.src.replace(/^.*videos\//, '').replace(/\.mp4.*$/, '')] = 0; alt = v.src; base = ''; }
+      var lsrc = (P.lang === 'en' && v.srcEn) ? v.srcEn : v.src, base = lsrc.replace(/\.mp4.*$/, ''), alt = [base + '-480.mp4', base + '-360.mp4'][tried++]; if (/\/videos\/tv\//.test(vid.currentSrc || vid.src)) { TVOK[lsrc.replace(/^.*videos\//, '').replace(/\.mp4.*$/, '')] = 0; alt = lsrc; base = ''; }
       if (alt && !/-(480|360)$/.test(base)) { sp(true); var t0 = vid.currentTime || 0; vid.src = alt; vid.load(); vid.addEventListener('loadedmetadata', function f(){ vid.removeEventListener('loadedmetadata', f); try { vid.currentTime = t0; } catch (e) {} var q = vid.play(); if (q && q.catch) q.catch(function(){}); }); return; }
       sp(false); if (errEl) { errEl.textContent = 'الفيديو مش راضي يشتغل 😔 (' + ((vid.error && vid.error.code) || '?') + ') اضغط OK تجرب تاني'; errEl.classList.add('show'); }
       showOv(true);
@@ -401,11 +402,21 @@
   function cycleCC(){ if (P) setCC(P.cc === 'off' ? 'ar' : P.cc === 'ar' ? 'en' : 'off'); }
   function cycleAud(){
     if (!P) return; P.lang = P.lang === 'ar' ? 'en' : 'ar';
+    if (P.v.srcEn) {
+      try { localStorage.setItem('ek-al', P.lang); } catch (e) {}
+      var vid = P.vid, ratio = vid.duration ? vid.currentTime / vid.duration : 0, was = !vid.paused;
+      var sp = $('#tvspin'); if (sp) sp.classList.add('show');
+      vid.src = qSrc(P.v, qPref(), P.lang === 'en' ? P.v.srcEn : null); vid.load();
+      vid.addEventListener('loadedmetadata', function f(){ vid.removeEventListener('loadedmetadata', f); try { vid.currentTime = ratio * (vid.duration || 0); } catch (e) {} if (was) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } });
+      var b = $('#tvaud'); if (b) b.textContent = P.lang === 'en' ? '🔊 English (AI)' : '🔊 عربي';
+      return;
+    }
     if (P.lang === 'en' && !P.aud) { P.aud = new Audio('audio/' + P.v.id + '.en.m4a?v=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1)); P.aud.preload = 'auto'; }
     var b = $('#tvaud'); if (b) b.textContent = P.lang === 'en' ? '🔊 English (AI)' : '🔊 عربي';
     audSync(true);
   }
   function audSync(force){
+    if (P && P.v.srcEn) { P.vid.muted = false; return; }
     if (!P || !P.aud) { if (P) P.vid.muted = false; return; }
     var on = P.lang === 'en', a = P.aud, vid = P.vid;
     P.vid.muted = on; if (!on) { a.pause(); return; }

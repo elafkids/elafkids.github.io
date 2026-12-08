@@ -536,7 +536,9 @@ var EKCC = (function(){
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
   var QH = [720, 480, 360];
   var hasQ = /^(https:\/\/videos.elafkids.com\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
-  function srcFor(h){ return h === 720 ? v.src + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : v.src.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
+  var langBase = v.src;
+  if (v.srcEn && localStorage.getItem('ek-al') === 'en') langBase = v.srcEn;
+  function srcFor(h){ return h === 720 ? langBase + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : langBase.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink;
     if (c.saveData) return 360;
@@ -559,8 +561,9 @@ var EKCC = (function(){
   if (hasQ) { var h0 = wantH(); setH(h0, false); }
   // ---- English audio (AI voice) synced to the video ----
   var EN_AUDIO = EN_AUDIO_IDS, aud = null, aLang = localStorage.getItem('ek-al') || 'ar';
-  function hasA(){ return !!EN_AUDIO[v.id]; }
+  function hasA(){ return !!EN_AUDIO[v.id] || !!v.srcEn; }
   function aSync(force){
+    if (v.srcEn) { vid.muted = false; return; }
     if (!aud) return;
     var on = aLang === 'en';
     vid.muted = on ? true : false;
@@ -570,13 +573,29 @@ var EKCC = (function(){
     if (vid.paused || vid.seeking) aud.pause(); else { var p = aud.play(); if (p && p.catch) p.catch(function(){}); }
   }
   function aInit(){
-    if (!hasA() || aud) return;
+    if (v.srcEn || !hasA() || aud) return;
     aud = new Audio('audio/' + v.id + '.en.m4a?v=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1)); aud.preload = 'auto';
     ['play', 'pause', 'seeking', 'seeked', 'ratechange', 'waiting', 'playing'].forEach(function(ev){ vid.addEventListener(ev, function(){ aSync(ev === 'seeked' || ev === 'seeking'); }); });
     vid.addEventListener('timeupdate', function(){ aSync(false); });
     aSync(true);
   }
-  function setAudio(l){ aLang = l; localStorage.setItem('ek-al', l); if (l === 'en') aInit(); aSync(true); }
+  function setAudio(l){
+    aLang = l; localStorage.setItem('ek-al', l);
+    if (v.srcEn) {
+      var ratio = vid.duration ? vid.currentTime / vid.duration : 0, was = !vid.paused, rate = vid.playbackRate;
+      langBase = (l === 'en') ? v.srcEn : v.src;
+      vid.muted = false;
+      vid.src = srcFor(curH || wantH());
+      vid.addEventListener('loadedmetadata', function f(){
+        vid.removeEventListener('loadedmetadata', f);
+        try { vid.currentTime = ratio * (vid.duration || 0); } catch (e) {}
+        vid.playbackRate = rate;
+        if (was) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+      });
+      return;
+    }
+    if (l === 'en') aInit(); aSync(true);
+  }
   if (hasA() && aLang === 'en') aInit();
   function qualityLabel(){ return hasQ ? curH + 'p' : (function(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; })(); }
   function qVal(){ return qPref === 'auto' ? 'تلقائي (' + qualityLabel() + ')' : qualityLabel(); }

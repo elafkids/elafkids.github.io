@@ -540,10 +540,12 @@ var EKCC = (function(){
   if (v.srcEn && localStorage.getItem('ek-al') === 'en') langBase = v.srcEn;
   function srcFor(h){ return h === 720 ? langBase + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : langBase.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
-    var c = navigator.connection || {}, d = c.downlink;
+    var c = navigator.connection || {}, d = c.downlink, et = c.effectiveType;
     if (c.saveData) return 360;
+    if (et === 'slow-2g' || et === '2g') return 360;
+    if (et === '3g') return 480;
     if (!d) return 720;
-    return d >= 1.5 ? 720 : d >= 0.7 ? 480 : 360;
+    return d >= 1.2 ? 720 : d >= 0.6 ? 480 : 360;
   }
   var qPref = localStorage.getItem('ek-q') || 'auto', curH = 0;
   function wantH(){ return qPref === 'auto' ? autoH() : Math.min(+qPref || 720, 720); }

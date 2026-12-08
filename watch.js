@@ -535,7 +535,7 @@ var EKCC = (function(){
   }
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
   var QH = [720, 480, 360];
-  var hasQ = /^videos\/[^\/]+\.mp4$/.test(v.src || '');
+  var hasQ = /^(https:\/\/videos.elafkids.com\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
   function srcFor(h){ return h === 720 ? v.src + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : v.src.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink;

@@ -206,6 +206,7 @@
     var old = $('.tvf.on'); if (old) old.classList.remove('on');
     el.classList.add('on');
     var k = el.getAttribute('data-key'); if (k && !playerOpen()) lastKey[cur.s + (cur.a.id || '')] = k;
+    if (!playerOpen() && el.getAttribute('data-act') === 'play') warm(el);
     try {
       var main = $('#tvmain');
       if (main && !playerOpen()) {
@@ -216,6 +217,16 @@
         main.scrollTop = (el.closest('.tv-top') || el.closest('.tv-ban')) ? 0 : Math.max(0, target);
       }
     } catch (e) {}
+  }
+  var warmT = 0, warmId = '';
+  function warm(el){
+    var id = el && el.getAttribute('data-id'); if (!id || id === warmId) return;
+    clearTimeout(warmT);
+    warmT = setTimeout(function(){
+      var v = VIDEOS.find(function(x){ return x.id === id; }); if (!v) return;
+      warmId = id;
+      try { fetch(qSrc(v, qPref()), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(function(r){ return r.arrayBuffer(); }).catch(function(){}); } catch (e) {}
+    }, 120);
   }
   function vis(el){ return el.offsetParent !== null || el.getClientRects().length; }
   function move(dir){

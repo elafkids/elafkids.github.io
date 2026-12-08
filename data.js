@@ -486,6 +486,20 @@ const VIDEOS = [
     published: "2026-12-05"
   },
   {
+    id: "dubai",
+    title: "إيلاف في دبي",
+    desc: "حدوة قبل النوم: إيلاف ومغامرة يوم كامل في مدينة دبي.",
+    src: "https://videos.elafkids.com/videos/dubai.mp4",
+    short: "https://videos.elafkids.com/videos/dubai.mp4",
+    thumb: "thumbs/dubai.jpg",
+    dur: "14:29",
+    cat: "قصص قبل النوم",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-09"
+  },
+  {
     id: "sleep-star",
     title: "النجمة الصغيرة اللي خافت من الضلمة",
     desc: "حدوتة قبل النوم عن نجمة صغيرة بتتغلب على خوفها من الضلمة.",

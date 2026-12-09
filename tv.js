@@ -523,6 +523,7 @@
         if (k === 32) { togglePlay(); e.preventDefault(); return; }
       }
     }
+    if (k === 405 || k === 121) { location.href = '/tvtest.html'; e.preventDefault(); return; } // yellow key: diagnostics
     if (d) { move(d); e.preventDefault(); return; }
     if (k === 13 || k === 32) { var el = $('.tvf.on'); if (el) { act(el); e.preventDefault(); } }
   });

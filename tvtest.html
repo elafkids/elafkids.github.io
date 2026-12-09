@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TV test</title>
 <style>body{background:#111;color:#fff;font:20px sans-serif;margin:20px}button{font-size:24px;padding:12px 18px;margin:6px;background:#333;color:#fff;border:3px solid #666;border-radius:10px}button:focus{border-color:#f90;background:#554}video{background:#000;width:480px;height:270px;display:block;margin:10px 0}#d{font:18px monospace;direction:ltr;text-align:left;white-space:pre;color:#8f8}</style></head><body>
-<div>اختار فيديو وشوف هل بيشتغل (اضغط OK)</div>
+<div style="color:#fc0">زرار Back في الريموت يرجّعك لإيلاف كيدز</div><div>اختار فيديو وشوف هل بيشتغل (اضغط OK)</div>
 <div id="b"></div><video id="v" playsinline controls></video><div id="d"></div>
 <script>
 var T=[['1 current 360 (High L4.0) videos host','https://videos.elafkids.com/videos/tv/song-fruits-360.mp4'],
@@ -8,6 +8,7 @@ var T=[['1 current 360 (High L4.0) videos host','https://videos.elafkids.com/vid
 ['3 baseline L3.0 landscape 640x360','tvtest/base-l.mp4'],
 ['4 main L3.1 landscape 640x360','tvtest/main-l.mp4'],
 ['5 current 360 same host as page','tvtest/cur360.mp4']];
+document.addEventListener('keydown',function(e){if(e.keyCode===461||e.keyCode===27||e.keyCode===8||e.keyCode===10009){location.href='/tv/'}});
 var v=document.getElementById('v'),d=document.getElementById('d'),t0=0,cur='',ev=[],first=0;
 T.forEach(function(x,i){var b=document.createElement('button');b.textContent=x[0];b.onclick=function(){go(x)};document.getElementById('b').appendChild(b);if(!i)b.focus()});
 ['loadstart','loadedmetadata','loadeddata','canplay','playing','waiting','stalled','error','suspend','abort'].forEach(function(n){v.addEventListener(n,function(){ev.push(n+'@'+((Date.now()-t0)/1000).toFixed(1))})});

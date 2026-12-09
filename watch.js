@@ -554,6 +554,8 @@ var EKCC = (function(){
   var QH = [720, 480, 360];
   var hasQ = /^(https:\/\/videos2?.elafkids.com\/|https:\/\/elafkids.com\/elafkids-videos3\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
   var langBase = v.src;
+  var topP = /^https:\/\/(videos2\.elafkids\.com|elafkids\.com\/elafkids-videos3)\//.test(v.src || '') ? 1080 : 720; // real height of the base file
+  function hl(h){ return (h === 720 ? topP : h) + 'p'; }
   if (v.srcEn && localStorage.getItem('ek-al') === 'en') langBase = v.srcEn;
   function srcFor(h){ return h === 720 ? langBase + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : langBase.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
   function autoH(){
@@ -616,7 +618,7 @@ var EKCC = (function(){
     if (l === 'en') aInit(); aSync(true);
   }
   if (hasA() && aLang === 'en') aInit();
-  function qualityLabel(){ return hasQ ? curH + 'p' : (function(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; })(); }
+  function qualityLabel(){ return hasQ ? hl(curH) : (function(){ var h = Math.min(vid.videoWidth || 0, vid.videoHeight || 0); return h ? h + 'p' : ''; })(); }
   function qVal(){ return qPref === 'auto' ? 'تلقائي (' + qualityLabel() + ')' : qualityLabel(); }
   function openMain(){
     var sp = vid.playbackRate === 1 ? 'عادي' : vid.playbackRate + 'x';
@@ -632,7 +634,7 @@ var EKCC = (function(){
       if (r.k === 'a') sheet('لغة الصوت', [{ t: 'عربي (الأصلي)', on: aLang !== 'en', v: 'ar' }, { t: 'English (صوت ذكاء اصطناعي)', on: aLang === 'en', v: 'en' }], function(x){ setAudio(x.v); }, openMain);
       else if (r.k === 'q') {
         if (!hasQ) { var qq = qualityLabel(); sheet('الجودة', [{ t: 'تلقائي' + (qq ? ' (' + qq + ')' : ''), on: true }], function(){}, openMain); var n = document.querySelector('#plsheet2 .ek-sheet'); if (n) n.insertAdjacentHTML('beforeend', '<div class="plnote">الفيديو ده متاح بجودة واحدة بس' + (qq ? ' (' + qq + ')' : '') + '</div>'); }
-        else sheet('الجودة', [{ t: 'تلقائي (' + autoH() + 'p)', on: qPref === 'auto', v: 'auto' }].concat(QH.map(function(h){ return { t: h + 'p', on: qPref !== 'auto' && curH === h, v: '' + h }; })), function(x){ qPref = x.v; localStorage.setItem('ek-q', qPref); setH(wantH(), true); }, openMain);
+        else sheet('الجودة', [{ t: 'تلقائي (' + hl(autoH()) + ')', on: qPref === 'auto', v: 'auto' }].concat(QH.map(function(h){ return { t: hl(h), on: qPref !== 'auto' && curH === h, v: '' + h }; })), function(x){ qPref = x.v; localStorage.setItem('ek-q', qPref); setH(wantH(), true); }, openMain);
       }
       else if (r.k === 's') sheet('سرعة التشغيل', [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(function(s){ return { t: s === 1 ? 'عادي' : s + 'x', s: s, on: vid.playbackRate === s }; }), function(x){ vid.playbackRate = x.s; var l = document.getElementById('speedlb'); if (l) l.textContent = 'السرعة ' + x.s + 'x'; }, openMain);
       else if (r.k === 'c') sheet('الترجمة', [{ t: 'مقفولة', on: !ccOn(), v: 'off' }, { t: 'عربي', on: !!EKCC && EKCC.cur() === 'ar', v: 'ar' }, { t: 'English', on: !!EKCC && EKCC.cur() === 'en', v: 'en' }], function(x){ if (EKCC) EKCC.set(x.v); paintCC(); }, openMain);

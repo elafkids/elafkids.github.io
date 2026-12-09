@@ -225,7 +225,7 @@
     warmT = setTimeout(function(){
       var v = VIDEOS.find(function(x){ return x.id === id; }); if (!v) return;
       warmId = id;
-      try { fetch(qSrc(v, qPref()), { headers: { Range: 'bytes=0-0' }, cache: 'no-store' }).then(function(r){ return r.arrayBuffer(); }).catch(function(){}); } catch (e) {}
+      /* warm fetch removed: it competed with the real playback request on the TV */
     }, 120);
   }
   function vis(el){ return el.offsetParent !== null || el.getClientRects().length; }
@@ -369,6 +369,12 @@
     vid.addEventListener('ratechange', function(){ audSync(); });
     var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){ showOv(true); });
     // Startup watchdog: if nothing plays after 7 s, reload the file once (fresh connection).
+    if (localStorage.getItem('ek-tvdbg') === '1') {
+      var dg = document.createElement('pre'); dg.style.cssText = 'position:absolute;left:10px;bottom:10px;z-index:99;color:#8f8;font:18px monospace;background:rgba(0,0,0,.6);margin:0;direction:ltr;text-align:left'; $('#tvplayer').appendChild(dg);
+      var dev = [], dt0 = Date.now();
+      ['loadstart','loadedmetadata','loadeddata','canplay','playing','waiting','stalled','error','suspend','pause','play'].forEach(function(n){ vid.addEventListener(n, function(){ dev.push(n + '@' + ((Date.now() - dt0) / 1000).toFixed(1)); }); });
+      var dti = setInterval(function(){ if (!P || P.vid !== vid) { clearInterval(dti); return; } var bf = ''; try { if (vid.buffered.length) bf = vid.buffered.end(0).toFixed(1); } catch (e) {} dg.textContent = 'build ' + (window.EK_BUILD || '?') + '  src ' + (vid.currentSrc || '').replace(/^.*videos\//, '') + '\nelapsed ' + ((Date.now() - dt0) / 1000).toFixed(1) + 's  ready ' + vid.readyState + '  net ' + vid.networkState + '  err ' + (vid.error ? vid.error.code : 'none') + '  t ' + vid.currentTime.toFixed(1) + '  buf ' + bf + '  paused ' + vid.paused + '\n' + dev.join(' '); }, 500);
+    }
     var wdT = setTimeout(function(){ if (!P || P.vid !== vid || vid.currentTime > 0.1 || vid.paused === false && vid.readyState > 2) return; var s0 = (vid.getAttribute('src') || '').replace(/[?&]r=\d+/, ''); sp(true); vid.src = s0 + (s0.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now(); vid.load(); var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function(){}); }, 7000);
     vid.addEventListener('playing', function(){ clearTimeout(wdT); });
     P.saveT = setInterval(saveNow, 30000);

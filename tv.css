@@ -183,7 +183,7 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 
 /* webOS draws video on a plane BEHIND the page: nothing opaque may cover it while playing */
 html.tv-os.tv-playing,html.tv-os.tv-playing body{background:#000 !important}
-html.tv-os.tv-playing #tv,html.tv-os.tv-playing #tvtoast{visibility:hidden}
+html.tv-os.tv-playing #tv,html.tv-os.tv-playing #tvtoast{display:none !important}
 html.tv-os.tv-playing #tvplayer{background:#000}
 html.tv-os.tv-playing #tvplayer video{background:#000}
 

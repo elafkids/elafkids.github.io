@@ -1,3 +1,12 @@
+(function(){ try {
+  window.__ekLog = []; var t0 = Date.now(); function L(x){ window.__ekLog.push(((Date.now() - t0) / 1000).toFixed(1) + ' ' + x); if (window.__ekLog.length > 14) window.__ekLog.shift(); }
+  var op = HTMLMediaElement.prototype.pause;
+  HTMLMediaElement.prototype.pause = function(){ var st = ''; try { st = (new Error().stack || '').split('\n').slice(2, 4).map(function(l){ return l.replace(/^.*?at /, '').replace(/https?:\/\/[^\/]+\//, '').trim(); }).join(' < '); } catch (e) {} L('PAUSE() by ' + (this.id || this.tagName) + ' ' + st); return op.apply(this, arguments); };
+  document.addEventListener('keydown', function(e){ L('key ' + e.keyCode); }, true);
+  document.addEventListener('click', function(e){ L('click ' + ((e.target && (e.target.id || e.target.className)) || '')); }, true);
+  document.addEventListener('visibilitychange', function(){ L('vis ' + document.visibilityState); });
+  window.addEventListener('blur', function(){ L('blur'); }); window.addEventListener('focus', function(){ L('focus'); });
+} catch (e) {} })();
 // Elaf Kids TV mode: remote-first interface (arrow keys + OK + Back), series/seasons, QR sign-in
 (function(){
   var SUPA_H = { apikey: SUPA_KEY, 'Content-Type': 'application/json' };
@@ -353,7 +362,14 @@
     sp(true);
     vid.addEventListener('waiting', function(){ sp(true); });
     vid.addEventListener('stalled', function(){ if (!vid.paused) sp(true); });
-    vid.addEventListener('pause', function(){ sp(false); });
+    vid.addEventListener('pause', function(){
+      sp(false);
+      // Not caused by the user (OK press): resume, up to 3 times in the first 8 s.
+      if (P && P.vid === vid && !vid.ended && Date.now() - P.openT < 8000 && Date.now() - (P.userT || 0) > 1500 && (P.autoRes = (P.autoRes || 0) + 1) <= 3) {
+        try { window.__ekLog.push('AUTO-RESUME ' + P.autoRes); } catch (e) {}
+        setTimeout(function(){ if (P && P.vid === vid && vid.paused) { var rp = vid.play(); if (rp && rp.catch) rp.catch(function(){}); } }, 150);
+      }
+    });
     ['playing', 'canplay', 'seeked'].forEach(function(n){ vid.addEventListener(n, function(){ sp(false); if (errEl) errEl.classList.remove('show'); }); });
     vid.addEventListener('progress', function(){ try { var bf = $('#tvbuf'); if (bf && vid.duration && vid.buffered.length) bf.style.width = (vid.buffered.end(vid.buffered.length - 1) / vid.duration * 100) + '%'; } catch (e) {} });
     vid.addEventListener('play', function(){ if (flash) { flash.textContent = '▶'; flash.classList.add('show'); clearTimeout(P && P.flT); if (P) P.flT = setTimeout(function(){ flash.classList.remove('show'); }, 500); } });
@@ -374,7 +390,7 @@
       var dg = document.createElement('pre'); dg.style.cssText = 'position:fixed;left:5%;right:5%;top:30px;z-index:99999;color:#8f8;font:bold 30px monospace;background:rgba(0,0,0,.85);padding:10px;margin:0;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(dg); dg.id = 'tvdbgl';
       var dev = [], dt0 = Date.now();
       ['loadstart','loadedmetadata','loadeddata','canplay','playing','waiting','stalled','error','suspend','pause','play'].forEach(function(n){ vid.addEventListener(n, function(){ dev.push(n + '@' + ((Date.now() - dt0) / 1000).toFixed(1)); }); });
-      var dti = setInterval(function(){ if (!P || P.vid !== vid) { clearInterval(dti); dg.remove(); return; } var bf = ''; try { if (vid.buffered.length) bf = vid.buffered.end(0).toFixed(1); } catch (e) {} dg.textContent = 'build ' + (window.EK_BUILD || '?') + '  src ' + (vid.currentSrc || '').replace(/^.*videos\//, '') + '\nelapsed ' + ((Date.now() - dt0) / 1000).toFixed(1) + 's  ready ' + vid.readyState + '  net ' + vid.networkState + '  err ' + (vid.error ? vid.error.code : 'none') + '  t ' + vid.currentTime.toFixed(1) + '  buf ' + bf + '  paused ' + vid.paused + '\n' + dev.join(' '); }, 500);
+      var dti = setInterval(function(){ if (!P || P.vid !== vid) { clearInterval(dti); dg.remove(); return; } var bf = ''; try { if (vid.buffered.length) bf = vid.buffered.end(0).toFixed(1); } catch (e) {} dg.textContent = 'build ' + (window.EK_BUILD || '?') + '  src ' + (vid.currentSrc || '').replace(/^.*videos\//, '') + '\nelapsed ' + ((Date.now() - dt0) / 1000).toFixed(1) + 's  ready ' + vid.readyState + '  net ' + vid.networkState + '  err ' + (vid.error ? vid.error.code : 'none') + '  t ' + vid.currentTime.toFixed(1) + '  buf ' + bf + '  paused ' + vid.paused + '\n' + dev.join(' ') + '\n' + (window.__ekLog || []).join(' | ') + ' | vis ' + document.visibilityState; }, 500);
     }
     var wdT = setTimeout(function(){ if (!P || P.vid !== vid || vid.currentTime > 0.1 || vid.paused === false && vid.readyState > 2) return; var s0 = (vid.getAttribute('src') || '').replace(/[?&]r=\d+/, ''); sp(true); vid.src = s0 + (s0.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now(); vid.load(); var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function(){}); }, 7000);
     vid.addEventListener('playing', function(){ clearTimeout(wdT); });
@@ -397,7 +413,7 @@
     if (P && !keep) P.hideT = setTimeout(function(){ if (P && !P.vid.paused) ov.classList.remove('show'); }, 5000);
   }
   function ovShown(){ var ov = $('#tvov'); return ov && ov.classList.contains('show'); }
-  function togglePlay(){ if (!P) return; if (Date.now() - P.openT < 3500 && !P.vid.paused) return; /* ignore the impatient / duplicate OK press right after start */ if (P.vid.error) { var u = P.vid.currentSrc || P.v.src; P.vid.src = P.v.src; P.vid.load(); } if (P.vid.paused) { var p = P.vid.play(); if (p && p.catch) p.catch(function(){}); } else P.vid.pause(); }
+  function togglePlay(){ if (!P) return; P.userT = Date.now(); if (Date.now() - P.openT < 3500 && !P.vid.paused) return; /* ignore the impatient / duplicate OK press right after start */ if (P.vid.error) { var u = P.vid.currentSrc || P.v.src; P.vid.src = P.v.src; P.vid.load(); } if (P.vid.paused) { var p = P.vid.play(); if (p && p.catch) p.catch(function(){}); } else P.vid.pause(); }
   function seekBy(s){
     if (!P) return; var vid = P.vid; try { vid.currentTime = Math.max(0, Math.min((vid.duration || 1e9) - 1, vid.currentTime + s)); } catch (e) {}
     var sk = $('#tvseek'); if (sk) { sk.textContent = (s > 0 ? '+' : '') + s + ' ث  ' + fmt(vid.currentTime); sk.classList.add('show'); clearTimeout(P.skT); P.skT = setTimeout(function(){ sk.classList.remove('show'); }, 900); }

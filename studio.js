@@ -36,7 +36,7 @@ function paint() {
         o.value = c; o.textContent = (CAT_ICONS[c] || '') + ' ' + c;
         $('fCat').appendChild(o);
       });
-      $('fCat').value = 'قصص إيلاف';
+      $('fCat').value = 'حواديت إيلاف';
     }
     loadList();
   }
@@ -209,7 +209,7 @@ async function loadList() {
     editId = r.id;
     $('fTitle').value = r.title || '';
     $('fDesc').value = r.descr || '';
-    $('fCat').value = r.cat || 'قصص إيلاف';
+    $('fCat').value = r.cat || 'حواديت إيلاف';
     $('fAge').value = r.age || '3-8';
     $('fBadge').value = r.badge || '';
     $('fPub').textContent = 'احفظ التعديل 💾';

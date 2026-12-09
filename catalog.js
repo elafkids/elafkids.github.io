@@ -10,7 +10,7 @@
       rows.forEach(r => {
         if (VIDEOS.find(v => v.id === r.id)) return;
         VIDEOS.push({
-          id: r.id, title: r.title, desc: r.descr || '', cat: r.cat || 'قصص إيلاف',
+          id: r.id, title: r.title, desc: r.descr || '', cat: r.cat || 'حواديت إيلاف',
           dur: r.dur || '', src: r.src, short: r.short_src || r.src,
           thumb: r.thumb || '', badge: r.badge || '',
           published: r.published || '', age: r.age || '3-8', views: r.views || 0

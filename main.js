@@ -333,9 +333,11 @@ function searchRank(list, term){
   q.addEventListener('keydown', e => { if (e.key === 'Enter') box.hidden = true; if (e.key === 'Escape') box.hidden = true; });
 })();
 function paintChips(){
-  chipsEl.innerHTML = CATS.map(c =>
-    `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>` +
-    (c === 'قصص قبل النوم' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button><button class="ek-chip" data-href="tour.html">🕋 لف جوه الحرم المكي</button>' : '')
+  const chip = c => `<button class="ek-chip${!view && c === cat ? ' on' : ''}" data-c="${c}">${CAT_ICONS[c] ? CAT_ICONS[c] + ' ' : ''}${c}</button>`;
+  const PR = 'قصص الأنبياء';
+  chipsEl.innerHTML = CATS.filter(c => c !== PR).map(c =>
+    chip(c) +
+    (c === 'حواديت إيلاف' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button>' + chip(PR) + '<button class="ek-chip" data-href="tour.html">🕋 لف جوه الحرم المكي</button>' : '')
   ).join('');
 }
 chipsEl.addEventListener('click', e => {

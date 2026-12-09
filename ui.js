@@ -188,7 +188,7 @@ let ekWelcomeAt = 0;
 const EK_SHARE = {
   open(vid, title) {
     const old = document.getElementById('ekshare'); if (old) old.remove();
-    const url = location.origin + '/watch.html?v=' + encodeURIComponent(vid);
+    const url = location.origin + '/v/' + encodeURIComponent(vid) + '/'; // static share page with Open Graph video tags (Facebook does not run JS)
     const text = 'إيلاف كيدز: ' + (title || '');
     const u = encodeURIComponent(url), t = encodeURIComponent(text), ut = encodeURIComponent(text + ' ' + url);
     const apps = [
@@ -410,7 +410,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 225;
+var EK_BUILD = 226;
 (function(){
   function hardRefresh(){
     try{

@@ -347,6 +347,11 @@
     el.classList.add('show'); document.documentElement.classList.add('tv-playing');
     var vid = $('#tvvid'); P = { openT: Date.now(), v: v, vid: vid, aud: null, lang: startEn ? 'en' : 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
     EK.hist[v.id] = Date.now(); EK.save('hist');
+    function fitVid(){ try {
+      var W = window.innerWidth || 1920, H = window.innerHeight || 1080, vw = vid.videoWidth || 360, vh = vid.videoHeight || 640, k = Math.min(W / vw, H / vh), w = Math.round(vw * k), h = Math.round(vh * k);
+      var st = vid.style; st.position = 'absolute'; st.right = 'auto'; st.bottom = 'auto'; st.left = Math.round((W - w) / 2) + 'px'; st.top = Math.round((H - h) / 2) + 'px'; st.width = w + 'px'; st.height = h + 'px'; st.objectFit = 'fill';
+    } catch (e) {} }
+    fitVid(); vid.addEventListener('loadedmetadata', fitVid); vid.addEventListener('resize', fitVid); window.addEventListener('resize', fitVid);
     vid.addEventListener('loadedmetadata', function(){
       /* TV: always start from 0 (no stale resume seek) */
       var t2 = $('#tvt2'); if (t2 && vid.duration) t2.textContent = fmt(vid.duration);
@@ -386,8 +391,8 @@
     vid.addEventListener('ratechange', function(){ audSync(); });
     var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){ showOv(true); });
     // Startup watchdog: if nothing plays after 7 s, reload the file once (fresh connection).
-    if (localStorage.getItem('ek-tvdbg') !== '0') {
-      var dg = document.createElement('pre'); dg.style.cssText = 'position:fixed;left:5%;right:5%;top:30px;z-index:99999;color:#8f8;font:bold 30px monospace;background:rgba(0,0,0,.85);padding:10px;margin:0;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(dg); dg.id = 'tvdbgl';
+    if (true) {
+      var dg = document.createElement('pre'); dg.style.cssText = 'position:fixed;left:5%;right:5%;top:30px;z-index:99999;color:#8f8;font:bold 30px monospace;background:rgba(0,0,0,.85);padding:10px;margin:0;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(dg); dg.id = 'tvdbgl'; dg.style.display = localStorage.getItem('ek-tvdbg') === '1' ? 'block' : 'none';
       var dev = [], dt0 = Date.now();
       ['loadstart','loadedmetadata','loadeddata','canplay','playing','waiting','stalled','error','suspend','pause','play'].forEach(function(n){ vid.addEventListener(n, function(){ dev.push(n + '@' + ((Date.now() - dt0) / 1000).toFixed(1)); }); });
       var dti = setInterval(function(){ if (!P || P.vid !== vid) { clearInterval(dti); dg.remove(); return; } var bf = ''; try { if (vid.buffered.length) bf = vid.buffered.end(0).toFixed(1); } catch (e) {} dg.textContent = 'build ' + (window.EK_BUILD || '?') + '  src ' + (vid.currentSrc || '').replace(/^.*videos\//, '') + '\nelapsed ' + ((Date.now() - dt0) / 1000).toFixed(1) + 's  ready ' + vid.readyState + '  net ' + vid.networkState + '  err ' + (vid.error ? vid.error.code : 'none') + '  t ' + vid.currentTime.toFixed(1) + '  buf ' + bf + '  paused ' + vid.paused + '\n' + dev.join(' ') + '\n' + (window.__ekLog || []).join(' | ') + ' | vis ' + document.visibilityState; }, 500);
@@ -546,6 +551,7 @@
         if (k === 32) { togglePlay(); e.preventDefault(); return; }
       }
     }
+    if ((k === 405 || k === 121) && P) { var on2 = localStorage.getItem('ek-tvdbg') !== '1'; try { localStorage.setItem('ek-tvdbg', on2 ? '1' : '0'); } catch (e2) {} var dgl = document.getElementById('tvdbgl'); if (dgl) dgl.style.display = on2 ? 'block' : 'none'; e.preventDefault(); return; }
     if (k === 405 || k === 121) { location.href = '/tvtest.html'; e.preventDefault(); return; } // yellow key: diagnostics
     if (d) { move(d); e.preventDefault(); return; }
     if (k === 13 || k === 32) { var el = $('.tvf.on'); if (el) { act(el); e.preventDefault(); } }

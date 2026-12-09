@@ -182,10 +182,10 @@ body.tv-night #tv .tv-btn.pri,body.tv-night .tv-tab.on{filter:saturate(.7)}
 .tvx-b .tv-btn{font-size:2rem;padding:.8rem 2.4rem}
 
 /* webOS draws video on a plane BEHIND the page: nothing opaque may cover it while playing */
-html.tv-os.tv-playing,html.tv-os.tv-playing body{background:transparent !important}
+html.tv-os.tv-playing,html.tv-os.tv-playing body{background:#000 !important}
 html.tv-os.tv-playing #tv,html.tv-os.tv-playing #tvtoast{visibility:hidden}
-html.tv-os.tv-playing #tvplayer{background:transparent}
-html.tv-os.tv-playing #tvplayer video{background:transparent}
+html.tv-os.tv-playing #tvplayer{background:#000}
+html.tv-os.tv-playing #tvplayer video{background:#000}
 
 #tvqm{position:absolute;right:3rem;bottom:9.5rem;z-index:5;background:rgba(20,20,30,.95);border-radius:1.2rem;padding:1.2rem 1.4rem;min-width:18rem;border:.15rem solid rgba(255,255,255,.2);direction:rtl}
 #tvqm .tvq-h{font-size:1.5rem;font-weight:800;opacity:.8;margin-bottom:.8rem;text-align:center}

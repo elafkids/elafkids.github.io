@@ -316,7 +316,7 @@
     var el = $('#tvplayer'); if (!el) { el = document.createElement('div'); el.id = 'tvplayer'; document.body.appendChild(el); }
     var ser = seriesOf(v), enAud = !!EN_AUDIO_IDS[v.id], en = enAud || !!v.srcEn;
     var startEn = !!v.srcEn && localStorage.getItem('ek-al') === 'en';
-    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(qSrc(v, qPref(), startEn ? v.srcEn : null)) + '" poster="' + esc(v.thumb) + '">' +
+    el.innerHTML = '<video id="tvvid" playsinline preload="auto" src="' + esc(qSrc(v, qPref(), startEn ? v.srcEn : null)) + '" style="background:#000">' +
       (enAud ? '<track kind="subtitles" srclang="ar" label="عربي" src="subs/' + v.id + '.vtt"><track kind="subtitles" srclang="en" label="English" src="subs/' + v.id + '.en.vtt">' : '') + '</video>' +
       '<div class="tv-spin" id="tvspin"></div><div class="tv-flash" id="tvflash">▶</div><div class="tv-err" id="tverr"></div>' +
       '<div class="tv-seek" id="tvseek"></div>' +

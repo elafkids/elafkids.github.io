@@ -571,6 +571,22 @@ const VIDEOS = [
     published: "2026-12-09"
   },
   {
+    id: "prophet-muhammad-3",
+    series: "prophets", season: 1, ep: 29,
+    title: "قصة سيدنا محمد صلى الله عليه وسلم (الجزء الثالث)",
+    desc: "قصة نبينا محمد صلى الله عليه وسلم، الجزء الثالث.",
+    src: "https://videos2.elafkids.com/videos/prophet-muhammad-3.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-muhammad-3-en.mp4",
+    short: "https://videos2.elafkids.com/videos/prophet-muhammad-3.mp4",
+    thumb: "thumbs/prophet-muhammad-3.jpg",
+    dur: "3:08",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-09"
+  },
+  {
     id: "alphabet-az",
     title: "الحروف الإنجليزية من A إلى Z",
     desc: "نتعلم حروف الإنجليزي من A لحد Z مع الأمثلة والصوت.",

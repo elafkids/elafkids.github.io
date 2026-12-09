@@ -369,7 +369,7 @@
     vid.addEventListener('ratechange', function(){ audSync(); });
     var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){ showOv(true); });
     // Startup watchdog: if nothing plays after 7 s, reload the file once (fresh connection).
-    if (localStorage.getItem('ek-tvdbg') === '1') {
+    if (localStorage.getItem('ek-tvdbg') !== '0') {
       var dg = document.createElement('pre'); dg.style.cssText = 'position:absolute;left:10px;bottom:10px;z-index:99;color:#8f8;font:18px monospace;background:rgba(0,0,0,.6);margin:0;direction:ltr;text-align:left'; $('#tvplayer').appendChild(dg);
       var dev = [], dt0 = Date.now();
       ['loadstart','loadedmetadata','loadeddata','canplay','playing','waiting','stalled','error','suspend','pause','play'].forEach(function(n){ vid.addEventListener(n, function(){ dev.push(n + '@' + ((Date.now() - dt0) / 1000).toFixed(1)); }); });

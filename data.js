@@ -1082,6 +1082,7 @@ const EN_AUDIO_IDS = { 'elaf-words': 1, 'elaf-kitten': 1, 'elaf-seed': 1, 'elaf-
 // Homepage hero carousel. v: video id (watch) or s: series id. baked: the artwork already contains the title.
 const HERO = [
   { v: "moon", art: "thumbs/hero-moon.jpg", full: true, tag: "أحدث حلقات إيلاف", line: "مغامرة جديدة مليانة خيال ومتعة" },
+  { v: "dubai", art: "thumbs/hero-dubai.jpg", full: true, hot: [77.7, 21.1], fhot: [57, 19.6], tag: "حدوتة قبل النوم", line: "يوم كامل مليان مغامرة في مدينة دبي" },
   { v: "rabbit", art: "thumbs/hero-rabbit.jpg", baked: true, tag: "حدوتة قبل النوم", line: "الأرنب مش بيسمع الكلام.. وإيلاف بتعلمه درس حلو" },
   { v: "magic-city", art: "thumbs/hero-magic-city.jpg", baked: true, tag: "مغامرة جديدة", line: "رحلة في مدينة الألعاب السحرية مليانة ألوان ومرح" },
   { v: "doctor", art: "thumbs/hero-doctor.jpg", full: true, hot: [59.5, 25.2], nofav: true, tag: "حدوتة الأحلام", line: "إيلاف بتحلم تبقى دكتورة وتحقق حلمها" },

@@ -131,7 +131,7 @@ function heroHtml(){
     const fav = h.vid ? `<button class="hs-btn" data-fav="${h.vid.id}">${EK.likes[h.vid.id] ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>`
                       : `<a class="hs-btn" href="index.html?series=${h.ser.id}">كل الحلقات</a>`;
     return `<div class="hs-slide${i === 0 ? ' on' : ''}" data-i="${i}">
-      <div class="hs-art"><img src="${h.art}" alt="${h.title}" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;var s=this.src;this.src='';this.src=s.split('?')[0]+'?r='+Date.now();}">${h.full ? `<a class="hs-hot" style="left:${(h.hot||[77.3,22.4])[0]}%;width:${(h.hot||[77.3,22.4])[1]}%;top:63.5%;height:12.5%" href="${go}" aria-label="شاهد الآن"></a>` + (h.vid && !h.nofav ? `<button class="hs-hot" style="left:55.5%;width:20.6%" data-fav="${h.vid.id}" aria-label="أضف للمفضلة"></button>` : '') : ''}</div>
+      <div class="hs-art"><img src="${h.art}" alt="${h.title}" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;var s=this.src;this.src='';this.src=s.split('?')[0]+'?r='+Date.now();}">${h.full ? `<a class="hs-hot" style="left:${(h.hot||[77.3,22.4])[0]}%;width:${(h.hot||[77.3,22.4])[1]}%;top:63.5%;height:12.5%" href="${go}" aria-label="شاهد الآن"></a>` + (h.vid && !h.nofav ? `<button class="hs-hot" style="left:${(h.fhot||[55.5,20.6])[0]}%;width:${(h.fhot||[55.5,20.6])[1]}%" data-fav="${h.vid.id}" aria-label="أضف للمفضلة"></button>` : '') : ''}</div>
       <div class="hs-txt${h.full ? ' hs-hide' : ''}${h.baked ? ' baked' : ''}">
         <span class="hs-tag">▶ ${h.tag}</span>
         ${h.baked ? '' : `<h2 class="hs-title">${h.title}</h2>`}

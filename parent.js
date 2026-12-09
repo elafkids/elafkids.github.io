@@ -92,7 +92,7 @@ function pShowBlock() {
   if (document.getElementById('pblock')) return;
   const why = EK.pBlocked();
   if (!why) return;
-  document.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+  document.querySelectorAll('video,audio').forEach(v => { try { v.pause(); } catch (e) {} });
   const div = document.createElement('div');
   div.id = 'pblock';
   div.innerHTML = `

@@ -666,3 +666,80 @@ var EKCC = (function(){
     else if (e.key === 'ArrowLeft') vid.currentTime = Math.min(vid.duration || 1e9, vid.currentTime + 5);
   });
 })();
+
+// ---- background playback + lock-screen controls (Media Session) ----
+// iOS pauses <video> when the page is hidden, but keeps a primed <audio> element playing.
+// On hide we hand the same timeline to a hidden audio element (audio of the 360p file), on return we hand it back.
+(function(){
+  if (typeof vid === 'undefined' || !vid) return;
+  var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false;
+  function bgOn(){ try { return localStorage.getItem('ek-bg') !== '0'; } catch (e) { return true; } }
+  function audUrl(){
+    var s = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, '');
+    return s.replace(/-(720|480|360)\.mp4$/, '.mp4').replace(/\.mp4$/, '-360.mp4');
+  }
+  function mk(){
+    if (au) return au;
+    au = document.createElement('audio'); au.id = 'ek-bgaudio'; au.preload = 'none'; au.setAttribute('playsinline', ''); au.style.display = 'none';
+    au.addEventListener('error', function(){ if (au && au.src.indexOf('-360.mp4') > -1) { au.src = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, ''); } });
+    au.addEventListener('timeupdate', function(){ if (handoff) pos(au); });
+    document.body.appendChild(au); return au;
+  }
+  function prime(){
+    if (!bgOn() || au) return;
+    var a = mk(); a.src = audUrl();
+    var p = a.play(); if (p && p.then) p.then(function(){ if (!handoff) a.pause(); }).catch(function(){});
+    else a.pause();
+  }
+  ['touchend', 'click'].forEach(function(n){ document.addEventListener(n, prime, { once: true, capture: true }); });
+  vid.addEventListener('playing', function(){ wasPlaying = true; if (au && !handoff) { var u = audUrl(); if (au.src.replace(/\?.*$/, '') !== u && au.src.indexOf(u) < 0) { try { au.src = u; } catch (e) {} } } });
+  vid.addEventListener('pause', function(){ lastPauseAt = Date.now(); if (document.visibilityState === 'visible') wasPlaying = false; });
+  function toBg(){
+    if (!bgOn() || !au || handoff) return;
+    var playing = !vid.paused && !vid.ended;
+    if (!playing && !(wasPlaying && Date.now() - lastPauseAt < 1500)) return;
+    try { au.currentTime = vid.currentTime; } catch (e) {}
+    au.playbackRate = vid.playbackRate || 1;
+    handoff = true;
+    try { vid.pause(); } catch (e) {}
+    var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; });
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+  }
+  function toFg(){
+    if (!handoff) return;
+    handoff = false;
+    var t = au.currentTime, resume = !au.paused;
+    try { au.pause(); } catch (e) {}
+    if (isFinite(t) && t > 0) { try { vid.currentTime = t; } catch (e) {} }
+    if (resume) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') toBg(); else toFg(); });
+  window.addEventListener('pagehide', toBg);
+  window.addEventListener('pageshow', function(){ if (document.visibilityState === 'visible') toFg(); });
+
+  if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+  var ms = navigator.mediaSession;
+  try {
+    var th = new URL(v.thumb, location.href).href;
+    ms.metadata = new MediaMetadata({ title: v.title || 'إيلاف كيدز', artist: 'إيلاف كيدز', album: 'إيلاف كيدز', artwork: [{ src: th, sizes: '720x1280', type: 'image/jpeg' }, { src: location.origin + '/og/' + v.id + '.jpg', sizes: '1200x630', type: 'image/jpeg' }] });
+  } catch (e) {}
+  function cur(){ return handoff && au ? au : vid; }
+  function seek(d){ var m = cur(), t = Math.max(0, Math.min((m.duration || 1e9), m.currentTime + d)); try { m.currentTime = t; if (m !== vid) vid.currentTime = t; } catch (e) {} }
+  function act(n, f){ try { ms.setActionHandler(n, f); } catch (e) {} }
+  act('play', function(){ var m = cur(); var p = m.play(); if (p && p.catch) p.catch(function(){}); });
+  act('pause', function(){ cur().pause(); });
+  act('stop', function(){ cur().pause(); });
+  act('seekbackward', function(d){ seek(-(d && d.seekOffset || 10)); });
+  act('seekforward', function(d){ seek(d && d.seekOffset || 10); });
+  act('seekto', function(d){ if (d && isFinite(d.seekTime)) { var m = cur(); try { m.currentTime = d.seekTime; if (m !== vid) vid.currentTime = d.seekTime; } catch (e) {} } });
+  act('enterpictureinpicture', function(){ try { if (vid.requestPictureInPicture) vid.requestPictureInPicture(); } catch (e) {} });
+  var lastPos = 0;
+  function pos(m){
+    var n = Date.now(); if (n - lastPos < 1000) return; lastPos = n;
+    if (!ms.setPositionState || !isFinite(m.duration) || !m.duration) return;
+    try { ms.setPositionState({ duration: m.duration, playbackRate: m.playbackRate || 1, position: Math.min(m.currentTime, m.duration) }); } catch (e) {}
+  }
+  vid.addEventListener('timeupdate', function(){ if (!handoff) pos(vid); });
+  vid.addEventListener('play', function(){ ms.playbackState = 'playing'; });
+  vid.addEventListener('pause', function(){ if (!handoff) ms.playbackState = 'paused'; });
+})();

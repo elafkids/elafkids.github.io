@@ -64,6 +64,7 @@ document.getElementById('watch').innerHTML = `
       <button class="ek-pill" id="cinemabtn">🎬<span>وضع السينما</span></button>
       <button class="ek-pill" id="qualitybtn">⚙️<span id="qualitylb">الجودة تلقائي</span></button>
       <button class="ek-pill" id="nextbtn" title="الفيديو اللي بعده يشتغل لوحده"><span>التشغيل التلقائي</span><span class="ek-switch${autoNext ? ' on' : ''}" id="sw"></span></button>
+      <button class="ek-pill" id="repbtn" title="إعادة الفيديو بعد ما يخلص"><span>🔁 تكرار الفيديو</span><span class="ek-switch${localStorage.getItem('ek-repeat') === 'on' ? ' on' : ''}" id="repsw"></span></button>
     </div>
     <div class="ek-desc">${v.desc}<br><br>👶 الفئة العمرية: ${v.age}${v.credit ? '<br><br><small style="opacity:.75">🎬 صانع الفيلم: ' + v.credit.by + ' · الترخيص: <a href="' + v.credit.licUrl + '" target="_blank" rel="noopener">' + v.credit.lic + '</a> · <a href="' + v.credit.src + '" target="_blank" rel="noopener">المصدر (Wikimedia Commons)</a>' + (v.credit.note ? '<br>' + v.credit.note : '') + '</small>' : ''}</div>
     <section class="ek-comments" id="comments">
@@ -352,6 +353,16 @@ function nextOf(cur) {
   return (after.length ? after : pool)[0] || null;
 }
 window.EKNextOf = nextOf;
+// repeat toggle (repeat-one wins over auto-next)
+(function(){
+  const on = () => localStorage.getItem('ek-repeat') === 'on';
+  vid.loop = on();
+  const bt = document.getElementById('repbtn');
+  if (bt) bt.addEventListener('click', () => {
+    const n = !on(); localStorage.setItem('ek-repeat', n ? 'on' : 'off');
+    vid.loop = n; document.getElementById('repsw').classList.toggle('on', n);
+  });
+})();
 vid.addEventListener('ended', () => {
   delete EK.pos[id]; EK.save('pos');
   if (localStorage.getItem('ek-autonext') !== 'off') {
@@ -699,7 +710,7 @@ var EKCC = (function(){
     au = document.createElement('audio'); au.id = 'ek-bgaudio'; au.preload = 'none'; au.setAttribute('playsinline', ''); au.style.display = 'none';
     au.addEventListener('error', function(){ if (au && au.src.indexOf('-360.mp4') > -1) { au.src = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, ''); } });
     au.addEventListener('timeupdate', function(){ if (handoff) pos(au); });
-    au.addEventListener('ended', function(){ if (handoff && autoNext()) advance(); });
+    au.addEventListener('ended', function(){ if (handoff && localStorage.getItem('ek-repeat') === 'on') { try { au.currentTime = 0; au.play(); } catch (e) {} return; } if (handoff && autoNext()) advance(); });
     document.body.appendChild(au); return au;
   }
   function prime(){

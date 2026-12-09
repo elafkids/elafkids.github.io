@@ -273,6 +273,7 @@
     else if (a === 'p-fwd10') seekBy(10);
     else if (a === 'p-cc') cycleCC();
     else if (a === 'p-aud') cycleAud();
+    else if (a === 'p-rep') { var rn = localStorage.getItem('ek-repeat') !== 'on'; try { localStorage.setItem('ek-repeat', rn ? 'on' : 'off'); } catch (e) {} if (P) P.vid.loop = rn; el.textContent = rn ? '🔁 تكرار: شغّال' : '🔁 تكرار: مقفول'; el.classList.toggle('pri', rn); showOv(); }
     else if (a === 'p-exit') closePlayer();
     else if (a === 'n-now') nextNow();
     else if (a === 'n-cancel') { cancelNext(); }
@@ -330,6 +331,7 @@
       '<div class="tv-time"><span id="tvt1">0:00</span> / <span id="tvt2">' + esc(v.dur) + '</span></div></div>' +
       '<div class="tv-r">' +
       (enAud ? '<div class="tvf tv-btn" data-key="pl:cc" data-act="p-cc" id="tvcc">CC: مقفولة</div>' : '') + (en ? '<div class="tvf tv-btn" data-key="pl:aud" data-act="p-aud" id="tvaud">' + (startEn ? '🔊 English (AI)' : '🔊 عربي') + '</div>' : '') +
+      '<div class="tvf tv-btn' + (localStorage.getItem('ek-repeat') === 'on' ? ' pri' : '') + '" data-key="pl:rep" data-act="p-rep" id="tvrep">' + (localStorage.getItem('ek-repeat') === 'on' ? '🔁 تكرار: شغّال' : '🔁 تكرار: مقفول') + '</div>' +
       '<div class="tvf tv-btn" data-key="pl:q" data-act="p-q" id="tvq">⚙ ' + esc(qLabel(qPref())) + '</div>' +
       '<div class="tvf tv-btn" data-key="pl:exit" data-act="p-exit">✕ خروج</div></div></div></div></div>' +
       '<div class="tv-next" id="tvnext"></div>';
@@ -341,6 +343,7 @@
       var t2 = $('#tvt2'); if (t2 && vid.duration) t2.textContent = fmt(vid.duration);
       setCC('off');
     });
+    vid.loop = localStorage.getItem('ek-repeat') === 'on';
     vid.addEventListener('timeupdate', onTime);
     vid.addEventListener('play', function(){ var b = $('#tvpp'); if (b) b.textContent = '⏸'; audSync(); });
     vid.addEventListener('pause', function(){ var b = $('#tvpp'); if (b) b.textContent = '▶'; saveNow(); audSync(); showOv(true); });

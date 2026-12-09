@@ -343,14 +343,20 @@ vid.addEventListener('pause', () => {
     EK.pos[id] = vid.currentTime; EK.save('pos');
   }
 });
+function nextOf(cur) {
+  const ok = x => !(typeof EK !== 'undefined') || !EK.pAllowed || EK.pAllowed(x);
+  if (cur.series) { const se = seriesEps(cur.series).filter(ok); const k = se.findIndex(x => x.id === cur.id); if (k >= 0 && se[k + 1]) return se[k + 1]; }
+  const pool = VIDEOS.filter(x => x.id !== cur.id && !(cur.series && x.series === cur.series) && ok(x));
+  const ci = VIDEOS.indexOf(cur);
+  const after = pool.filter(x => VIDEOS.indexOf(x) > ci);
+  return (after.length ? after : pool)[0] || null;
+}
+window.EKNextOf = nextOf;
 vid.addEventListener('ended', () => {
   delete EK.pos[id]; EK.save('pos');
   if (localStorage.getItem('ek-autonext') !== 'off') {
-    if (v.series) { const se = seriesEps(v.series).filter(x => !(typeof EK !== 'undefined' && EK.pAllowed) || EK.pAllowed(x)); const k = se.findIndex(x => x.id === v.id); if (k >= 0 && se[k + 1]) { location.href = 'watch.html?v=' + se[k + 1].id; return; } }
-    const pool = others.length ? others : VIDEOS;
-    const after = pool.filter(x => VIDEOS.indexOf(x) > idx);
-    const n = (after.length ? after : pool)[0];
-    location.href = 'watch.html?v=' + n.id;
+    const n = nextOf(v);
+    if (n) location.href = 'watch.html?v=' + n.id;
   }
 });
 
@@ -672,7 +678,17 @@ var EKCC = (function(){
 // On hide we hand the same timeline to a hidden audio element (audio of the 360p file), on return we hand it back.
 (function(){
   if (typeof vid === 'undefined' || !vid) return;
-  var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false, resumeVid = false;
+  var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false, resumeVid = false, bgV = v;
+  function lad(src){ return String(src || '').replace(/\?.*$/, '').replace(/-(720|480|360)\.mp4$/, '.mp4').replace(/\.mp4$/, '-360.mp4'); }
+  function autoNext(){ try { return localStorage.getItem('ek-autonext') !== 'off'; } catch (e) { return true; } }
+  function setMeta(x){ if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return; try { navigator.mediaSession.metadata = new MediaMetadata({ title: x.title || 'إيلاف كيدز', artist: 'إيلاف كيدز', album: 'إيلاف كيدز', artwork: [{ src: new URL(x.thumb, location.href).href, sizes: '720x1280', type: 'image/jpeg' }, { src: location.origin + '/og/' + x.id + '.jpg', sizes: '1200x630', type: 'image/jpeg' }] }); } catch (e) {} }
+  function advance(){
+    var n = typeof EKNextOf === 'function' ? EKNextOf(bgV) : null;
+    if (!n || !n.src) { handoff = false; return; }
+    bgV = n; setMeta(n);
+    try { au.src = lad(n.src); au.currentTime = 0; } catch (e) {}
+    var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; });
+  }
   function bgOn(){ try { return localStorage.getItem('ek-bg') !== '0'; } catch (e) { return true; } }
   function audUrl(){
     var s = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, '');
@@ -683,6 +699,7 @@ var EKCC = (function(){
     au = document.createElement('audio'); au.id = 'ek-bgaudio'; au.preload = 'none'; au.setAttribute('playsinline', ''); au.style.display = 'none';
     au.addEventListener('error', function(){ if (au && au.src.indexOf('-360.mp4') > -1) { au.src = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, ''); } });
     au.addEventListener('timeupdate', function(){ if (handoff) pos(au); });
+    au.addEventListener('ended', function(){ if (handoff && autoNext()) advance(); });
     document.body.appendChild(au); return au;
   }
   function prime(){
@@ -700,7 +717,7 @@ var EKCC = (function(){
     if (!playing && !(wasPlaying && Date.now() - lastPauseAt < 1500)) return;
     try { au.currentTime = vid.currentTime; } catch (e) {}
     au.playbackRate = vid.playbackRate || 1;
-    handoff = true;
+    handoff = true; bgV = v;
     try { vid.pause(); } catch (e) {}
     var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; resumeVid = true; });
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
@@ -711,6 +728,7 @@ var EKCC = (function(){
     handoff = false;
     var t = au.currentTime, resume = !au.paused;
     try { au.pause(); } catch (e) {}
+    if (bgV !== v) { try { EK.pos[bgV.id] = t; EK.save('pos'); } catch (e) {} var go = bgV; bgV = v; location.href = 'watch.html?v=' + go.id; return; }
     if (isFinite(t) && t > 0) { try { vid.currentTime = t; } catch (e) {} }
     if (resume) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
   }
@@ -730,6 +748,7 @@ var EKCC = (function(){
   act('play', function(){ var m = cur(); var p = m.play(); if (p && p.catch) p.catch(function(){}); });
   act('pause', function(){ cur().pause(); });
   act('stop', function(){ cur().pause(); });
+  act('nexttrack', function(){ if (handoff && au) { advance(); } else { var n = typeof EKNextOf === 'function' ? EKNextOf(v) : null; if (n) location.href = 'watch.html?v=' + n.id; } });
   act('seekbackward', function(d){ seek(-(d && d.seekOffset || 10)); });
   act('seekforward', function(d){ seek(d && d.seekOffset || 10); });
   act('seekto', function(d){ if (d && isFinite(d.seekTime)) { var m = cur(); try { m.currentTime = d.seekTime; if (m !== vid) vid.currentTime = d.seekTime; } catch (e) {} } });

@@ -410,7 +410,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 247;
+var EK_BUILD = 248;
 (function(){
   function hardRefresh(){
     try{
@@ -513,6 +513,8 @@ var EK_BUILD = 247;
 
 // ---- Keep the screen awake while any video plays (Shorts included) ----
 (function(){
+  // TV: no hidden nosleep <video> (a second video stole the TV's single decoder and paused the real one).
+  if (/Web0S|webOS|NetCast|SmartTV|Tizen/i.test(navigator.userAgent) || /^\/tv(\/|$)/.test(location.pathname)) return;
   var playing = new Set(), lock = null, fb = null;
   function wantAwake(){ return playing.size > 0 && document.visibilityState === 'visible'; }
   function mkFallback(){

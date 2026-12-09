@@ -672,7 +672,7 @@ var EKCC = (function(){
 // On hide we hand the same timeline to a hidden audio element (audio of the 360p file), on return we hand it back.
 (function(){
   if (typeof vid === 'undefined' || !vid) return;
-  var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false;
+  var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false, resumeVid = false;
   function bgOn(){ try { return localStorage.getItem('ek-bg') !== '0'; } catch (e) { return true; } }
   function audUrl(){
     var s = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, '');
@@ -702,10 +702,11 @@ var EKCC = (function(){
     au.playbackRate = vid.playbackRate || 1;
     handoff = true;
     try { vid.pause(); } catch (e) {}
-    var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; });
+    var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; resumeVid = true; });
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
   }
   function toFg(){
+    if (resumeVid && !handoff) { resumeVid = false; var q = vid.play(); if (q && q.catch) q.catch(function(){}); return; }
     if (!handoff) return;
     handoff = false;
     var t = au.currentTime, resume = !au.paused;

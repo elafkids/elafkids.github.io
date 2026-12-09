@@ -337,7 +337,7 @@
     var vid = $('#tvvid'); P = { v: v, vid: vid, aud: null, lang: startEn ? 'en' : 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
     EK.hist[v.id] = Date.now(); EK.save('hist');
     vid.addEventListener('loadedmetadata', function(){
-      var p = EK.pos[v.id]; if (p && p > 3 && p < vid.duration - 8) { try { vid.currentTime = p; } catch (e) {} }
+      /* TV: always start from 0 (no stale resume seek) */
       var t2 = $('#tvt2'); if (t2 && vid.duration) t2.textContent = fmt(vid.duration);
       setCC('off');
     });

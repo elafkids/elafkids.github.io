@@ -288,7 +288,7 @@
   function qLabel(q){ return q === 'auto' ? 'تلقائي' : q + 'p'; }
   var TVOK = {'elaf-words': 1,'elaf-kitten': 1,'elaf-seed': 1,'elaf-hands': 1,'elaf-glass': 1,'prophet-salih': 1,'prophet-ibrahim': 1,'prophet-lut': 1,'prophet-ismail': 1,'prophet-ishaq': 1,'prophet-yaqub': 1,'prophet-yusuf': 1,'prophet-ayyub': 1,'prophet-shuayb': 1,'prophet-musa': 1,'prophet-harun': 1,'prophet-dawud': 1,'prophet-sulayman': 1}; // 1 = site file is already TV-safe (432x768 CFR), 0 = tv file failed
   var TVSTD = {'dubai': 1, 'dubai-en': 1, 'prophet-dhulkifl': 1, 'prophet-yahya': 1, 'prophet-isa': 1, 'prophet-muhammad-1': 1, 'prophet-muhammad-2': 1, 'prophet-dhulkifl-en': 1, 'prophet-yahya-en': 1, 'prophet-isa-en': 1, 'prophet-muhammad-1-en': 1, 'prophet-muhammad-2-en': 1, 'prophet-yusuf-1': 1, 'prophet-yusuf-1-en': 1, 'prophet-yusuf-2': 1, 'prophet-yusuf-2-en': 1, 'prophet-muhammad-3': 1, 'prophet-muhammad-3-en': 1}; // 1 = standard -480/-360 files are TV-safe (clean h264 yuv420p): no tv/ copy needed
-  function qSrc(v, q, base){ var b = String(base || v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b)) { var vid2 = b.replace(/^.*videos\//, '').replace(/\.mp4$/, ''); if (TVSTD[vid2]) return b.replace(/\.mp4$/, '-' + (q === '360' ? '360' : '480') + '.mp4'); if (TVOK[vid2] === undefined) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + (q === '360' ? '360' : '480') + '.mp4'); } return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
+  function qSrc(v, q, base){ var b = String(base || v.src).replace(/\?.*$/, ''); if (document.documentElement.className.indexOf('tv-os') > -1 && /(^|\/)videos\/[^\/]+\.mp4$/.test(b)) { var vid2 = b.replace(/^.*videos\//, '').replace(/\.mp4$/, ''); if (TVSTD[vid2]) return b.replace(/\.mp4$/, '-' + ((q === '360' || q === 'auto') ? '360' : '480') + '.mp4'); if (TVOK[vid2] === undefined) return b.replace(/videos\/([^\/]+)\.mp4$/, 'videos/tv/$1-' + ((q === '360' || q === 'auto') ? '360' : '480') + '.mp4'); } return (q === 'auto' || q === '720') ? b : b.replace(/\.mp4$/, '-' + q + '.mp4'); }
   function qMenuClose(){ var m = $('#tvqm'); if (m) { m.remove(); focus($('#tvq')); return true; } return false; }
   function qMenuOpen(){
     if (!P || $('#tvqm')) return; var cur = qPref();
@@ -365,6 +365,9 @@
     vid.addEventListener('seeked', function(){ audSync(true); });
     vid.addEventListener('ratechange', function(){ audSync(); });
     var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){ showOv(true); });
+    // Startup watchdog: if nothing plays after 7 s, reload the file once (fresh connection).
+    var wdT = setTimeout(function(){ if (!P || P.vid !== vid || vid.currentTime > 0.1 || vid.paused === false && vid.readyState > 2) return; var s0 = (vid.getAttribute('src') || '').replace(/[?&]r=\d+/, ''); sp(true); vid.src = s0 + (s0.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now(); vid.load(); var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function(){}); }, 7000);
+    vid.addEventListener('playing', function(){ clearTimeout(wdT); });
     P.saveT = setInterval(saveNow, 30000);
     showOv(); focus($('#tvpp'));
     setTimeout(function(){ if (P && P.v === v && !P.played) EK.bump && EK.bump(v.id), P.played = true; }, 3500);

@@ -294,6 +294,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-yusuf",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 11,
     title: "قصة سيدنا يوسف عليه السلام",
     desc: "النبي الجميل الصابر، وقصة الحلم والصبر والعفو.",
@@ -464,6 +465,7 @@ const VIDEOS = [
     desc: "النبي الصابر الأمين، وقصة صبره وعدله.",
     src: "https://videos2.elafkids.com/videos/prophet-dhulkifl.mp4",
     short: "https://videos2.elafkids.com/videos/prophet-dhulkifl.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-dhulkifl-en.mp4",
     thumb: "thumbs/prophet-dhulkifl.jpg",
     dur: "1:12",
     cat: "قصص الأنبياء",
@@ -479,6 +481,7 @@ const VIDEOS = [
     desc: "النبي الذي وهبه الله لسيدنا زكريا، وكان بارًا تقيًّا.",
     src: "https://videos2.elafkids.com/videos/prophet-yahya.mp4",
     short: "https://videos2.elafkids.com/videos/prophet-yahya.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-yahya-en.mp4",
     thumb: "thumbs/prophet-yahya.jpg",
     dur: "5:41",
     cat: "قصص الأنبياء",
@@ -494,6 +497,7 @@ const VIDEOS = [
     desc: "قصة السيدة مريم وميلاد سيدنا عيسى عليه السلام ورسالته.",
     src: "https://videos2.elafkids.com/videos/prophet-isa.mp4",
     short: "https://videos2.elafkids.com/videos/prophet-isa.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-isa-en.mp4",
     thumb: "thumbs/prophet-isa.jpg",
     dur: "11:10",
     cat: "قصص الأنبياء",
@@ -509,6 +513,7 @@ const VIDEOS = [
     desc: "قصة نبينا محمد صلى الله عليه وسلم، الجزء الأول.",
     src: "https://videos2.elafkids.com/videos/prophet-muhammad-1.mp4",
     short: "https://videos2.elafkids.com/videos/prophet-muhammad-1.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-muhammad-1-en.mp4",
     thumb: "thumbs/prophet-muhammad-1.jpg",
     dur: "4:56",
     cat: "قصص الأنبياء",
@@ -524,8 +529,41 @@ const VIDEOS = [
     desc: "قصة نبينا محمد صلى الله عليه وسلم، الجزء الثاني.",
     src: "https://videos2.elafkids.com/videos/prophet-muhammad-2.mp4",
     short: "https://videos2.elafkids.com/videos/prophet-muhammad-2.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-muhammad-2-en.mp4",
     thumb: "thumbs/prophet-muhammad-2.jpg",
     dur: "4:16",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-09"
+  },
+  {
+    id: "prophet-yusuf-1",
+    series: "prophets", season: 1, ep: 27,
+    title: "قصة سيدنا يوسف عليه السلام (الجزء الأول)",
+    desc: "النبي الجميل الصابر، وقصة الحلم والصبر، الجزء الأول.",
+    src: "https://videos2.elafkids.com/videos/prophet-yusuf-1.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-yusuf-1-en.mp4",
+    short: "https://videos2.elafkids.com/videos/prophet-yusuf-1.mp4",
+    thumb: "thumbs/prophet-yusuf-1.jpg",
+    dur: "6:48",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-09"
+  },
+  {
+    id: "prophet-yusuf-2",
+    series: "prophets", season: 1, ep: 28,
+    title: "قصة سيدنا يوسف عليه السلام (الجزء الثاني)",
+    desc: "قصة سيدنا يوسف والعفو والصبر، الجزء الثاني.",
+    src: "https://videos2.elafkids.com/videos/prophet-yusuf-2.mp4",
+    srcEn: "https://videos2.elafkids.com/videos/prophet-yusuf-2-en.mp4",
+    short: "https://videos2.elafkids.com/videos/prophet-yusuf-2.mp4",
+    thumb: "thumbs/prophet-yusuf-2.jpg",
+    dur: "9:35",
     cat: "قصص الأنبياء",
     badge: "جديد",
     age: "٣-٨ سنوات",
@@ -1067,7 +1105,7 @@ const SERIES = [
 ];
 function seriesOf(v){ return v && v.series ? SERIES.find(s => s.id === v.series) : null; }
 function seriesEps(sid, season){
-  return VIDEOS.filter(v => v.series === sid && (season == null || (v.season || 1) === season))
+  return VIDEOS.filter(v => !v.shortOnly && v.series === sid && (season == null || (v.season || 1) === season))
     .sort((a, b) => ((a.season || 1) - (b.season || 1)) || ((a.ep || 99) - (b.ep || 99)));
 }
 function epW(v){ return v.special ? 'حلقة خاصة' : 'الحلقة ' + v.ep; }

@@ -266,7 +266,7 @@ function render(){
   if (params.get('series')) { renderSeries(params.get('series'), +params.get('season') || 0); return; }
   if (params.get('ch')) { renderChannel((typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS), params.get('ch')); return; }
   if (view === 'playlist') { renderPlaylist(params.get('id')); return; }
-  let list = (typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS);
+  let list = (typeof EK !== 'undefined' && EK.pAllowed ? VIDEOS.filter(v => EK.pAllowed(v)) : VIDEOS).filter(v => !v.shortOnly);
   let emptyMsg = 'مفيش حدوتة بالاسم ده.. جرّب اسم تاني 🌙';
   if (view === 'favs') {
     list = list.filter(v => EK.likes[v.id]);
@@ -321,7 +321,7 @@ function searchRank(list, term){
   function show(){
     const term = q.value.trim();
     if (!term) { box.hidden = true; return; }
-    const hits = searchRank(VIDEOS.filter(v => !EK.pAllowed || EK.pAllowed(v)), term).slice(0, 5);
+    const hits = searchRank(VIDEOS.filter(v => !v.shortOnly && (!EK.pAllowed || EK.pAllowed(v))), term).slice(0, 5);
     box.innerHTML = hits.length
       ? hits.map(v => `<a class="ek-sg" href="watch.html?v=${v.id}"><img src="${v.thumb}" alt=""><span><b>${v.title}</b><small>${v.cat} · ${v.dur}</small></span></a>`).join('')
       : '<div class="ek-sg-none">مفيش نتيجة 🔍</div>';

@@ -24,7 +24,7 @@ document.title = `${v.title} - إيلاف كيدز`;
     var sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ldj);document.head.appendChild(sc);
     var cn=document.querySelector('link[rel="canonical"]');if(!cn){cn=document.createElement("link");cn.rel="canonical";document.head.appendChild(cn);}cn.setAttribute("href","https://elafkids.com/watch.html?v="+encodeURIComponent(v.id));
   }catch(e){}
-const others = VIDEOS.filter(x => x.id !== v.id && !(v.series && x.series === v.series) && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
+const others = VIDEOS.filter(x => x.id !== v.id && !x.shortOnly && !(v.series && x.series === v.series) && (typeof EK === 'undefined' || !EK.pAllowed || EK.pAllowed(x)));
 const liked = !!EK.likes[id];
 const autoNext = localStorage.getItem('ek-autonext') !== 'off';
 
@@ -346,7 +346,7 @@ vid.addEventListener('pause', () => {
 function nextOf(cur) {
   const ok = x => !(typeof EK !== 'undefined') || !EK.pAllowed || EK.pAllowed(x);
   if (cur.series) { const se = seriesEps(cur.series).filter(ok); const k = se.findIndex(x => x.id === cur.id); if (k >= 0 && se[k + 1]) return se[k + 1]; }
-  const pool = VIDEOS.filter(x => x.id !== cur.id && !(cur.series && x.series === cur.series) && ok(x));
+  const pool = VIDEOS.filter(x => x.id !== cur.id && !x.shortOnly && !(cur.series && x.series === cur.series) && ok(x));
   const ci = VIDEOS.indexOf(cur);
   const after = pool.filter(x => VIDEOS.indexOf(x) > ci);
   return (after.length ? after : pool)[0] || null;

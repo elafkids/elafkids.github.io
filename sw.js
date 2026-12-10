@@ -1,8 +1,8 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v205';
+const CACHE = 'elafkids-shell-v206';
 const SHELL = [
-  './', './index.html', './home-stories.css', './home-stories.js', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './quran.html', './tour.html', './tour.js', './vendor/three.min.js', './quran.js', './quran-data.js', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './quiz-en-data.js', './quiz3d-data.js', './quiz3d/lion.webp',
+  './', './index.html', './home-stories.css', './home-stories.js', './home-install.js', './home-install.css', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './quran.html', './tour.html', './tour.js', './vendor/three.min.js', './quran.js', './quran-data.js', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './quiz-en-data.js', './quiz3d-data.js', './quiz3d/lion.webp',
   './quiz3d/sun.webp',
   './quiz3d/house.webp',
   './quiz3d/ball.webp',

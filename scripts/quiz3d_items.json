@@ -282,7 +282,7 @@
    "Bus",
    "Boat"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "ball",
@@ -297,7 +297,7 @@
    "Balloon",
    "Sun"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "house",
@@ -312,7 +312,7 @@
    "Car",
    "Tree"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "sun",
@@ -327,7 +327,7 @@
    "Moon",
    "Star"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "moon",

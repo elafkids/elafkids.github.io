@@ -46,7 +46,7 @@ async function send(q){
  var w=add("e","...");hist.push({role:"user",content:q});hist=hist.slice(-8);
  try{var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"system",content:SYS}].concat(hist),max_tokens:350})});
   var j=await r.json();var a=(j.choices&&j.choices[0].message.content||"").trim();
-  if(!a)throw 0;if(BAD.test(a))a="خلينا نتكلم في حاجة تانية حلوة 💛 عايز حدوتة؟";
+  if(!a){w.textContent="استنى ثواني وجرب تاني 🌈 (إيلاف بترد على سؤال كل شوية في العينة دي)";hist.pop();return}if(BAD.test(a))a="خلينا نتكلم في حاجة تانية حلوة 💛 عايز حدوتة؟";
   w.textContent=a;hist.push({role:"assistant",content:a})}catch(e){w.textContent="النت تعبان شوية، جرب تاني كمان شوية 🌈";hist.pop()}
  log.scrollTop=log.scrollHeight}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();send(t.value)};

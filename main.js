@@ -168,7 +168,7 @@ function initHero(){
 }
 function renderHome(list){
   const byPub = [...list].sort((a, b) => String(b.published).localeCompare(String(a.published)));
-  const hb = document.getElementById('herobox'); if (hb) hb.innerHTML = heroHtml();
+  const hb = document.getElementById('herobox'); if (hb) { hb.innerHTML = heroHtml(); hb.dataset.ekHome = '1'; document.dispatchEvent(new Event('ek-home-render')); }
   const parts = [];
   // أكمل المشاهدة: started but not finished (watch.js deletes pos when done)
   const cont = list
@@ -259,7 +259,8 @@ function renderSeries(sid, sn){
 
 function render(){
   const term = q.value.trim();
-  { const hb = document.getElementById('herobox'); if (hb) hb.innerHTML = ''; clearInterval(heroTimer); }
+  { const hb = document.getElementById('herobox'); if (hb) { hb.innerHTML = ''; hb.dataset.ekHome = '0'; } clearInterval(heroTimer); }
+  if (view || cat !== 'الكل' || term || params.get('ch') || params.get('series')) document.dispatchEvent(new Event('ek-home-render'));
   if (view === 'playlists') { renderPlaylists(); return; }
   if (view === 'channels') { renderChannels(); return; }
   if (view === 'series') { renderAllSeries(); return; }

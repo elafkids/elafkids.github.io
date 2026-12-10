@@ -18,10 +18,10 @@ input{flex:1;font-size:17px;padding:12px;border:2px solid #ffd0d6;border-radius:
 form button{background:#ff5d73;color:#fff;border:0;border-radius:22px;padding:0 20px;font-size:17px}
 .note{text-align:center;font-size:12px;color:#999;padding:4px}
 </style></head><body>
-<header><img src="icon-192.png" alt=""><div><b>إيلاف</b><small>عينة تجريبية: مش منشورة</small></div></header>
+<header><img src="icon-192.png" alt=""><div style="flex:1"><b>إيلاف</b><small>عينة تجريبية: مش منشورة</small></div><button id="spk" type="button" style="background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px">🔊</button></header>
 <div id="log"></div>
 <div id="chips"></div>
-<form id="f"><input id="t" maxlength="200" placeholder="اكتب سؤالك لإيلاف... / Ask Elaf..." autocomplete="off"><button>إرسال</button></form>
+<form id="f"><button type="button" id="mic" title="اتكلم" style="background:#fff;color:#ff5d73;border:2px solid #ff5d73;font-size:20px;padding:0 14px">🎤</button><input id="t" maxlength="200" placeholder="اكتب سؤالك لإيلاف... / Ask Elaf..." autocomplete="off"><button>إرسال</button></form>
 <div class="note">إيلاف مساعد ذكي، ممكن تغلط. اسألوا ماما وبابا في أي حاجة مهمة.</div>
 <script>
 var API="https://text.pollinations.ai/openai",MAXDAY=30,hist=[];
@@ -37,9 +37,24 @@ function add(c,x){var d=document.createElement("div");d.className="m "+c;d.textC
 function used(){var k="ekchat"+new Date().toISOString().slice(0,10);return [k,+localStorage.getItem(k)||0]}
 add("e","أهلاً! أنا إيلاف 💕 اسألني أي حاجة، أو خليني أحكيلك حدوتة، أو نذاكر سوا!");
 [["احكيلي حدوتة","احكيلي حدوتة قصيرة قبل النوم"],["ليه السما زرقا؟","ليه السما زرقا؟"],["Help me with 7 x 8","Can you help me with 7 x 8?"],["ساعديني في الجمع","ساعديني اتعلم الجمع: ٣٧ + ٢٥"]].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c[0];b.onclick=function(){send(c[1])};document.getElementById("chips").appendChild(b)});
+
+var spkOn=localStorage.getItem("ekspk")!=="0",spk=document.getElementById("spk");
+function paint(){spk.textContent=spkOn?"🔊":"🔇"}paint();
+spk.onclick=function(){spkOn=!spkOn;localStorage.setItem("ekspk",spkOn?"1":"0");paint();if(!spkOn)speechSynthesis.cancel();else say("أهلاً! أنا إيلاف")};
+var VOICES=[];function lv(){VOICES=speechSynthesis.getVoices()}if(window.speechSynthesis){lv();speechSynthesis.onvoiceschanged=lv}
+function pick(ar){var l=ar?"ar":"en",c=VOICES.filter(function(v){return v.lang.toLowerCase().indexOf(l)==0});
+ var f=c.filter(function(v){return /female|woman|salma|laila|hoda|zira|samantha|karen|tessa|moira|google/i.test(v.name)});
+ var eg=c.filter(function(v){return /EG/i.test(v.lang)});return eg[0]||f[0]||c[0]||null}
+function say(x){if(!spkOn||!window.speechSynthesis)return;speechSynthesis.cancel();
+ x=x.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF*_#]/gu,"").trim();if(!x)return;
+ var ar=/[\u0600-\u06FF]/.test(x),u=new SpeechSynthesisUtterance(x);u.lang=ar?"ar-EG":"en-US";var v=pick(ar);if(v){u.voice=v;u.lang=v.lang}
+ u.pitch=1.35;u.rate=0.92;speechSynthesis.speak(u)}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic");
+if(!SR)mic.style.display="none";else mic.onclick=function(){var r=new SR();r.lang="ar-EG";r.interimResults=false;mic.textContent="⏺️";
+ r.onresult=function(e){send(e.results[0][0].transcript)};r.onend=function(){mic.textContent="🎤"};r.onerror=function(){mic.textContent="🎤"};try{r.start()}catch(e){}};
 async function send(q){
  q=(q||"").trim();if(!q)return;t.value="";add("u",q);
- if(BAD.test(q)){add("e","ده سؤال لماما وبابا يا حبيبي 💛 تعالى نلعب حاجة حلوة، تحب حدوتة ولا نحل أسئلة؟");return}
+ if(BAD.test(q)){var m="ده سؤال لماما وبابا يا حبيبي 💛 تعالى نلعب حاجة حلوة، تحب حدوتة ولا نحل أسئلة؟";add("e",m);say(m);return}
  if(PII.test(q)){add("e","استني! مينفعش نقول أسماءنا الكاملة أو عناويننا أو أرقام تليفونات هنا 🙅‍♀️ ده سر بينا وبين ماما وبابا بس. نتكلم في حاجة تانية؟");return}
  var u=used();if(u[1]>=MAXDAY){add("e","كفاية كلام النهاردة يا بطل 😴 تعالى بكرة نكمل!");return}
  localStorage.setItem(u[0],u[1]+1);
@@ -47,7 +62,7 @@ async function send(q){
  try{var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"system",content:SYS}].concat(hist),max_tokens:350})});
   var j=await r.json();var a=(j.choices&&j.choices[0].message.content||"").trim();
   if(!a){w.textContent="استنى ثواني وجرب تاني 🌈 (إيلاف بترد على سؤال كل شوية في العينة دي)";hist.pop();return}if(BAD.test(a))a="خلينا نتكلم في حاجة تانية حلوة 💛 عايز حدوتة؟";
-  w.textContent=a;hist.push({role:"assistant",content:a})}catch(e){w.textContent="النت تعبان شوية، جرب تاني كمان شوية 🌈";hist.pop()}
+  w.textContent=a;say(a);hist.push({role:"assistant",content:a})}catch(e){w.textContent="النت تعبان شوية، جرب تاني كمان شوية 🌈";hist.pop()}
  log.scrollTop=log.scrollHeight}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();send(t.value)};
 </script></body></html>

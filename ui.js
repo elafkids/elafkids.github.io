@@ -449,30 +449,43 @@ var EK_BUILD = 257;
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
   setInterval(check, 300000);
 })();
-// ---- Video error overlay: retry instead of a black box ----
+// ---- Video error overlay: only failures of the media element itself ----
 (function(){
   function arm(v){
     if (!v || v.__ekErrArmed) return;
     v.__ekErrArmed = true;
-    v.addEventListener('error', function(){ show(v); }, true);
-  }
-  function show(v){
-    if (v.__ekRetryShown) return;
-    v.__ekRetryShown = true;
-    var stage = v.closest('.ek-stage') || v.parentElement;
-    if (!stage) return;
-    var d = document.createElement('div');
-    d.className = 'ek-verr';
-    d.innerHTML = '<div class="ek-verr-t">الفيديو وقف تحميل 😕</div><button class="ek-pill ek-verr-b">جرّب تاني 🔁</button>';
-    d.querySelector('.ek-verr-b').addEventListener('click', function(){
-      d.remove(); v.__ekRetryShown = false;
-      try { v.load(); v.play().catch(function(){}); } catch(e){}
+    var overlay = null;
+    var lastTime = v.currentTime;
+    function clear(){
+      if (overlay) { overlay.remove(); overlay = null; }
+    }
+    function show(e){
+      if (e.target !== v || !v.error || v.error.code === 1 || overlay) return;
+      var stage = v.closest('.ek-stage') || v.parentElement;
+      if (!stage) return;
+      var d = document.createElement('div');
+      d.className = 'ek-verr';
+      d.innerHTML = '<div class="ek-verr-t">الفيديو وقف تحميل 😕</div><button type="button" class="ek-pill ek-verr-b">جرّب تاني 🔁</button>';
+      d.querySelector('.ek-verr-b').addEventListener('click', function(){
+        clear();
+        try { v.load(); var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+      });
+      overlay = d;
+      stage.appendChild(d);
+    }
+    v.addEventListener('error', show);
+    ['playing', 'emptied', 'loadstart'].forEach(function(type){
+      v.addEventListener(type, function(){ lastTime = v.currentTime; clear(); });
     });
-    stage.appendChild(d);
-    // one silent auto-retry after 4s
-    setTimeout(function(){ if (document.contains(d)) { try { v.load(); v.play().catch(function(){}); } catch(e){} } }, 4000);
+    v.addEventListener('timeupdate', function(){
+      var now = v.currentTime;
+      if (now > lastTime && !v.paused && !v.seeking && !v.error && v.readyState >= 2) clear();
+      lastTime = now;
+    });
+    if (v.error) show({target:v});
   }
   function scan(){ document.querySelectorAll('video').forEach(arm); }
+  scan();
   addEventListener('load', scan);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();

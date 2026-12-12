@@ -552,7 +552,7 @@ var EKCC = (function(){
   }
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
   var QH = [720, 480, 360];
-  var hasQ = /^(https:\/\/videos2?.elafkids.com\/|https:\/\/elafkids.com\/elafkids-videos[34]\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
+  var hasQ = !!v.qualityFiles || /^(https:\/\/videos2?.elafkids.com\/|https:\/\/elafkids.com\/elafkids-videos[34]\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
   var langBase = v.src;
   var topP = v.qualityTop === 720 ? 720 : /^https:\/\/(videos2\.elafkids\.com|elafkids\.com\/elafkids-videos[34])\//.test(v.src || '') ? 1080 : 720; // real height of the base file
   function hl(h){ return (h === 720 ? topP : h) + 'p'; }
@@ -560,7 +560,7 @@ var EKCC = (function(){
   function srcFor(h){
     var configured = v.qualityFiles && v.qualityFiles[langBase === v.srcEn ? 'en' : 'ar'];
     var url = (configured && configured[h]) || (h === 720 ? langBase : langBase.replace(/\.mp4$/, '-' + h + '.mp4'));
-    return url + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1);
+    return url + (url.includes('?') ? '&' : '?') + 'r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1);
   }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink, et = c.effectiveType;

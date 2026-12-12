@@ -144,6 +144,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-adam",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 1,
     title: "قصة سيدنا آدم عليه السلام",
     desc: "النهارده هنحكي قصة أول إنسان خلقه الله، سيدنا آدم عليه السلام.",
@@ -156,6 +157,23 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "prophet-adam-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long.mp4?media=adam-v258-720", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-360.mp4"}, en: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-en.mp4?media=adam-v258-720", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 1,
+    title: "قصة سيدنا آدم عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا آدم عليه السلام، من خلقه وتعليمه الأسماء إلى التوبة، في النسخة الطويلة بالمصري والإنجليزي.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long.mp4?media=adam-v258-720",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-adam-long-en.mp4?media=adam-v258-720",
+    thumb: "thumbs/prophet-adam-long.jpg",
+    dur: "6:24",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-12"
   },
   {
     id: "prophet-idris",

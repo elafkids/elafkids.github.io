@@ -554,10 +554,14 @@ var EKCC = (function(){
   var QH = [720, 480, 360];
   var hasQ = /^(https:\/\/videos2?.elafkids.com\/|https:\/\/elafkids.com\/elafkids-videos[34]\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
   var langBase = v.src;
-  var topP = /^https:\/\/(videos2\.elafkids\.com|elafkids\.com\/elafkids-videos[34])\//.test(v.src || '') ? 1080 : 720; // real height of the base file
+  var topP = v.qualityTop === 720 ? 720 : /^https:\/\/(videos2\.elafkids\.com|elafkids\.com\/elafkids-videos[34])\//.test(v.src || '') ? 1080 : 720; // real height of the base file
   function hl(h){ return (h === 720 ? topP : h) + 'p'; }
   if (v.srcEn && localStorage.getItem('ek-al') === 'en') langBase = v.srcEn;
-  function srcFor(h){ return h === 720 ? langBase + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1) : langBase.replace(/\.mp4$/, '-' + h + '.mp4') + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1); }
+  function srcFor(h){
+    var configured = v.qualityFiles && v.qualityFiles[langBase === v.srcEn ? 'en' : 'ar'];
+    var url = (configured && configured[h]) || (h === 720 ? langBase : langBase.replace(/\.mp4$/, '-' + h + '.mp4'));
+    return url + '?r=' + (typeof EK_BUILD !== 'undefined' ? EK_BUILD : 1);
+  }
   function autoH(){
     var c = navigator.connection || {}, d = c.downlink, et = c.effectiveType;
     if (c.saveData) return 360;
@@ -692,20 +696,22 @@ var EKCC = (function(){
 (function(){
   if (typeof vid === 'undefined' || !vid) return;
   var au = null, handoff = false, lastPauseAt = 0, wasPlaying = false, resumeVid = false, bgV = v;
-  function lad(src){ return String(src || '').replace(/\?.*$/, '').replace(/-(720|480|360)\.mp4$/, '.mp4').replace(/\.mp4$/, '-360.mp4'); }
+  function lad(src, item){ var map = item && item.qualityFiles && item.qualityFiles[src === item.srcEn ? 'en' : 'ar']; if (map && map[360]) return map[360]; return String(src || '').replace(/\?.*$/, '').replace(/-(720|480|360)\.mp4$/, '.mp4').replace(/\.mp4$/, '-360.mp4'); }
   function autoNext(){ try { return localStorage.getItem('ek-autonext') !== 'off'; } catch (e) { return true; } }
   function setMeta(x){ if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return; try { navigator.mediaSession.metadata = new MediaMetadata({ title: x.title || 'إيلاف كيدز', artist: 'إيلاف كيدز', album: 'إيلاف كيدز', artwork: [{ src: new URL(x.thumb, location.href).href, sizes: '720x1280', type: 'image/jpeg' }, { src: location.origin + '/og/' + x.id + '.jpg', sizes: '1200x630', type: 'image/jpeg' }] }); } catch (e) {} }
   function advance(){
     var n = typeof EKNextOf === 'function' ? EKNextOf(bgV) : null;
     if (!n || !n.src) { handoff = false; return; }
     bgV = n; setMeta(n);
-    try { au.src = lad(n.src); au.currentTime = 0; } catch (e) {}
+    try { au.src = lad(n.src, n); au.currentTime = 0; } catch (e) {}
     var p = au.play(); if (p && p.catch) p.catch(function(){ handoff = false; });
   }
   function bgOn(){ try { return localStorage.getItem('ek-bg') !== '0'; } catch (e) { return true; } }
   function audUrl(){
     var s = String(vid.currentSrc || vid.src || '').replace(/\?.*$/, '');
-    return s.replace(/-(720|480|360)\.mp4$/, '.mp4').replace(/\.mp4$/, '-360.mp4');
+    var maps = bgV && bgV.qualityFiles;
+    if (maps) { var files = Object.values(maps).find(function(map){return Object.values(map).indexOf(s) !== -1;}); if (files && files[360]) return files[360]; }
+    return lad(s);
   }
   function mk(){
     if (au) return au;

@@ -5,6 +5,15 @@
   if (localStorage.getItem('ek-lang') !== 'en') return;
 
   var D = {
+    "ألعاب كلاسيكية": "Classic Games",
+    "كل ألعاب إيلاف": "All Elaf Games",
+    "ترخيص محرّك الشطرنج": "Chess engine license",
+    "الشطرنج": "Chess",
+    "الشطرنج | إيلاف كيدز": "Chess | Elaf Kids",
+    "اختار قطعك والعب نقلة بنقلة لحد الكش مات.": "Move your pieces and play for checkmate.",
+    "الدومينو": "Dominoes",
+    "الدومينو | إيلاف كيدز": "Dominoes | Elaf Kids",
+    "طابق الأرقام وخلّص قطعك قبل اللي قدامك.": "Match the numbers and use every tile before your opponent.",
     'قصة تفاعلية - إيلاف كيدز': 'Interactive Story - Elaf Kids', 'قصة تفاعلية: اختار إيلاف تعمل إيه وشوف القصة هتمشي إزاي.': 'Interactive story: choose what Elaf does and see where the story goes.',
     'وقت النوم - إيلاف كيدز': "Bedtime - Elaf Kids", 'وقت النوم 🌙': "Bedtime 🌙", '🌙 وقت النوم': "🌙 Bedtime", 'إضاءة هادية وقصص خفيفة، وبيقفل لوحده لما الوقت يخلص.': "Soft light and gentle stories. It switches off by itself when time is up.", '10 دقايق': "10 minutes", '20 دقيقة': "20 minutes", '30 دقيقة': "30 minutes", '45 دقيقة': "45 minutes", 'ابدأ وقت النوم 🌙': "Start bedtime 🌙", '⭐ إيلاف ونجمة القمر (قصة هادية)': "⭐ Elaf and the Moon Star (calm story)", '🧸 إيلاف والدب الصغير': "🧸 Elaf and the Little Bear", '📺 فيديوهات إيلاف': "📺 Elaf videos", 'وضع النوم: إضاءة هادية، قصص خفيفة، ومؤقت يقفل لوحده.': "Bedtime mode: soft light, gentle stories and a timer that stops by itself.",
     'العب واتعلم - إيلاف كيدز': "Play & Learn - Elaf Kids", 'العب واتعلم 🎓': "Play & Learn 🎓", 'حروف وأرقام وألوان وأصوات حيوانات': "Letters, numbers, colors and animal sounds", 'ألعاب تعليمية: الحروف والأرقام والألوان وأصوات الحيوانات مع إيلاف.': "Learning games: letters, numbers, colors and animal sounds with Elaf.",

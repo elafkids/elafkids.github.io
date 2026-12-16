@@ -1,5 +1,5 @@
-import { mountBoards } from './boards.js?v=264';
-import { translateBoard } from './english.js?v=264';
+import { mountBoards } from './boards.js?v=266';
+import { translateBoard } from './english.js?v=266';
 const host=document.querySelector('[data-elaf-board]');
 let english=false;
 try{english=localStorage.getItem('ek-lang')==='en';}catch{}

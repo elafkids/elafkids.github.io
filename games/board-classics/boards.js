@@ -1,6 +1,6 @@
 import { Chess } from './chess-engine.js?v=264';
 import {newDomino,pips,sides,hasMove,place,take,pass} from './domino.js?v=264';
-const names={p:'جندي',n:'حصان',b:'فيل',r:'قلعة',q:'وزير',k:'ملك'};
+const names={p:'العسكري',n:'الحصان',b:'الفيل',r:'الطابية',q:'الوزير',k:'الملك'};
 const symbols={p:'♟︎',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
 const arab=n=>String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[+x]);
 const options=['مع الكمبيوتر','لاعبين على نفس الجهاز'];
@@ -21,7 +21,7 @@ function computerMove(c){
  }
  return result;
 }
-function chessStatus(c){const white=c.turn()==='w';if(c.isCheckmate())return ['كش مات',white?'الأسود كسب الجولة!':'الأبيض كسب الجولة!','win'];if(c.isStalemate())return ['تعادل','مفيش حركة مسموحة، والملك مش في كش.','win'];if(c.isThreefoldRepetition())return ['تعادل','نفس الوضع اتكرر تلات مرات.','win'];if(c.isInsufficientMaterial())return ['تعادل','القطع الباقية مش كفاية لكش مات.','win'];if(c.isDraw())return ['تعادل','اللعبة وصلت لحد النقلات من غير أسر ولا حركة جندي.','win'];return [white?'دور الأبيض':'دور الأسود',c.isCheck()?'كش! احمِ الملك في النقلة دي.':'اختار قطعة، وبعدها دوس على مربع منوّر.',c.isCheck()?'warn':''];}
+function chessStatus(c){const white=c.turn()==='w';if(c.isCheckmate())return ['كش مات',white?'الأسود كسب الجولة!':'الأبيض كسب الجولة!','win'];if(c.isStalemate())return ['تعادل','مفيش حركة مسموحة، والملك مش في كش.','win'];if(c.isThreefoldRepetition())return ['تعادل','نفس الوضع اتكرر تلات مرات.','win'];if(c.isInsufficientMaterial())return ['تعادل','القطع الباقية مش كفاية لكش مات.','win'];if(c.isDraw())return ['تعادل','اللعبة وصلت لحد النقلات من غير أسر ولا حركة للعسكري.','win'];return [white?'دور الأبيض':'دور الأسود',c.isCheck()?'كش! احمِ الملك في النقلة دي.':'اختار قطعة، وبعدها دوس على مربع منوّر.',c.isCheck()?'warn':''];}
 const button=(label,actions,classes='')=>`<button type="button" class="eb-action ${classes}" ${actions}>${label}</button>`;
 const modes=mode=>`<div class="eb-modes" role="group" aria-label="طريقة اللعب">${options.map((x,i)=>button(x,`data-mode="${i}" aria-pressed="${i===mode}"`,i===mode?'eb-hot':'')).join('')}</div>`;
 const panel=(top,detail,tag='')=>`<div class="eb-status ${tag}" aria-live="polite"><strong>${top}</strong><span>${detail}</span></div>`;
@@ -44,12 +44,12 @@ export function mountBoards(root, initial='chess', withSwitcher=true,localize=nu
   const rows=ch.board(); let board='<div class="eb-board" dir="ltr" aria-label="رقعة الشطرنج">';
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){
    const p=rows[r][f],s='abcdefgh'[f]+(8-r),tone=(r+f)%2?'dark':'light', picked=sel===s, legal=to.has(s), check=p?.type==='k'&&p.color===ch.turn()&&ch.isCheck();
-   const hint=p?(p.color==='w'?'أبيض ':'أسود ')+names[p.type]:'مربع فاضي';
+   const hint=p?names[p.type]+(p.type==='r'?(p.color==='w'?' البيضا':' السودة'):(p.color==='w'?' الأبيض':' الأسود')):'مربع فاضي';
    board+=`<button type="button" class="eb-square ${tone} ${picked?'picked':''} ${legal?(p?'taking':'target'):''} ${last&&(last.from===s||last.to===s)?'recent':''} ${check?'check':''}" data-square="${s}" tabindex="${(focusSquare||'e2')===s?0:-1}" aria-label="${s}، ${hint}${legal?'، نقلة متاحة':''}" aria-pressed="${picked}" ${blocked||promo||ch.isGameOver()?'aria-disabled="true"':''}>${p?glyph(p.color,p.type):''}${f===0?`<small class="eb-rank">${8-r}</small>`:''}${r===7?`<small class="eb-file">${'abcdefgh'[f]}</small>`:''}</button>`;
   }
   board+='</div>';
-  if(promo)board+=`<div class="eb-layer"><div class="eb-popup"><b>الجندي وصل للآخر!</b><p>اختار قطعة يترقّى ليها.</p><div class="eb-promote">${['q','r','b','n'].map(t=>button(glyph(ch.turn(),t)+`<small>${names[t]}</small>`,`data-promote="${t}"`)).join('')}</div>${button('إلغاء','data-act="cancel-promo"')}</div></div>`;
-  return `${panel(blocked?'الكمبيوتر بيلعب…':title,blocked?'استنى النقلة الجاية.':sub,tag)}${participants('الأبيض · أنت',mode===0?'الأسود · الكمبيوتر':'الأسود · اللاعب التاني')}<div class="eb-arena chess-arena">${board}</div><div class="eb-tools">${button('↶ ارجع نقلة','data-act="undo"'+(ch.history().length?'':' disabled'))}${button('جولة جديدة','data-act="reset"')}</div><details><summary>إزاي نلعب الشطرنج؟</summary><p>اختار قطعة من لونك. المربعات المعلَّمة هي النقلات المسموحة. الأبيض يبدأ. ما ينفعش تسيب ملكك في كش. اللعبة بتشمل التبييت وترقية الجندي والأخذ بالتجاوز، وبتعلن الكش مات أو التعادل تلقائيًا.</p></details>`;
+  if(promo)board+=`<div class="eb-layer"><div class="eb-popup"><b>العسكري وصل للآخر!</b><p>اختار قطعة يترقّى ليها.</p><div class="eb-promote">${['q','r','b','n'].map(t=>button(glyph(ch.turn(),t)+`<small>${names[t]}</small>`,`data-promote="${t}"`)).join('')}</div>${button('إلغاء','data-act="cancel-promo"')}</div></div>`;
+  return `${panel(blocked?'الكمبيوتر بيلعب…':title,blocked?'استنى النقلة الجاية.':sub,tag)}${participants('الأبيض · أنت',mode===0?'الأسود · الكمبيوتر':'الأسود · اللاعب التاني')}<div class="eb-arena chess-arena">${board}</div><div class="eb-tools">${button('↶ ارجع نقلة','data-act="undo"'+(ch.history().length?'':' disabled'))}${button('جولة جديدة','data-act="reset"')}</div><details><summary>إزاي نلعب الشطرنج؟</summary><p>اختار قطعة من لونك. المربعات المعلَّمة هي النقلات المسموحة. الأبيض يبدأ. ما ينفعش تسيب ملكك في كش. اللعبة بتشمل التبييت وترقية العسكري والأخذ بالتجاوز، وبتعلن الكش مات أو التعادل تلقائيًا.</p></details>`;
  }
  function dominoView(){
   const p=dom.turn, cpu=mode===0&&p===1&&!dom.ended, privateHand=handoff&&!dom.ended, isMove=hasMove(dom), h=dom.hands[p], target=sides(dom,h.find(t=>t.id===dsel));

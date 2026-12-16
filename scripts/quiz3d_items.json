@@ -342,7 +342,7 @@
    "Sun",
    "Star"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "balloon",
@@ -357,7 +357,7 @@
    "Ball",
    "Star"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "icecream",
@@ -372,7 +372,7 @@
    "Cake",
    "Apple"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "cow",
@@ -387,7 +387,7 @@
    "Sheep",
    "Horse"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "bee",

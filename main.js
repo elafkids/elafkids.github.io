@@ -122,11 +122,14 @@ function heroSlides(){
     const s = SERIES.find(x => x.id === h.s); if (!s) return null;
     const eps = seriesEps(s.id).filter(okV); if (!eps.length) return null;
     return Object.assign({}, h, { ser: s, title: s.title, line: h.line || s.desc, first: eps[0] });
-  }).filter(Boolean);
+  }).filter(Boolean).concat([{comingSoon:true,title:'إيلاف وسر المحيط'}]);
 }
 function heroHtml(){
   const sl = heroSlides(); if (!sl.length) return '';
   const slide = (h, i) => {
+    if (h.comingSoon) return `<div class="hs-slide hs-coming${i === 0 ? ' on' : ''}" data-i="${i}" lang="ar">
+      <div class="hs-art"><img src="/banners/elaf-ocean-soon-1440.webp" srcset="/banners/elaf-ocean-soon-720.webp 720w, /banners/elaf-ocean-soon-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="${h.title}" decoding="async"><span class="ek-film-soon">قريبا</span></div>
+    </div>`;
     const go = h.vid ? 'watch.html?v=' + h.vid.id : 'watch.html?v=' + h.first.id;
     const fav = h.vid ? `<button class="hs-btn" data-fav="${h.vid.id}">${EK.likes[h.vid.id] ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>`
                       : `<a class="hs-btn" href="index.html?series=${h.ser.id}">كل الحلقات</a>`;

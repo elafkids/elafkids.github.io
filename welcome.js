@@ -49,7 +49,7 @@
     setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 3800);
   }
   var played = false, openingSound = null, heardOpening = false, visualTimer;
-  var fxWithVoice = '/welcome-fireworks-elaf.mp3?v=271';
+  var fxWithVoice = '/welcome-fireworks-elaf-v272.mp3';
   var welcomeVoice = '/welcome-elaf6.mp3';
   var evs = ['pointerup', 'touchend', 'click', 'keydown'];
   function off(){ evs.forEach(function(e){ document.removeEventListener(e, onTap, true); }); }

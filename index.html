@@ -40,6 +40,12 @@
 <link rel="stylesheet" href="home-stories.css?v=265">
 <link rel="stylesheet" href="home-install.css?v=265">
 <script src="home-install.js?v=265" defer></script>
+<style>
+.ek-film-teaser{max-width:1080px;margin:14px auto 18px;padding:0 clamp(12px,3vw,24px)}
+.ek-film-poster{position:relative;overflow:hidden;margin:0;border-radius:clamp(13px,2vw,22px);background:#123b68;box-shadow:0 9px 24px rgba(29,56,98,.14)}
+.ek-film-poster img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.ek-film-soon{position:absolute;left:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);background:#ffeff6;color:#641c48;border:2px solid #f0a9cb;border-radius:999px;padding:.10em .80em .18em;box-shadow:0 3px 12px #13173365;font:800 clamp(17px,2.7vw,29px)/1.45 Cairo,Arial,sans-serif}
+</style>
 </head>
 <body data-page="index">
 <script src="splash.js?v=265"></script>
@@ -72,6 +78,12 @@
 <div class="ek-home-install" id="ek-home-install" hidden><button id="ek-install-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span id="ek-install-label">ثبّت إيلاف كيدز مجاناً للأيفون</span></button><a id="ek-android-download" href="/download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-2-3m10 3 2-3M4 17a8 8 0 0 1 16 0H4Z"/><path d="M9 13h.01M15 13h.01"/></svg><span id="ek-android-label">تحميل للأندرويد</span></a></div>
 <dialog class="ek-install-help" id="ek-install-help" aria-labelledby="ek-install-title"><h2 id="ek-install-title"></h2><p id="ek-install-steps"></p><div class="ek-install-actions"><button type="button" id="ek-install-chrome" hidden></button><button type="button" id="ek-install-close" autofocus></button></div></dialog>
 <div class="ek-chips" id="chips"></div>
+<section class="ek-film-teaser" lang="ar" dir="rtl" aria-label="فيلم قادم">
+  <figure class="ek-film-poster">
+    <img src="/banners/elaf-ocean-soon-1440.webp" srcset="/banners/elaf-ocean-soon-720.webp 720w, /banners/elaf-ocean-soon-1440.webp 1440w" sizes="(max-width: 1080px) 100vw, 1032px" width="1440" height="810" alt="إيلاف وسر المحيط" decoding="async">
+    <figcaption class="ek-film-soon">قريبا</figcaption>
+  </figure>
+</section>
 <div id="herobox"></div>
 <main class="ek-wrap">
   <div class="ek-grid" id="grid"></div>

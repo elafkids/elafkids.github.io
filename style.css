@@ -806,3 +806,5 @@ body[data-page="ytshorts"]{overflow:hidden;overscroll-behavior:none}html:has(bod
 .qz-song.pulse{animation:qzp 1s infinite alternate}@keyframes qzp{from{transform:scale(1)}to{transform:scale(1.08)}}
 
 .qz-img{width:200px;height:200px;max-width:60vw;max-height:60vw;object-fit:contain;border-radius:24px;display:block;margin:0 auto}
+
+.ek-chip.ek-reya-chip{text-decoration:none;display:inline-flex;align-items:center}

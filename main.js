@@ -341,7 +341,7 @@ function paintChips(){
   const PR = 'قصص الأنبياء';
   chipsEl.innerHTML = CATS.filter(c => c !== PR).map(c =>
     chip(c) +
-    (c === 'حواديت إيلاف' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button>' + chip(PR) + '<button class="ek-chip" data-href="tour.html">🕋 لف جوه الحرم المكي</button>' : '')
+    (c === 'حواديت إيلاف' ? '<button class="ek-chip" data-href="quran.html">📖 القرآن الكريم</button>' + chip(PR) + '<a class="ek-chip ek-reya-chip" href="reya-qalbak.html">🎧 ريح قلبك</a>' + '<button class="ek-chip" data-href="tour.html">🕋 لف جوه الحرم المكي</button>' : '')
   ).join('');
 }
 chipsEl.addEventListener('click', e => {

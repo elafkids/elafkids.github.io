@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build unlisted, follow-by-URL language feeds from the production story catalog."""
+import argparse
 import datetime as dt
 import email.utils
 import json
@@ -39,7 +40,7 @@ def read_catalog(path):
     return entries
 
 
-def published_dates(source):
+def published_dates(out):
     lines = subprocess.check_output(['git','log','--diff-filter=A','--format=DATE:%cI','--name-only','--','reya-qalbak'], text=True).splitlines()
     dates = {}
     recent = None
@@ -48,16 +49,22 @@ def published_dates(source):
             recent = dt.datetime.fromisoformat(line[5:])
         elif line.startswith('reya-qalbak/') and line.endswith('.mp4'):
             dates.setdefault(Path(line).name, recent)
+    # Keep dates already published in either feed, even when a site audio path changes.
+    for feed in [out/'ar.xml',out/'en.xml']:
+        if feed.is_file():
+            for item in ET.parse(feed).findall('./channel/item'):
+                uri=item.find('enclosure').get('url')
+                dates[Path(uri).with_suffix('.mp4').name]=email.utils.parsedate_to_datetime(item.findtext('pubDate'))
     return dates
 
 
-def build():
+def build(new_date=None):
     source = Path('reya-qalbak')
     out = source / 'podcast'
     out.mkdir(exist_ok=True)
     (out/'episodes').mkdir(exist_ok=True)
     entries = read_catalog(source/'reya.js')
-    dates = published_dates(source)
+    dates = published_dates(out)
     for lang,locale,title,desc,author in [
         ('ar','ar','ريح قلبك | إيلاف كيدز','حكايات صوتية هادية قبل النوم من حياة الأنبياء والسيرة والصحابة، بالعربي المصري.','إيلاف كيدز'),
         ('en','en','Reyah Qalbak | Elaf Kids','Calm bedtime audio stories for children from the lives of the prophets, the Seerah, and the Companions, in English.','Elaf Kids')]:
@@ -74,10 +81,11 @@ def build():
             assert filename==f"{ep['id']}-{lang}.mp4" and re.fullmatch(r'[a-z0-9-]+\.mp4',filename)
             encoded=source/e['file']
             podcast=out/'episodes'/Path(filename).with_suffix('.m4a')
-            assert encoded.is_file() and e['seconds']>=300 and filename in dates
+            date=dates.get(filename,new_date)
+            assert encoded.is_file() and e['seconds']>=300 and date is not None and date.utcoffset() is not None, filename
             if not podcast.is_file() or podcast.read_bytes()!=encoded.read_bytes(): shutil.copyfile(encoded,podcast)
             item=element(ch,'item')
-            for tag,value in [('title',e['title']),('description',e['summary']),('link',SITE),('pubDate',email.utils.format_datetime(dates[filename]))]: element(item,tag,value)
+            for tag,value in [('title',e['title']),('description',e['summary']),('link',SITE),('pubDate',email.utils.format_datetime(date))]: element(item,tag,value)
             element(item,'guid',f'{BASE}/reya-qalbak/podcast/{lang}/{ep["id"]}',isPermaLink='false')
             element(item,'enclosure',url=f'{FEED_BASE}/episodes/{podcast.name}',type='audio/mp4',length=str(podcast.stat().st_size))
             itunes(item,'duration',int(e['seconds']+.5)); itunes(item,'explicit','false'); itunes(item,'episode',i)
@@ -90,4 +98,6 @@ def build():
 
 
 if __name__=='__main__':
-    build()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--new-publication-date',type=dt.datetime.fromisoformat,help='Timezone-aware ISO timestamp for paired tracks being released from the working tree')
+    build(parser.parse_args().new_publication_date)

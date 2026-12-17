@@ -20,6 +20,17 @@
       <itunes:category text="Stories for Kids" />
     </itunes:category>
     <item>
+      <title>Why do stars shine?</title>
+      <description>Marwan sees points of light on a ceiling and asks his uncle where real starlight comes from.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Thu, 17 Dec 2026 23:46:55 +0000</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/en/how-stars</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/how-stars-en.m4a" type="audio/mp4" length="6321012" />
+      <itunes:duration>394</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>33</itunes:episode>
+    </item>
+    <item>
       <title>How does rain fall from the sky?</title>
       <description>Yassin listens to the rain from home and learns with his mom how water vapor becomes clouds and raindrops.</description>
       <link>https://elafkids.com/reya-qalbak.html</link>

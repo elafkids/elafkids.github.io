@@ -671,10 +671,16 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 
 .ek-lnote{margin:10px 4px;color:var(--ek-muted);font-size:14px}.ek-lalt{color:#ff5e78;font-weight:700;margin-inline-start:6px}
 
-/* welcome hearts burst */
-.wl-hearts{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:200;overflow:hidden}
-.wl-hearts i{position:absolute;font-style:normal;line-height:1;opacity:0;will-change:transform,opacity;animation-name:wlHeart;animation-timing-function:cubic-bezier(.2,.7,.3,1);animation-fill-mode:both}
-@keyframes wlHeart{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}12%{opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r));opacity:0}}
+/* Quiet welcome decoration. Nothing intercepts taps or draws a full-screen flash. */
+.wl-hearts{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.wl-hearts *{pointer-events:none}
+.wl-hearts i{position:absolute;font-style:normal;line-height:1;opacity:0;will-change:transform,opacity;animation:wlHeart cubic-bezier(.2,.7,.3,1) both}
+.wl-hearts i svg{display:block;width:1em;height:1em;filter:drop-shadow(0 0 1px #fff9)}
+@keyframes wlHeart{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}18%{opacity:.59}55%{opacity:.59}100%{transform:translate(var(--dx),var(--dy)) scale(1.02) rotate(var(--r));opacity:0}}
+.wl-firework{position:absolute;width:0;height:0}
+.wl-spark{position:absolute;width:3px;height:10px;border-radius:4px;background:currentColor;box-shadow:0 0 2px #fff8;opacity:0;will-change:transform,opacity;animation:wlSpark 1.32s cubic-bezier(.2,.63,.32,1) var(--wait) both}
+@keyframes wlSpark{0%{opacity:0;transform:translate(0,0) rotate(var(--angle)) scale(.35)}22%{opacity:.75}70%{opacity:.65}100%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle)) scale(.78)}}
+@media(prefers-reduced-motion:reduce){.wl-hearts{display:none!important}}
 /* keep the header inside narrow phones (search input has an intrinsic min width) */
 .ek-search{min-width:0}.ek-search input{min-width:0;width:100%}
 

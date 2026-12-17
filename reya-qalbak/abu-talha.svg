@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3b525b"/><stop offset="1" stop-color="#aa8b74"/></linearGradient><g id="palm"><path d="M-2 55Q0 28-4 0h4q4 24 5 55Z" fill="#887260"/><path d="M-1 1Q-19-21-27-5q13-4 26 6m0 0Q-19-9-30 6q15-3 29-5m0 0Q-24 3-23 18-12 5-1 1m0 0Q13-18 25-5 13-7-1 1m0 0Q20-9 30 6 13 1-1 1m0 0Q20 1 24 17 12 5-1 1m0 0Q-10-12-4-19 4-10-1 1" fill="currentColor"/><path d="M-6 4h3m6-1h3" stroke="#b08d61" stroke-width="2" stroke-linecap="round"/></g></defs>
+<path fill="url(#sky)" d="M0 0h100v100H0z"/><circle cx="77" cy="20" r="6" fill="#dfc399" opacity=".8"/>
+<path fill="#5b665f" d="M0 57q20-11 50-7t50-1v51H0Z"/>
+<use href="#palm" x="0" y="0" transform="translate(61 43) scale(.63)" color="#566b60"/><use href="#palm" transform="translate(46 49) scale(.56)" color="#62786a"/>
+<path fill="#4b6258" d="M0 77q26-5 50-7t50 1v29H0Z"/>
+<path d="M57 67q-4 9-17 14t-16 19h30q4-9 15-16 9-9-6-17Z" fill="#938072" opacity=".7"/>
+<use href="#palm" transform="translate(25 37) scale(.84)" color="#405c53"/><use href="#palm" transform="translate(84 39) scale(.86)" color="#435e56"/>
+</svg>

@@ -68,6 +68,12 @@ def build(new_date=None):
     for lang,locale,title,desc,author in [
         ('ar','ar','ريح قلبك | إيلاف كيدز','حكايات صوتية هادية قبل النوم من حياة الأنبياء والسيرة والصحابة، بالعربي المصري.','إيلاف كيدز'),
         ('en','en','Reyah Qalbak | Elaf Kids','Calm bedtime audio stories for children from the lives of the prophets, the Seerah, and the Companions, in English.','Elaf Kids')]:
+        if any(ep.get('section') == 'how' for ep in entries):
+            desc = (
+                'حكايات صوتية هادية قبل النوم: قصص الأنبياء والسيرة والصحابة، وحكايات «لماذا؟» و«إزاي؟» عن العلم والتأمّل في خلق ربنا، بالعربي المصري.'
+                if lang == 'ar' else
+                'Calm bedtime audio stories for children in English, including stories from the prophets, the Seerah, and the Companions, and Why? and How? stories exploring everyday questions, science, and Allah’s creation.'
+            )
         rss=ET.Element('rss',version='2.0'); ch=element(rss,'channel')
         for tag,value in [('title',title),('link',SITE),('description',desc),('language',locale)]: element(ch,tag,value)
         element(ch,f'{{{ATOM}}}link',href=f'{FEED_BASE}/{lang}.xml',rel='self',type='application/rss+xml')

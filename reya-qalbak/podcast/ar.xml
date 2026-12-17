@@ -3,7 +3,7 @@
   <channel>
     <title>ريح قلبك | إيلاف كيدز</title>
     <link>https://elafkids.com/reya-qalbak.html</link>
-    <description>حكايات صوتية هادية قبل النوم من حياة الأنبياء والسيرة والصحابة، بالعربي المصري.</description>
+    <description>حكايات صوتية هادية قبل النوم: قصص الأنبياء والسيرة والصحابة، وحكايات «لماذا؟» و«إزاي؟» عن العلم والتأمّل في خلق ربنا، بالعربي المصري.</description>
     <language>ar</language>
     <atom:link href="https://elafkids.com/reya-qalbak/podcast/ar.xml" rel="self" type="application/rss+xml" />
     <image>
@@ -19,6 +19,17 @@
     <itunes:category text="Kids &amp; Family">
       <itunes:category text="Stories for Kids" />
     </itunes:category>
+    <item>
+      <title>إزاي النحلة بتعمل العسل؟</title>
+      <description>يارا بتتخيّل رحلة قطرة رحيق من الزهرة للخلية، وبتعرف إزاي نحل العسل بيحوّلها لعسل.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Thu, 17 Dec 2026 23:18:16 +0000</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/how-honey</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/how-honey-ar.m4a" type="audio/mp4" length="6171104" />
+      <itunes:duration>383</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>25</itunes:episode>
+    </item>
     <item>
       <title>أبو موسى وأهل السفينة</title>
       <description>أبو موسى الأشعري بيحكي عن رحلة أهل السفينة إلى الحبشة، وعن الهجرتين اللي ذكرهما النبي ﷺ.</description>

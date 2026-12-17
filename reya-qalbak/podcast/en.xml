@@ -3,7 +3,7 @@
   <channel>
     <title>Reyah Qalbak | Elaf Kids</title>
     <link>https://elafkids.com/reya-qalbak.html</link>
-    <description>Calm bedtime audio stories for children from the lives of the prophets, the Seerah, and the Companions, in English.</description>
+    <description>Calm bedtime audio stories for children in English, including stories from the prophets, the Seerah, and the Companions, and Why? and How? stories exploring everyday questions, science, and Allah’s creation.</description>
     <language>en</language>
     <atom:link href="https://elafkids.com/reya-qalbak/podcast/en.xml" rel="self" type="application/rss+xml" />
     <image>
@@ -19,6 +19,17 @@
     <itunes:category text="Kids &amp; Family">
       <itunes:category text="Stories for Kids" />
     </itunes:category>
+    <item>
+      <title>How do bees make honey?</title>
+      <description>Yara imagines a drop of nectar traveling from a flower to the hive and learns how honeybees turn it into honey.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Thu, 17 Dec 2026 23:18:16 +0000</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/en/how-honey</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/how-honey-en.m4a" type="audio/mp4" length="6410752" />
+      <itunes:duration>397</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>25</itunes:episode>
+    </item>
     <item>
       <title>Abu Musa and the People of the Ship</title>
       <description>Abu Musa recalls the sea journey to Abyssinia and how the Prophet recognized the passengers' two migrations.</description>

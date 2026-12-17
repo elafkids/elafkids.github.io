@@ -3,3 +3,15 @@
 @media(max-width:460px){.rq-head{height:60px}.rq-hero{min-height:185px}.rq-hero::before{background-size:auto,auto 125%;opacity:.76}.rq-hero p:last-child{max-width:23ch}.rq-row{grid-template-columns:50px minmax(0,1fr) auto;gap:7px;padding:8px}.rq-row img{width:50px;height:50px}.rq-title{font-size:.87rem}.rq-filters button{font-size:.86rem}.rq-actions{gap:3px}} @media(max-width:340px){.rq-row{grid-template-columns:45px 1fr}.rq-row img{width:45px;height:45px}.rq-actions{grid-column:2}.rq-clock{font-size:11px}.rq-mini-in{gap:6px}}
 .rq-head-links{display:flex;align-items:center;gap:clamp(6px,2vw,14px)}.rq-switch{padding:3px 8px;border-radius:10px;border:1px solid var(--rq-line);background:#24454c;min-height:44px;font-size:.78rem}.rq-choices{margin-block:20px}.rq-choices h2{margin:0;font-size:1.3rem}.rq-choices>p[lang=en]{text-align:start;margin:2px 0 12px;color:var(--rq-sub);font-size:.94rem}.rq-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rq-choice-grid button{min-height:65px;font-size:1.12rem;font-weight:700;background:var(--rq-gold);color:#1b2b30;border:1px solid var(--rq-gold);border-radius:14px}.rq-choice-grid button:disabled{background:#243f46;color:#bacfce;border-color:var(--rq-line);cursor:default} [dir=ltr] .rq-hero::before{transform:scaleX(-1)} .rq-head-links>a{white-space:nowrap} @media(max-width:360px){.rq-head-links>a{font-size:.74rem}.rq-switch{font-size:.71rem;padding-inline:5px}.rq-home{font-size:.9rem}}
 .rq-round:disabled{opacity:.42;cursor:default}
+/* Sakina background direction: soft night tones, static artwork and readable controls. */
+:root{--rq-bg:#17262e;--rq-fg:#f1efdf;--rq-sub:#c4ceca;--rq-card:#233840;--rq-line:#536970;--rq-gold:#ddc79f}
+body{background:radial-gradient(ellipse at 50% -14rem,#293f46 0,transparent 59rem),linear-gradient(180deg,#1b2d34,#17262e 78%);min-height:100vh}
+.rq-hero{background:#243a42;border-color:#5b6f73;box-shadow:0 8px 24px #1221292e}
+.rq-hero::before{background:linear-gradient(to left,#243a42 19%,#243a42f5 41%,#243a4270 68%,#243a4212),url(sakina-night-v274.svg) left 54%/68% auto no-repeat}
+.rq-row{box-shadow:0 3px 8px #12212924}.rq-round,.rq-filters button,.rq-timer button,.rq-switch{background:#2b424b}
+.rq-play,.rq-choice-grid button{background:var(--rq-gold);border-color:var(--rq-gold);color:#233039}
+.rq-choice-grid button:disabled{background:#2a3e46;color:#bfccca;border-color:var(--rq-line)}
+.rq-mini{background:#1e313a;border-color:#526770}.rq-mini::before{content:"";display:block;height:1px;background:#e5d7b030}
+#rq-dialog{background:#263c44;border-color:#667b7e} #rq-dialog::backdrop{background:#101c24cc}
+@media(max-width:460px){.rq-hero::before{background-size:auto,auto 119%;background-position:left center,left 50%;opacity:.76}}
+.rq-filters button[aria-pressed=true],.rq-timer button[aria-pressed=true]{background:var(--rq-gold);color:#233039;border-color:var(--rq-gold)}

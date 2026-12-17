@@ -678,11 +678,13 @@ html[data-theme="dark"] .ln-top button{background:#33333f;color:#eee}
 .wl-hearts i svg{display:block;width:1em;height:1em;filter:drop-shadow(0 0 1px #fff9)}
 @keyframes wlHeart{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}18%{opacity:.59}55%{opacity:.59}100%{transform:translate(var(--dx),var(--dy)) scale(1.02) rotate(var(--r));opacity:0}}
 .wl-firework{position:absolute;width:0;height:0}
-.wl-trail{position:absolute;width:3px;height:33px;border-radius:5px;background:linear-gradient(currentColor,#fff9,transparent);box-shadow:0 0 3px #fff7;opacity:0;will-change:transform,opacity;animation:wlTrail .36s cubic-bezier(.39,.47,.37,1) var(--wait) both}
-@keyframes wlTrail{0%{opacity:0;transform:translate(-8px,var(--lift)) scale(.6)}22%{opacity:.65}80%{opacity:.83}100%{opacity:0;transform:translate(0,0) scale(.83)}}
-.wl-spark{position:absolute;width:4px;height:13px;border-radius:50%;background:linear-gradient(transparent,currentColor 57%,currentColor 88%,#fff9);filter:drop-shadow(0 0 1px #fff8);opacity:0;will-change:transform,opacity;animation:wlSpark 1.22s cubic-bezier(.18,.63,.32,1) calc(var(--wait) + 360ms) both}
-.wl-spark-inner{width:3px;height:6px}
-@keyframes wlSpark{0%{opacity:0;transform:translate(0,0) rotate(var(--angle)) scale(.3)}27%{opacity:.91}60%{opacity:.69}100%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle)) scale(.85)}}
+.wl-trail{position:absolute;width:5px;height:43px;border-radius:7px;background:linear-gradient(currentColor 10%,#fff4a5 34%,transparent);filter:drop-shadow(0 0 2px #6e3154aa);opacity:0;will-change:transform,opacity;animation:wlTrail .36s cubic-bezier(.39,.47,.37,1) var(--wait) both}
+@keyframes wlTrail{0%{opacity:0;transform:translate(-10px,var(--lift)) scale(.55)}22%{opacity:.83}80%{opacity:.9}100%{opacity:0;transform:translate(0,0) scale(.87)}}
+.wl-light{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff7c0bb,currentColor 23%,transparent 69%);opacity:0;animation:wlGlow .64s ease-out calc(var(--wait) + 350ms) both}
+@keyframes wlGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}32%{opacity:.66}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+.wl-spark{position:absolute;width:5px;height:17px;border-radius:70%;background:linear-gradient(transparent,currentColor 39%,currentColor 80%,#fff0ac 96%);filter:drop-shadow(0 0 1px #64304fc0);opacity:0;will-change:transform,opacity;animation:wlSpark 1.26s cubic-bezier(.18,.63,.32,1) calc(var(--wait) + 360ms) both}
+.wl-spark-inner{width:4px;height:8px}
+@keyframes wlSpark{0%{opacity:0;transform:translate(0,0) rotate(var(--angle)) scale(.35)}27%{opacity:.95}65%{opacity:.79}100%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle)) scale(.9)}}
 @media(prefers-reduced-motion:reduce){.wl-hearts{display:none!important}}
 /* keep the header inside narrow phones (search input has an intrinsic min width) */
 .ek-search{min-width:0}.ek-search input{min-width:0;width:100%}

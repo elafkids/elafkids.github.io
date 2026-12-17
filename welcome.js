@@ -9,13 +9,14 @@
   var HEARTS = ['#f777a5','#e85485','#f49ec7','#f69094','#e86c9d','#f179b8'];
   var HEART_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>';
   function fireworks(box, wide){
-    var blooms=wide?[[19,47,0,'#d38f26','#f1aa36'],[82,49,360,'#cd438a','#a559cb']]:[[20,48,0,'#d38f26','#ebb641'],[80,52,360,'#cd438a','#a559cb']];
+    var blooms=wide?[[19,47,0,'#ed9c18','#ffd357'],[82,49,360,'#e25496','#d08fe5']]:[[19,48,0,'#ed9c18','#ffd357'],[81,52,360,'#e25496','#d08fe5']];
     blooms.forEach(function(b,j){
       var flower=document.createElement('span');flower.className='wl-firework';flower.style.left=b[0]+'%';flower.style.top=b[1]+'%';flower.style.setProperty('--wait',b[2]+'ms');flower.style.color=b[3];
-      var trail=document.createElement('span');trail.className='wl-trail';trail.style.setProperty('--lift',(wide?132:101)+'px');flower.appendChild(trail);
+      var trail=document.createElement('span');trail.className='wl-trail';trail.style.setProperty('--lift',(wide?164:121)+'px');flower.appendChild(trail);
+      var bloom=document.createElement('span');bloom.className='wl-light';flower.appendChild(bloom);
       for(var i=0;i<24;i++){
         var spark=document.createElement('span');var inner=i>=16;spark.className='wl-spark'+(inner?' wl-spark-inner':'');var angle=inner?((i-16)*45+22):i*22.5;
-        var a=(angle+j*12)*Math.PI/180;var r=(wide?(inner?36:64):(inner?26:46))+(i%3)*3;
+        var a=(angle+j*12)*Math.PI/180;var r=(wide?(inner?43:83):(inner?32:62))+(i%3)*3;
         spark.style.setProperty('--sx',Math.round(Math.cos(a)*r)+'px');spark.style.setProperty('--sy',Math.round(Math.sin(a)*r)+'px');spark.style.setProperty('--angle',(angle+j*12+90)+'deg');
         if(inner) spark.style.color=b[4];flower.appendChild(spark);
       }
@@ -48,8 +49,7 @@
     setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 3800);
   }
   var played = false, openingSound = null, heardOpening = false, visualTimer;
-  var fxUrl = '/welcome-fireworks.mp3?v=270';
-  var fxWithVoice = '/welcome-fireworks-elaf.mp3?v=270';
+  var fxWithVoice = '/welcome-fireworks-elaf.mp3?v=271';
   var welcomeVoice = '/welcome-elaf6.mp3';
   var evs = ['pointerup', 'touchend', 'click', 'keydown'];
   function off(){ evs.forEach(function(e){ document.removeEventListener(e, onTap, true); }); }
@@ -63,9 +63,9 @@
   function onTap(e){
     if (played || !e.isTrusted || (navigator.userActivation && !navigator.userActivation.isActive)) return;
     played = true; off();clearTimeout(visualTimer);
-    var completedSound=heardOpening && (!openingSound || openingSound.ended || openingSound.currentTime>.86);
+    if(heardOpening){burst(innerWidth<650?10:14,false);return;}
     if (openingSound) { openingSound.pause(); openingSound=null; }
-    if(motionAllowed() && !completedSound){
+    if(motionAllowed()){
       try {
         var a=new Audio(fxWithVoice);a.addEventListener('playing',tapBurst,{once:true});
         var p=a.play();if(p && p.catch)p.catch(function(){burst(innerWidth<650?10:14,false);playAudio(welcomeVoice);});
@@ -79,7 +79,7 @@
   function go(){ setTimeout(function(){
     if (played || !motionAllowed()) return;
     try {
-      var a=new Audio(fxUrl);openingSound=a;
+      var a=new Audio(fxWithVoice);openingSound=a;
       function silent(){if(openingSound!==a)return;clearTimeout(visualTimer);a.pause();openingSound=null;opening();}
       a.addEventListener('playing', function(){if(openingSound!==a)return;clearTimeout(visualTimer);heardOpening=true;opening();}, {once:true});
       visualTimer=setTimeout(silent,500);

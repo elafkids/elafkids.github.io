@@ -20,6 +20,17 @@
       <itunes:category text="Stories for Kids" />
     </itunes:category>
     <item>
+      <title>How does rain fall from the sky?</title>
+      <description>Yassin listens to the rain from home and learns with his mom how water vapor becomes clouds and raindrops.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Thu, 17 Dec 2026 23:42:55 +0000</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/en/how-rain</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/how-rain-en.m4a" type="audio/mp4" length="6120561" />
+      <itunes:duration>381</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>32</itunes:episode>
+    </item>
+    <item>
       <title>Why is the sea salty?</title>
       <description>Asser follows water on a map from rain to the sea and learns how salts get there.</description>
       <link>https://elafkids.com/reya-qalbak.html</link>

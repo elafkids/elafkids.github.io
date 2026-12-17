@@ -1,6 +1,6 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos are always fetched from the network (too large to cache).
-const CACHE = 'elafkids-shell-v207';
+const CACHE = 'elafkids-shell-v208';
 const SHELL = [
   './', './index.html', './home-stories.css', './home-stories.js', './home-install.js', './home-install.css', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './quran.html', './tour.html', './tour.js', './vendor/three.min.js', './quran.js', './quran-data.js', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './quiz-en-data.js', './quiz3d-data.js', './quiz3d/lion.webp',
   './quiz3d/sun.webp',
@@ -18,13 +18,14 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('elafkids-shell-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
+  if (url.pathname === '/version.txt' || /\.apk$/i.test(url.pathname)) return; // release checks and APKs must never be served from the offline cache
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (/\.(mp4|webm|mov|jpg|jpeg|png|webp)$/i.test(url.pathname)) return; // media: network only
   // network-first: always prefer fresh content, fall back to cache when offline

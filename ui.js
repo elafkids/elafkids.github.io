@@ -410,14 +410,14 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 265;
+var EK_BUILD = 266;
 (function(){
   function hardRefresh(){
     try{
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
         navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
       if (window.caches && caches.keys)
-        caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+        caches.keys().then(function(ks){ ks.filter(function(k){ return k.indexOf('elafkids-shell-') === 0; }).forEach(function(k){ caches.delete(k); }); });
     }catch(e){}
     var url = location.href.split('#')[0];
     url += (url.indexOf('?') >= 0 ? '&' : '?') + 'bust=' + Date.now();

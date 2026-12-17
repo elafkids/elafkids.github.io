@@ -76,6 +76,8 @@ function showSlide(i){
   if (!pv.currentSrc.endsWith(v.short)) {
     pv.src = v.short;
     pv.load();
+  } else if (pv.ended || pv.currentTime > 0) {
+    pv.currentTime = 0;
   }
   const attempt = ++playAttempt;
   pv.muted = !soundWanted;
@@ -245,6 +247,14 @@ showSlide(0);
     if (e.key === 'ArrowDown') { H = stage.clientHeight || 600; commit(1, 0); }
     else if (e.key === 'ArrowUp') { H = stage.clientHeight || 600; commit(-1, 0); }
   });
+  function autoNext(){
+    if (!pv.ended || busy || drag || document.hidden || cur >= N - 1 || document.getElementById('breakov').classList.contains('show')) return;
+    H = stage.clientHeight || 600;
+    commit(1, 0);
+  }
+  pv.addEventListener('ended', autoNext);
+  document.getElementById('breakok').addEventListener('click', autoNext);
+  stage.addEventListener('pointerup', autoNext);
   window.__ekShortsGo = function(d){ H = stage.clientHeight || 600; if (!busy) commit(d, 0); };
 })();
 

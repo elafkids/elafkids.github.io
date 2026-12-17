@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>ريح قلبك | إيلاف كيدز</title>
+    <link>https://elafkids.com/reya-qalbak.html</link>
+    <description>حكايات صوتية هادية قبل النوم من حياة الأنبياء والسيرة والصحابة، بالعربي المصري.</description>
+    <language>ar</language>
+    <atom:link href="https://elafkids.com/reya-qalbak/podcast/ar.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://elafkids.com/reya-qalbak/podcast/cover.jpg</url>
+      <title>ريح قلبك | إيلاف كيدز</title>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+    </image>
+    <itunes:author>إيلاف كيدز</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <itunes:type>episodic</itunes:type>
+    <itunes:image href="https://elafkids.com/reya-qalbak/podcast/cover.jpg" />
+    <itunes:category text="Kids &amp; Family">
+      <itunes:category text="Stories for Kids" />
+    </itunes:category>
+    <item>
+      <title>أبو طلحة وبستان بَيْرُحاء</title>
+      <description>حكاية عن أبو طلحة، وبستانه المفضل، وإزاي خلّى خيره يوصل لأهله.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 02:05:21 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/abu-talha</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/abu-talha-ar.m4a" type="audio/mp4" length="5358652" />
+      <itunes:duration>332</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>11</itunes:episode>
+    </item>
+    <item>
+      <title>ذكريات محمود وأم خالد</title>
+      <description>حكاية عن دلو ميّة وخَميصة مطرّزة وكلمة حلوة فضلوا في بال طفلين.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:59:13 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/childhood-memories</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/childhood-memories-ar.m4a" type="audio/mp4" length="5766441" />
+      <itunes:duration>358</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>10</itunes:episode>
+    </item>
+    <item>
+      <title>موقفان من ابتسامة النبي ﷺ</title>
+      <description>حكاية عن ابتسامة النبي ﷺ في موقف مع أنس وموقف تاني مع عمر.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:55:52 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/two-smiles</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/two-smiles-ar.m4a" type="audio/mp4" length="5995471" />
+      <itunes:duration>371</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>9</itunes:episode>
+    </item>
+    <item>
+      <title>نصيحة أم سلمة يوم الحُديبية</title>
+      <description>حكاية عن نصيحة أم سلمة، وإزاي النبي ﷺ بدأ بنفسه بعد الصلح.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:51:22 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/hudaybiyyah</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/hudaybiyyah-ar.m4a" type="audio/mp4" length="5623178" />
+      <itunes:duration>348</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>8</itunes:episode>
+    </item>
+    <item>
+      <title>الأنصار بعد حُنين</title>
+      <description>حكاية عن الأنصار، وإزاي سمع النبي ﷺ سؤالهم وطمّن قلوبهم بعد حُنين.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:48:32 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/hunayn</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/hunayn-ar.m4a" type="audio/mp4" length="5706276" />
+      <itunes:duration>354</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>7</itunes:episode>
+    </item>
+    <item>
+      <title>كعب بن مالك والصدق بعد تبوك</title>
+      <description>حكاية عن اختيار الصدق لما الاعتذار يكون صعب.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:38:08 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/kab</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/kab-ar.m4a" type="audio/mp4" length="5892564" />
+      <itunes:duration>365</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>6</itunes:episode>
+    </item>
+    <item>
+      <title>أبو عُمير والعصفور</title>
+      <description>حكاية عن اهتمام النبي ﷺ بطفل وبالعصفور اللي كان بيلعب معاه.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:31:03 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/abu-umayr</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/abu-umayr-ar.m4a" type="audio/mp4" length="5819410" />
+      <itunes:duration>361</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>5</itunes:episode>
+    </item>
+    <item>
+      <title>داود وعمل إيده</title>
+      <description>حكاية عن قيمة الشغل والكسب من عمل الإيد.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:31:03 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/dawud</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/dawud-ar.m4a" type="audio/mp4" length="5676126" />
+      <itunes:duration>352</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>4</itunes:episode>
+    </item>
+    <item>
+      <title>بلال والصلاة بعد الوضوء</title>
+      <description>حكاية عن بلال، وإزاي حافظ على الصلاة بعد الوضوء.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:31:03 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/bilal</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/bilal-ar.m4a" type="audio/mp4" length="5228885" />
+      <itunes:duration>324</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>3</itunes:episode>
+    </item>
+    <item>
+      <title>جابر وأكل الخندق</title>
+      <description>حكاية عن كرم جابر وبركة الأكل لما شاركه مع غيره.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:21:18 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/jabir</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/jabir-ar.m4a" type="audio/mp4" length="6755702" />
+      <itunes:duration>419</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>2</itunes:episode>
+    </item>
+    <item>
+      <title>سلمان وأبو الدرداء</title>
+      <description>حكاية عن الصحبة، وإزاي ندي وقت للصلاة والراحة والناس اللي بنحبهم.</description>
+      <link>https://elafkids.com/reya-qalbak.html</link>
+      <pubDate>Fri, 18 Dec 2026 01:21:18 +0400</pubDate>
+      <guid isPermaLink="false">https://elafkids.com/reya-qalbak/podcast/ar/salman</guid>
+      <enclosure url="https://elafkids.com/reya-qalbak/podcast/episodes/salman-ar.m4a" type="audio/mp4" length="6761215" />
+      <itunes:duration>419</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>1</itunes:episode>
+    </item>
+  </channel>
+</rss>

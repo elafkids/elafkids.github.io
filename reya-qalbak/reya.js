@@ -4,11 +4,14 @@
   const audio = $('audio'), dialog = $('dialog'), seek = $('seek');
   const EPISODES = [
     { id:'salman', art:'salman.svg', ref:'https://sunnah.com/bukhari:1968', n:'1968', ar:{title:'سلمان وأبو الدرداء', kind:'من حياة الصحابة', summary:'حكاية عن الصحبة، وإزاي ندي وقت للصلاة والراحة والناس اللي بنحبهم.', file:'salman-ar.mp4', seconds:418.929}, en:{title:'Salman and Abu al-Darda', kind:'From the lives of the Companions', summary:'A story about friendship and making time for prayer, rest, and the people we love.', file:'salman-en.mp4', seconds:368.400} },
-    { id:'jabir', art:'jabir.svg', ref:'https://sunnah.com/bukhari:4102', n:'4102', ar:{title:'جابر وأكل الخندق', kind:'من السيرة · الخندق', summary:'حكاية عن كرم جابر وبركة الأكل لما شاركه مع غيره.', file:'jabir-ar.mp4', seconds:418.502}, en:{title:'Jabir’s Meal at al-Khandaq', kind:'From the Seerah · The Trench', summary:'A story about Jabir’s generosity and the blessing of a shared meal.', file:'jabir-en.mp4', seconds:349.520} }
+    { id:'jabir', art:'jabir.svg', ref:'https://sunnah.com/bukhari:4102', n:'4102', ar:{title:'جابر وأكل الخندق', kind:'من السيرة · الخندق', summary:'حكاية عن كرم جابر وبركة الأكل لما شاركه مع غيره.', file:'jabir-ar.mp4', seconds:418.502}, en:{title:'Jabir’s Meal at al-Khandaq', kind:'From the Seerah · The Trench', summary:'A story about Jabir’s generosity and the blessing of a shared meal.', file:'jabir-en.mp4', seconds:349.520} },
+    {"id":"bilal", "art":"bilal.svg", "ref":"https://sunnah.com/bukhari:1149", "n":"1149", "ar":{"title":"بلال والصلاة بعد الوضوء", "kind":"من حياة الصحابة", "summary":"حكاية عن بلال، وإزاي حافظ على الصلاة بعد الوضوء.", "file":"bilal-ar.mp4", "seconds":323.52}, "en":{"title":"Bilal’s Prayer After Wudu", "kind":"From the lives of the Companions", "summary":"A story about Bilal’s quiet habit of praying after wudu.", "file":"bilal-en.mp4", "seconds":317.68}},
+    {"id":"dawud", "art":"dawud.svg", "ref":"https://sunnah.com/bukhari:2072", "n":"2072", "ar":{"title":"داود وعمل إيده", "kind":"من حياة الأنبياء", "summary":"حكاية عن قيمة الشغل والكسب من عمل الإيد.", "file":"dawud-ar.mp4", "seconds":351.68}, "en":{"title":"Dawud and the Work of His Hands", "kind":"From the lives of the Prophets", "summary":"A story about the dignity of earning a living through your own work.", "file":"dawud-en.mp4", "seconds":336.72}},
+    {"id":"abu-umayr", "art":"abu-umayr.svg", "ref":"https://sunnah.com/bukhari:6203", "n":"6203", "ar":{"title":"أبو عُمير والعصفور", "kind":"من السيرة", "summary":"حكاية عن اهتمام النبي ﷺ بطفل وبالعصفور اللي كان بيلعب معاه.", "file":"abu-umayr-ar.mp4", "seconds":361.4}, "en":{"title":"Abu Umayr and the Little Bird", "kind":"From the Seerah", "summary":"A story about how the Prophet ﷺ took an interest in a child and his little bird.", "file":"abu-umayr-en.mp4", "seconds":365.12}}
   ];
   const I18N = {
-    ar:{home:'إيلاف كيدز', prophets:'قصص الأنبياء', kicker:'حكايات صوتية قبل النوم', title:'ريح قلبك', intro:'حكايات هادية من السيرة وحياة الصحابة، بصوت مصري.', library:'مكتبة الحكايات', all:'الكل', saved:'المفضلة', filter:'عرض الحكايات', empty:'لسه مافيش حكايات في المفضلة. دوس على القلب جنب الحكاية عشان تحفظها.', store:'المفضلة بتتحفظ في نفس المتصفح بس.', sessionStore:'المفضلة هتفضل موجودة طول ما الصفحة مفتوحة.', footer:'فيديوهات قصص الأنبياء', player:'المشغّل المصغّر', close:'ارجع للمكتبة', seek:'موضع التشغيل', back:'ارجع ١٥ ثانية', forward:'قدّم ١٥ ثانية', progress:'تقدّم الحكاية', timer:'مؤقت إيقاف الصوت', timerGroup:'اختيار مدة المؤقت', minutes:['مقفول','٥ دقايق','١٠ دقايق','١٥ دقيقة'], armed:'المؤقت شغّال', stopped:'الصوت وقف بالمؤقت.', finished:'الحكاية خلصت.', source:'مصدر الحكاية', book:'صحيح البخاري', play:'شغّل', pause:'وقّف مؤقتًا:', save:'احفظ في المفضلة:', unsave:'شيل من المفضلة:', audioError:'ما قدرناش نشغّل الصوت. جرّب تاني.'},
-    en:{home:'Elaf Kids', prophets:'Prophet Stories', kicker:'Bedtime audio stories', title:'Reyah Qalbak', intro:'Gentle stories from the life of Prophet Muhammad ﷺ and his companions.', library:'Story library', all:'All stories', saved:'Favorites', filter:'Filter stories', empty:'No favorites yet. Tap the heart next to a story to save it.', store:'Favorites are saved only in this browser.', sessionStore:'Favorites will stay until you close this page.', footer:'Prophet Stories videos', player:'Mini player', close:'Back to the library', seek:'Playback position', back:'Back 15 seconds', forward:'Forward 15 seconds', progress:'Story progress', timer:'Sleep timer', timerGroup:'Choose a sleep timer', minutes:['Off','5 min','10 min','15 min'], armed:'Sleep timer is on', stopped:'The sleep timer paused the story.', finished:'The story is finished.', source:'Story source', book:'Sahih al-Bukhari', play:'Play', pause:'Pause', save:'Add to favorites:', unsave:'Remove from favorites:', audioError:'Audio could not play. Try again.'}
+    ar:{home:'إيلاف كيدز', prophets:'قصص الأنبياء', kicker:'حكايات صوتية قبل النوم', title:'ريح قلبك', intro:'حكايات هادية من حياة الأنبياء والسيرة والصحابة، بصوت مصري.', library:'مكتبة الحكايات', all:'الكل', saved:'المفضلة', filter:'عرض الحكايات', empty:'لسه مافيش حكايات في المفضلة. دوس على القلب جنب الحكاية عشان تحفظها.', store:'المفضلة بتتحفظ في نفس المتصفح بس.', sessionStore:'المفضلة هتفضل موجودة طول ما الصفحة مفتوحة.', footer:'فيديوهات قصص الأنبياء', player:'المشغّل المصغّر', close:'ارجع للمكتبة', seek:'موضع التشغيل', back:'ارجع ١٥ ثانية', forward:'قدّم ١٥ ثانية', progress:'تقدّم الحكاية', timer:'مؤقت إيقاف الصوت', timerGroup:'اختيار مدة المؤقت', minutes:['مقفول','٥ دقايق','١٠ دقايق','١٥ دقيقة'], armed:'المؤقت شغّال', stopped:'الصوت وقف بالمؤقت.', finished:'الحكاية خلصت.', source:'مصادر الحكاية', transcript:'اقرا الحكاية', book:'صحيح البخاري', muslim:'صحيح مسلم', play:'شغّل', pause:'وقّف مؤقتًا:', save:'احفظ في المفضلة:', unsave:'شيل من المفضلة:', audioError:'ما قدرناش نشغّل الصوت. جرّب تاني.'},
+    en:{home:'Elaf Kids', prophets:'Prophet Stories', kicker:'Bedtime audio stories', title:'Reyah Qalbak', intro:'Gentle stories from the lives of the prophets, the Seerah, and the Companions.', library:'Story library', all:'All stories', saved:'Favorites', filter:'Filter stories', empty:'No favorites yet. Tap the heart next to a story to save it.', store:'Favorites are saved only in this browser.', sessionStore:'Favorites will stay until you close this page.', footer:'Prophet Stories videos', player:'Mini player', close:'Back to the library', seek:'Playback position', back:'Back 15 seconds', forward:'Forward 15 seconds', progress:'Story progress', timer:'Sleep timer', timerGroup:'Choose a sleep timer', minutes:['Off','5 min','10 min','15 min'], armed:'Sleep timer is on', stopped:'The sleep timer paused the story.', finished:'The story is finished.', source:'Story sources', transcript:'Read the story', book:'Sahih al-Bukhari', muslim:'Sahih Muslim', play:'Play', pause:'Pause', save:'Add to favorites:', unsave:'Remove from favorites:', audioError:'Audio could not play. Try again.'}
   };
   const available = (code) => EPISODES.every(ep => ep[code]?.file && ep[code]?.seconds > 300);
   const key = 'ek-reya-favorites-v1';
@@ -21,7 +24,7 @@
   const posKey = (ep) => `${lang}/${ep.id}`;
   function playLabel(btn, on, title) { btn.textContent = on ? 'Ⅱ' : '▶'; btn.setAttribute('aria-label', `${on ? t().pause : t().play} ${title}`); }
   function localize() {
-    for(const [id, k] of Object.entries({kicker:'kicker',title:'title',intro:'intro',library:'library',all:'all',saved:'saved',empty:'empty',prophets:'prophets','timer-label':'timer','source-label':'source'})) $(id).textContent = t()[k];
+    for(const [id, k] of Object.entries({kicker:'kicker',title:'title',intro:'intro',library:'library',all:'all',saved:'saved',empty:'empty',prophets:'prophets','timer-label':'timer','source-label':'source','transcript-label':'transcript'})) $(id).textContent = t()[k];
     document.querySelector('.rq-home').lastChild.textContent = t().home;
     $('footer').querySelector('a').textContent = t().footer;
     $('store').textContent = canStore ? t().store : t().sessionStore;
@@ -65,7 +68,7 @@
     if (dialog.open) dialog.close();
     current=null; detail=null; audio.removeAttribute('src'); audio.load(); lang=null; setTimer(0); onlySaved=false;
     $('mini').hidden=true; $('library-section').hidden=true; $('footer').hidden=true; $('switch').hidden=true; $('choices').hidden=false; $('message').hidden=true;
-    document.documentElement.lang='ar'; document.documentElement.dir='rtl'; localize(); $('intro').textContent='حكايات هادية من السيرة وحياة الصحابة.';
+    document.documentElement.lang='ar'; document.documentElement.dir='rtl'; localize(); $('intro').textContent='حكايات هادية من حياة الأنبياء والسيرة والصحابة.';
     $('choose-title').tabIndex=-1; $('choose-title').focus();
   }
   function setEpisode(ep) {
@@ -73,7 +76,6 @@
     if(current){position.set(posKey(current),audio.currentTime);audio.pause();}
     current=ep;
     audio.src=`reya-qalbak/${ep[lang].file}`;
-    if (dialog.open && detail===ep) showDetail(ep);
     draw();
   }
   function showError(text) { $('message').textContent=text; $('message').hidden=false; }
@@ -85,11 +87,18 @@
     const thisLang=lang; audio.play().catch(err=>{if(err.name!=='AbortError'&&current===ep&&lang===thisLang) showError(t().audioError);});
   }
   function openDetail(ep, from) {
-    detail=ep; showDetail(ep); opener=from; dialog.showModal(); draw();
+    detail=ep; showDetail(ep); opener=from; dialog.showModal(); dialog.scrollTop=0; draw();
   }
   function showDetail(ep) {
     const d=ep[lang]; $('detail-title').textContent=d.title; $('summary').textContent=d.summary;
-    $('art').src=`reya-qalbak/${ep.art}`; $('source').href=ep.ref; $('source').textContent=`${t().book} ${ep.n}`;
+    $('art').src=`reya-qalbak/${ep.art}`;
+    const extras={bilal:[['bukhari','3754']], 'abu-umayr':[['bukhari','6129'],['muslim','2150']]};
+    const refs=[['bukhari',ep.n,ep.ref],...(extras[ep.id]||[])];
+    const sources=$('source-links'); sources.replaceChildren(); sources.closest('details').open=false;
+    for(const [book,n,url] of refs){const li=document.createElement('li'), a=document.createElement('a'); a.href=url||`https://sunnah.com/${book}:${n}`;a.target='_blank';a.rel='noopener noreferrer'; a.textContent=book==='bukhari'?t().book:t().muslim;const number=document.createElement('bdi');number.dir='ltr';number.textContent=n;a.append(' ',number);li.append(a);sources.append(li);}
+    const blocks=(typeof REYAH_TRANSCRIPTS==='object'?REYAH_TRANSCRIPTS[ep.id]?.[lang]:null)||[];
+    $('transcript').hidden=blocks.length===0; $('transcript').open=false; const dest=$('transcript-body'); dest.replaceChildren();
+    for(const text of blocks){const para=document.createElement('p'); para.textContent=text;dest.append(para);}
     $('timer-status').textContent=timerStatus;
   }
   function draw() {

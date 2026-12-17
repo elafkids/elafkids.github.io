@@ -15,3 +15,4 @@ body{background:radial-gradient(ellipse at 50% -14rem,#293f46 0,transparent 59re
 #rq-dialog{background:#263c44;border-color:#667b7e} #rq-dialog::backdrop{background:#101c24cc}
 @media(max-width:460px){.rq-hero::before{background-size:auto,auto 119%;background-position:left center,left 50%;opacity:.76}}
 .rq-filters button[aria-pressed=true],.rq-timer button[aria-pressed=true]{background:var(--rq-gold);color:#233039;border-color:var(--rq-gold)}
+#rq-transcript-body{line-height:1.8;color:var(--rq-sub);font-size:.94rem}#rq-source-links{padding-inline-start:1.55em;margin:0 0 .6em}#rq-source-links a{min-height:44px;display:inline-flex;align-items:center;gap:4px}

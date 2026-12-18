@@ -2,7 +2,13 @@ const grid = document.getElementById('grid');
 const chipsEl = document.getElementById('chips');
 const q = document.getElementById('q');
 const params = new URLSearchParams(location.search);
-let cat = params.get('cat') || 'الكل';
+const requestedCategory = params.get('cat');
+let cat = CATS.includes(requestedCategory) ? requestedCategory : 'الكل';
+if (requestedCategory && cat !== requestedCategory) {
+  const url = new URL(location.href);
+  url.searchParams.delete('cat');
+  history.replaceState(history.state, '', url);
+}
 let view = params.get('view') || '';
 
 function card(v, prog){

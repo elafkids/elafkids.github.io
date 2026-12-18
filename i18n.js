@@ -102,7 +102,6 @@
     'مشكلة في الاتصال.. جرّب تاني': 'Connection problem.. try again',
     'الكل': 'All', 'كارتون': 'Cartoons', 'أغاني أطفال': 'Kids Songs',
     'قصص قبل النوم': 'Bedtime Stories', 'قصص الأنبياء': 'Prophet Stories',
-    'تعليم الحروف': 'Learn Letters', 'تعليم الأرقام': 'Learn Numbers',
     'تعليم الإنجليزية': 'Learn English', 'رسم وتلوين': 'Drawing & Coloring',
     'علوم للأطفال': 'Science for Kids', 'عالم الحيوانات': 'Animal World',
     'حروف وأرقام': 'Letters & Numbers', 'أرقام': 'Numbers', 'مغامرات': 'Adventures',

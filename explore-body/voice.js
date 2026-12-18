@@ -1,6 +1,6 @@
 'use strict';
 const atlasVoice=(()=>{
- const audioVersion='329';
+ const audioVersion='330';
  const player=new Audio();player.preload='none';let id='',button,status,seq=0;
  const paint=(state,text='')=>{if(!button?.isConnected)return;button.dataset.state=state;button.setAttribute('aria-pressed',String(state==='playing'));button.querySelector('.atlas-voice-label').textContent=state==='playing'?'وقّف الشرح':state==='loading'?'الصوت بيحمّل…':'اسمع الشرح بصوت إيلاف';status.textContent=text;};
  const stop=()=>{seq++;if(!player.paused)player.pause();if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}id='';paint('idle');};

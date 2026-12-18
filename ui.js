@@ -376,6 +376,7 @@ const EK_SVG = {
       sitem('quran.html', '<svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 4h4v7l-2-1.5L8 11z"/></svg>', 'قرآن كريم', page === 'quran') +
       sitem('tour.html', '<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v10l-8 4-8-4zm8-1.8L6.6 8.9 12 11.6l5.4-2.7z"/></svg>', 'لف جوه الحرم المكي 🕋', page === 'tour') +
       sitem('games.html', '<svg viewBox="0 0 24 24"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>', 'الألعاب 🎮', page === 'games') +
+      sitem('explore-body/', '<svg viewBox="0 0 24 24"><path d="M12 12c-4-4-8-1-8 3 0 4 4 6 8 7 4-1 8-3 8-7 0-4-4-7-8-3z"/><circle cx="12" cy="5" r="3"/></svg>', 'استكشف جسمك', false) +
       sitem('index.html?view=series', '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm2-4h12v2H6zm14 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-10 9v-6l5 3z"/></svg>', 'المسلسلات 🍿', false) +
       sitem('tv/', '<svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18z"/></svg>', 'وضع التلفزيون 📺', false) +
       sitem('index.html?view=channels', '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', 'القنوات 📺', false) +
@@ -410,7 +411,7 @@ const EK_SVG = {
 })();
 
 // ---- Build watchdog: makes sure every browser picks up new versions ----
-var EK_BUILD = 317;
+var EK_BUILD = 318;
 (function(){
   function hardRefresh(){
     try{

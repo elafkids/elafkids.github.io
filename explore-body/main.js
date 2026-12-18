@@ -32,11 +32,11 @@ function list(){
 }
 function detail(){
  let p=parts[active],b=neuro.includes(active),all=active==='body'
- if(all){card.innerHTML='';toggleInfo(false);return}
+ if(all){atlasVoice.stop();card.innerHTML='';toggleInfo(false);return}
  let links=b?ref('https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain','تشريح المخ · جونز هوبكنز')+ref('https://pmc.ncbi.nlm.nih.gov/articles/PMC6754743/','مناطق اللغة والحركة في المخ'):ref('https://my.clevelandclinic.org/health/body/human-body-anatomy','جسم الإنسان · كليفلاند كلينك')
  let parent=b&&active!=='brain'?'brain':'body'
- card.innerHTML='<div class="toprow"><span class="category">'+systems[systemIndex()].title+'</span><button id="dismiss" aria-label="خبي الشرح">'+icon('x')+'</button></div><h1 class="'+(p.ar.length>16?'long':'')+'">'+p.ar+'</h1><div class="en" lang="en">'+p.en+'</div><p>'+p.info+'</p><details><summary>المصادر '+icon('chev')+'</summary>'+links+'<button id="credits">مصادر المجسمات والحقوق</button></details>'+gotoBtn(parent,'parent',icon(parent==='brain'?'cube':'person')+(parent==='brain'?'المخ كله':'الجسم كله'))
- toggleInfo(true);card.scrollTop=0
+ card.innerHTML='<div class="toprow"><span class="category">'+systems[systemIndex()].title+'</span><button id="dismiss" aria-label="خبي الشرح">'+icon('x')+'</button></div><h1 class="'+(p.ar.length>16?'long':'')+'">'+p.ar+'</h1><div class="en" lang="en">'+p.en+'</div><p class="atlas-explanation">'+p.info+'</p><button class="atlas-voice-button" type="button" data-state="idle" aria-pressed="false"><svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg><svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.5"/></svg><span class="atlas-voice-label">اسمع الشرح بصوت إيلاف</span></button><div class="atlas-voice-status" role="status"></div><details><summary>المصادر '+icon('chev')+'</summary>'+links+'<button id="credits">مصادر المجسمات والحقوق</button></details>'+gotoBtn(parent,'parent',icon(parent==='brain'?'cube':'person')+(parent==='brain'?'المخ كله':'الجسم كله'))
+ atlasVoice.bind(active,card);toggleInfo(true);card.scrollTop=0
 }
 function soloText(){
  $('#single').hidden=['body','brain','skin'].includes(active)||(!solo&&models.length===1)
@@ -82,7 +82,7 @@ document.addEventListener('click',e=>{
  switch(target.id){
  case 'help':case 'credits':$('#about').showModal();break
  case 'find':search();break
- case 'dismiss':toggleInfo(false);break
+ case 'dismiss':atlasVoice.stop();toggleInfo(false);break
  case 'showInfo':toggleInfo(true);break
  case 'fold':toggleNav(false);break
  case 'showNav':toggleNav(true);break

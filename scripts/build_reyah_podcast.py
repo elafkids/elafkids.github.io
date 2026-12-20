@@ -84,12 +84,20 @@ def build(new_date=None):
         for i,ep in reversed(list(enumerate(entries,1))):
             e=ep[lang]
             filename = Path(e['file']).name
-            assert filename==f"{ep['id']}-{lang}.mp4" and re.fullmatch(r'[a-z0-9-]+\.mp4',filename)
-            encoded=source/e['file']
-            podcast=out/'episodes'/Path(filename).with_suffix('.m4a')
-            date=dates.get(filename,new_date)
-            assert encoded.is_file() and e['seconds']>=300 and date is not None and date.utcoffset() is not None, filename
-            if not podcast.is_file() or podcast.read_bytes()!=encoded.read_bytes(): shutil.copyfile(encoded,podcast)
+            stem=f"{ep['id']}-{lang}"
+            legacy=f'{stem}.mp4'
+            canonical=f'{stem}.m4a'
+            assert re.fullmatch(r'[a-z0-9-]+',stem)
+            podcast=out/'episodes'/canonical
+            date=dates.get(legacy,new_date)
+            assert e['seconds']>=300 and date is not None and date.utcoffset() is not None, filename
+            if e['file']==f'podcast/episodes/{canonical}':
+                assert podcast.is_file(), filename
+            else:
+                assert e['file']==legacy or (legacy=='abu-talha-en.mp4' and e['file']=='v284/abu-talha-en.mp4'), e['file']
+                encoded=source/legacy
+                assert encoded.is_file(), filename
+                if not podcast.is_file() or podcast.read_bytes()!=encoded.read_bytes(): shutil.copyfile(encoded,podcast)
             item=element(ch,'item')
             for tag,value in [('title',e['title']),('description',e['summary']),('link',SITE),('pubDate',email.utils.format_datetime(date))]: element(item,tag,value)
             element(item,'guid',f'{BASE}/reya-qalbak/podcast/{lang}/{ep["id"]}',isPermaLink='false')

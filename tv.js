@@ -209,6 +209,7 @@
   function back(){
     if (exitOpen()) { exitClose(); return true; }
     if (qMenuClose()) return true;
+    var scrub = activeScrub(); if (scrub && scrub.active() && scrub.pending()) { scrub.leave(); if(P)showOv(); return true; }
     if (playerOpen()) { closePlayer(); return true; }
     if (reyaView()) { reya().close(); render(); return true; }
     if (!stack.length) { exitAsk(); return true; }
@@ -216,7 +217,8 @@
   }
   function focus(el, instant){
     if (!el) return;
-    var old = $('.tvf.on'); if (old) old.classList.remove('on');
+    var old = $('.tvf.on'), scrub = activeScrub();
+    if (old && old !== el) { old.classList.remove('on'); if (scrub && scrub.el === old) { scrub.cancel(); if (document.activeElement === old) old.blur(); } }
     el.classList.add('on');
     var k = el.getAttribute('data-key'); if (k && !playerOpen() && !reyaView()) lastKey[cur.s + (cur.a.id || '')] = k;
     if (!playerOpen() && el.getAttribute('data-act') === 'play') warm(el);
@@ -329,6 +331,61 @@
     else if (a === 'n-cancel') { cancelNext(); }
   }
 
+  // ---------- shared TV seek bar ----------
+  function activeScrub(){ return P ? P.scrub : reyaView() ? reya().scrubber() : null; }
+  function makeScrub(el, media, fallback, redraw){
+    var to = null, from = null, repeatedAt = 0;
+    function duration(){return isFinite(media.duration)&&media.duration>0?media.duration:0;}
+    function seconds(){return to===null?media.currentTime:to;}
+    function active(){return el.classList.contains('on');}
+    function enter(old){if(!active()){from=old||fallback;focus(el);try{el.focus({preventScroll:true});}catch(e){}}redraw();}
+    function cancel(){to=null;repeatedAt=0;redraw();}
+    function leave(){var target=from&&document.documentElement.contains(from)&&!from.hidden?from:fallback;focus(target);}
+    function slide(delta,e){
+      var d=duration(); if(!d)return;
+      if(!e.repeat||!repeatedAt)repeatedAt=Date.now();
+      var step=e.repeat?(Date.now()-repeatedAt>1300?30:10):5;
+      to=Math.max(0,Math.min(d,Math.round(seconds())+step*delta));redraw();
+    }
+    function commit(){
+      var d=duration(); if(to===null||!d)return;
+      var dest=Math.max(0,Math.min(Math.max(0,d-.2),to)); to=null;repeatedAt=0;
+      try{media.currentTime=dest;}catch(e){}
+      redraw();
+    }
+    function point(e){
+      if(!e||!e.detail)return;
+      var rect=el.getBoundingClientRect(), d=duration();
+      if(!rect.width||!d)return;
+      to=(e.clientX-rect.left)/rect.width*d;commit();
+    }
+    function paint(total){
+      var d=duration(), value=seconds(), tick=d?Math.max(0,Math.min(100,value/d*100)):0;
+      el.querySelector('i').style.width=tick+'%';el.querySelector('u').style.left=tick+'%';
+      el.classList.toggle('tv-seek-pending',to!==null);
+      el.setAttribute('aria-disabled',String(!d));
+      el.setAttribute('aria-valuenow',String(Math.round(value||0)));
+      el.setAttribute('aria-valuemax',String(Math.round(d||total||0)));
+      el.setAttribute('aria-valuetext',fmt(value)+' / '+fmt(d||total||0));
+      var preview=el.querySelector('.tv-scrub-preview');
+      preview.textContent=to===null?'':fmt(to);preview.style.left=Math.min(97.5,Math.max(2.5,tick))+'%';
+      return value;
+    }
+    function key(e,dir){
+      if(!active())return false;
+      if(dir==='left'||dir==='right')slide(dir==='left'?-1:1,e);
+      else if(dir==='down')leave();
+      else if(dir==='up'){}
+      else if(e.keyCode===13||e.key==='Enter')commit();
+      else return false;
+      return true;
+    }
+    return {el:el,enter:enter,leave:leave,cancel:cancel,pending:function(){return to!==null;},active:active,point:point,paint:paint,key:key};
+  }
+  function scrubMarkup(key,label,hint,id,fill,knob,buffer){
+    return '<div class="tvf tv-scrub" data-key="'+key+'" data-act="tv-scrub" id="'+id+'" role="slider" tabindex="-1" aria-orientation="horizontal" aria-label="'+esc(label)+'" aria-describedby="'+id+'-hint" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="'+id+'-hint" class="tv-scrub-hint" dir="auto">'+esc(hint)+'</span><span class="tv-scrub-preview"></span><div class="tv-bar">'+(buffer?'<b id="'+buffer+'"></b>':'')+'<i id="'+fill+'"></i><u id="'+knob+'"></u></div></div>';
+  }
+
   // ---------- player ----------
   var P = null; // {v, vid, aud, hideT, saveT, nextT, ...}
   function playerOpen(){ return !!P; }
@@ -371,7 +428,7 @@
       '<div class="tv-spin" id="tvspin"></div><div class="tv-flash" id="tvflash">▶</div><div class="tv-err" id="tverr"></div>' +
       '<div class="tv-seek" id="tvseek"></div>' +
       '<div class="tv-ov" id="tvov"><div class="tt">' + esc(v.title) + '<small>' + (ser && v.ep ? esc(ser.title) + ' · ' + esc(epTxt(v)) : esc(v.cat || '')) + '</small></div>' +
-      '<div class="tv-ctl"><div class="tv-bar"><b id="tvbuf"></b><i id="tvbar"></i><u id="tvknob"></u></div>' +
+      '<div class="tv-ctl">' + scrubMarkup('pl:scrub','شريط التقدّم','حرّك بالسهمين، وبعدها دوس OK','tvprogress','tvbar','tvknob','tvbuf') +
       '<div class="tv-cb"><div class="tv-l">' +
       '<div class="tvf tv-btn tv-ic" data-key="pl:play" data-act="p-play" id="tvpp">⏸</div>' +
       '<div class="tvf tv-btn tv-ic" data-key="pl:prev" data-act="p-prev">⏮</div>' +
@@ -387,6 +444,7 @@
       '<div class="tv-next" id="tvnext"></div>';
     el.classList.add('show'); document.documentElement.classList.add('tv-playing');
     var vid = $('#tvvid'); P = { openT: Date.now(), v: v, vid: vid, aud: null, lang: startEn ? 'en' : 'ar', en: en, cc: 'off', hideT: 0, saveT: 0, nextT: 0, played: false };
+    P.scrub=makeScrub($('#tvprogress'),vid,$('#tvpp'),onTime);
     EK.hist[v.id] = Date.now(); EK.save('hist');
     function fitVid(){ try {
       var W = window.innerWidth || 1920, H = window.innerHeight || 1080, vw = vid.videoWidth || 360, vh = vid.videoHeight || 640, k = Math.min(W / vw, H / vh), w = Math.round(vw * k), h = Math.round(vh * k);
@@ -396,7 +454,7 @@
     vid.addEventListener('loadedmetadata', function(){
       /* TV: always start from 0 (no stale resume seek) */
       var t2 = $('#tvt2'); if (t2 && vid.duration) t2.textContent = fmt(vid.duration);
-      setCC('off');
+      setCC('off'); onTime();
     });
     vid.loop = localStorage.getItem('ek-repeat') === 'on';
     vid.addEventListener('timeupdate', onTime);
@@ -446,8 +504,8 @@
   }
   function onTime(){
     if (!P) return; var vid = P.vid, d = vid.duration || 0;
-    var b = $('#tvbar'); if (b && d) { var pc = (vid.currentTime / d * 100) + '%'; b.style.width = pc; var kb = $('#tvknob'); if (kb) kb.style.left = pc; }
-    var t1 = $('#tvt1'); if (t1) t1.textContent = fmt(vid.currentTime);
+    var time=P.scrub?P.scrub.paint(d):vid.currentTime;
+    var t1 = $('#tvt1'); if (t1) t1.textContent = fmt(time);
     audSync(false);
   }
   function saveNow(){
@@ -456,7 +514,7 @@
   }
   function showOv(keep){
     var ov = $('#tvov'); if (!ov) return; ov.classList.add('show'); clearTimeout(P && P.hideT);
-    if (P && !keep) P.hideT = setTimeout(function(){ if (P && !P.vid.paused) ov.classList.remove('show'); }, 5000);
+    if (P && !keep && !(P.scrub&&P.scrub.active())) P.hideT = setTimeout(function(){ if (P && !P.vid.paused) ov.classList.remove('show'); }, 5000);
   }
   function ovShown(){ var ov = $('#tvov'); return ov && ov.classList.contains('show'); }
   function togglePlay(){ if (!P) return; P.userT = Date.now(); if (Date.now() - P.openT < 3500 && !P.vid.paused) return; /* ignore the impatient / duplicate OK press right after start */ if (P.vid.error) { var u = P.vid.currentSrc || P.v.src; P.vid.src = P.v.src; P.vid.load(); } if (P.vid.paused) { var p = P.vid.play(); if (p && p.catch) p.catch(function(){}); } else P.vid.pause(); }
@@ -577,6 +635,14 @@
     var k = e.keyCode, d = k === 37 ? 'left' : k === 38 ? 'up' : k === 39 ? 'right' : k === 40 ? 'down' : null;
     if (isBack(e)) { if (back()) e.preventDefault(); return; }
     if (reyaView() && (k === 413 || e.key === 'MediaStop')) { reya().close(); render(); e.preventDefault(); return; }
+    var scrub=activeScrub(), focused=$('.tvf.on'), nextPanel=$('#tvnext');
+    if(scrub&&!$('#tvqm')&&!(nextPanel&&nextPanel.classList.contains('show'))){
+      if(scrub.key(e,d)){if(P)showOv();e.preventDefault();return;}
+      if(d==='up'&&(P||focused&&focused.closest('.tvrq-primary'))){
+        if(P)showOv(true);
+        scrub.enter(P&&(!focused||!focused.closest('#tvplayer'))?$('#tvpp'):focused);e.preventDefault();return;
+      }
+    }
     if (reyaView() && reya().keydown(e)) { e.preventDefault(); return; }
     if (P) {
       if (k === 415 || k === 19 || k === 179 || e.key === 'MediaPlayPause' || e.key === 'MediaPlay' || e.key === 'MediaPause') { togglePlay(); showOv(); e.preventDefault(); return; }
@@ -600,11 +666,11 @@
     if (k === 13 || k === 32) { var el = $('.tvf.on'); if (el) { act(el); e.preventDefault(); } }
   });
   root.addEventListener('click', function(e){ var el = e.target.closest('.tvf'); if (el) { focus(el); act(el); } });
-  document.addEventListener('click', function(e){ var ex = e.target.closest('#tvexit .tvf'); if (ex) { focus(ex); act(ex); return; } var el = e.target.closest('#tvplayer .tvf, #tvrqPlayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
-  document.addEventListener('mouseover', function(e){ var el = e.target.closest('#tv .tvf, #tvrqPlayer .tvf'); if (el && !el.classList.contains('on')) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
+  document.addEventListener('click', function(e){ var ex = e.target.closest('#tvexit .tvf'); if (ex) { focus(ex); act(ex); return; } var el = e.target.closest('#tvplayer .tvf, #tvrqPlayer .tvf'); if (el) { if(el.getAttribute('data-act')==='tv-scrub'){var scrub=activeScrub();if(scrub){scrub.enter($('.tvf.on'));scrub.point(e);if(P)showOv(true);}return;} focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
+  document.addEventListener('mouseover', function(e){ var el = e.target.closest('#tv .tvf, #tvrqPlayer .tvf'); if (el && !el.classList.contains('on') && !(activeScrub()&&activeScrub().active())) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
   try { if (window.tizen && tizen.tvinputdevice) ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'].forEach(function(k){ try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); } catch (e) {}
 
-  window.EKTV = { render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P || (reyaView() ? {vid:reya().media()} : null); }, closePlayer: function(){ if (reyaView()) { reya().close(); render(); } else closePlayer(); } };
+  window.EKTV = { scrub:makeScrub, scrubMarkup:scrubMarkup, render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P || (reyaView() ? {vid:reya().media()} : null); }, closePlayer: function(){ if (reyaView()) { reya().close(); render(); } else closePlayer(); } };
 
   // ---------- boot ----------
   try { if (/Web0S|webOS|NetCast|SmartTV/i.test(navigator.userAgent)) document.documentElement.classList.add('tv-os'); } catch (e) {}

@@ -33,8 +33,8 @@
     if(!player) return;
     var a=player.audio, d=a.duration, p=a.currentTime, s=t(), b=node('[data-act="rq-play"]'), time=node('#tvrqTime');
     b.textContent=a.paused?s.play:s.pause;
-    time.textContent=van(p)+' / '+van(Math.round(isFinite(d)&&d>0?d:player.ep[lang].seconds));
-    node('#tvrqBar').style.width=(d>0?Math.min(100,p/d*100):0)+'%';
+    var full=isFinite(d)&&d>0?d:player.ep[lang].seconds;
+    time.textContent=van(player.scrub?player.scrub.paint(full):p)+' / '+van(Math.round(full));
     var fav=node('[data-act="rq-fav"]'), on=!!saved[player.ep.id]; fav.textContent=on?s.unsave:s.save; fav.setAttribute('aria-pressed',String(on));
     var left=player.deadline?Math.max(0,Math.ceil((player.deadline-Date.now())/1000)):0;
     node('#tvrqTimer').textContent=s.timer+': '+(player.deadline?van(left):timerMin?timerMin+' '+s.min:s.off);
@@ -58,6 +58,7 @@
     var nextButton=node('[data-act="rq-next"]'); nextButton.hidden=p.queue.indexOf(ep)+1>=p.queue.length;
     if(nextButton.hidden&&nextButton.classList.contains('on'))window.EKTV.focus(node('[data-act="rq-play"]'));
     p.audio.src='/reya-qalbak/'+ep[lang].file;
+    if(p.scrub)p.scrub.cancel();
     status(t().loading); sync();
   }
   function next(){
@@ -69,9 +70,10 @@
   function open(ep){
     if(player || !ep) return;
     var s=t(), d=document.createElement('section'); d.id='tvrqPlayer'; d.dir=lang==='en'?'ltr':'rtl'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','tvrqTitle');
-    d.innerHTML='<div class="tvrq-now"><img id="tvrqArt" width="300" height="300" alt=""><div><p class="tvrq-kicker">'+es(s.playing)+'</p><h1 id="tvrqTitle"></h1><p id="tvrqSummary"></p></div></div><div class="tvrq-track"><div><i id="tvrqBar"></i></div><span id="tvrqTime"></span></div><div class="tvrq-buttons">'+btn('back','',s.back,'')+btn('earlier','',s.earlier,'')+btn('play','',s.play,'pri')+btn('later','',s.later,'')+btn('next','',s.next,'')+'</div><div class="tvrq-buttons tvrq-player-extra">'+btn('fav','',s.save,'',false)+'<span id="tvrqTimer"></span>'+[0,15,30,60].map(function(m){return btn('timer',m,m?m+' '+s.min:s.off,'',timerMin===m);}).join('')+'</div><p id="tvrqStatus" role="status"></p><audio preload="metadata"></audio>';
+    d.innerHTML='<div class="tvrq-now"><img id="tvrqArt" width="300" height="300" alt=""><div><p class="tvrq-kicker">'+es(s.playing)+'</p><h1 id="tvrqTitle"></h1><p id="tvrqSummary"></p></div></div><div class="tvrq-track">'+window.EKTV.scrubMarkup('rq:scrub',lang==='en'?'Seek bar':'شريط التقدّم',lang==='en'?'Left / Right to move · OK to confirm':'حرّك بالسهمين، وبعدها دوس OK','tvrqProgress','tvrqBar','tvrqKnob')+'<span id="tvrqTime"></span></div><div class="tvrq-buttons tvrq-primary">'+btn('back','',s.back,'')+btn('earlier','',s.earlier,'')+btn('play','',s.play,'pri')+btn('later','',s.later,'')+btn('next','',s.next,'')+'</div><div class="tvrq-buttons tvrq-player-extra">'+btn('fav','',s.save,'',false)+'<span id="tvrqTimer"></span>'+[0,15,30,60].map(function(m){return btn('timer',m,m?m+' '+s.min:s.off,'',timerMin===m);}).join('')+'</div><p id="tvrqStatus" role="status"></p><audio preload="metadata"></audio>';
     document.body.appendChild(d); document.documentElement.classList.add('tvrq-playing');
     var a=d.querySelector('audio'); player={box:d,audio:a,ep:ep,queue:sel(),resume:0,deadline:0,lastSaved:0,tick:0};
+    player.scrub=window.EKTV.scrub(node('#tvrqProgress'),a,node('[data-act="rq-play"]'),sync);
     a.addEventListener('loadedmetadata',function(){ if(!player || player.audio!==a)return; if(player.resume>0&&a.duration>player.resume+4) a.currentTime=player.resume; player.resume=0; sync(); });
     a.addEventListener('playing',function(){ if(!player||player.audio!==a)return; if(timerMin&&!player.deadline)player.deadline=Date.now()+timerMin*60000;status('');sync(); });
     a.addEventListener('pause',sync);
@@ -111,5 +113,5 @@
     else return false;
     return true;
   }
-  window.EKTVReyah={page:page,act:act,close:close,view:function(){return player&&player.box;},media:function(){return player&&player.audio;},keydown:keydown};
+  window.EKTVReyah={page:page,act:act,close:close,view:function(){return player&&player.box;},media:function(){return player&&player.audio;},scrubber:function(){return player&&player.scrub;},keydown:keydown};
 })();

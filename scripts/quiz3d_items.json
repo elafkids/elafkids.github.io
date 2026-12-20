@@ -402,7 +402,7 @@
    "Butterfly",
    "Duck"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "turtle",
@@ -417,7 +417,7 @@
    "Rabbit",
    "Fish"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "carrot",
@@ -432,7 +432,7 @@
    "Banana",
    "Tomato"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "cake",
@@ -447,6 +447,6 @@
    "Ice cream",
    "Apple"
   ],
-  "done": false
+  "done": true
  }
 ]

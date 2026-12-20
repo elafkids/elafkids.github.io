@@ -40,6 +40,24 @@ def read_catalog(path):
     return entries
 
 
+def write_tv_catalog(source, entries):
+    """Export the same bilingual library with direct canonical audio paths for TV."""
+    data = []
+    for ep in entries:
+        item = {'id': ep['id'], 'art': ep['art'], 'section': ep.get('section', 'stories')}
+        for lang in ('ar', 'en'):
+            d = ep[lang]
+            filename = Path(d['file']).with_suffix('.m4a').name
+            assert filename == f"{ep['id']}-{lang}.m4a"
+            canonical = source/'podcast'/'episodes'/filename
+            assert canonical.is_file(), canonical
+            item[lang] = {k: d[k] for k in ('title', 'kind', 'summary', 'seconds')}
+            item[lang]['file'] = 'podcast/episodes/' + filename
+        data.append(item)
+    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace(chr(0x2028), r'\u2028').replace(chr(0x2029), r'\u2029')
+    Path('tv-reyah-data.js').write_text('// Generated from the shared Reyah Qalbak story catalog.\nwindow.EKTV_REYAH=' + payload + ';\n')
+
+
 def published_dates(out):
     lines = subprocess.check_output(['git','log','--diff-filter=A','--format=DATE:%cI','--name-only','--','reya-qalbak'], text=True).splitlines()
     dates = {}
@@ -109,6 +127,7 @@ def build(new_date=None):
         assert len(reread.findall('./channel/item'))==len(entries)
         (out/f'{lang}.xml').write_bytes(data+b'\n')
         print(f'{lang}: {len(entries)} items, {out}/{lang}.xml')
+    write_tv_catalog(source, entries)
 
 
 if __name__=='__main__':

@@ -54,7 +54,7 @@
   function top(tab){
     var t = function(k, label){ return '<div class="tvf tv-tab' + (tab === k ? ' cur' : '') + '" data-key="t:' + k + '" data-act="nav" data-id="' + k + '">' + label + '</div>'; };
     return '<div class="tv-top' + (tab === 'home' ? ' ov' : '') + '"><div class="tv-logo"><i></i><span>إيلاف <em>كيدز</em></span></div>' +
-      t('home', 'الرئيسية') + t('series', 'المسلسلات') + t('all', 'كل الحكايات') + t('prot', '🛡️ الحماية') + t('pair', tvTok ? 'حسابي' : 'تسجيل الدخول') + '</div>';
+      t('home', 'الرئيسية') + t('series', 'المسلسلات') + t('all', 'كل الحكايات') + t('reyah', 'ريح قلبك') + t('prot', '🛡️ الحماية') + t('pair', tvTok ? 'حسابي' : 'تسجيل الدخول') + '</div>';
   }
 
   // ---------- screens ----------
@@ -175,13 +175,16 @@
 
   // ---------- navigation ----------
   var banT = 0;
-  function render(){
-    var h = cur.s === 'series' ? seriesList() : cur.s === 'all' ? allList() : cur.s === 'sp' ? seriesPage(cur.a.id, cur.a.n) : cur.s === 'pair' ? pairPage() : cur.s === 'prot' ? top('prot') + '<div class="tv-main" id="tvmain">' + (window.EKProt ? EKProt.page() : '') + '</div>' : home();
+  function reya(){ return window.EKTVReyah; }
+  function reyaView(){ return reya() && reya().view(); }
+  function render(storyFocus){
+    if (reyaView()) return;
+    var h = cur.s === 'series' ? seriesList() : cur.s === 'all' ? allList() : cur.s === 'reyah' && reya() ? top('reyah') + reya().page() : cur.s === 'sp' ? seriesPage(cur.a.id, cur.a.n) : cur.s === 'pair' ? pairPage() : cur.s === 'prot' ? top('prot') + '<div class="tv-main" id="tvmain">' + (window.EKProt ? EKProt.page() : '') + '</div>' : home();
     root.innerHTML = '<div class="tvs">' + h + '</div>';
     clearInterval(banT); var bn = $('#tvban'); if (bn && bn.querySelectorAll('.tv-bs').length > 1) { banT = setInterval(function(){ if (playerOpen() || document.hidden) return; var ss = bn.querySelectorAll('.tv-bs'), dd = bn.querySelectorAll('.tv-bd i'), k = 0, j; for (j = 0; j < ss.length; j++) if (ss[j].classList.contains('on')) k = j; var nx = (k + 1) % ss.length; for (j = 0; j < ss.length; j++) { ss[j].classList.toggle('on', j === nx); dd[j].classList.toggle('on', j === nx); } }, 6000); }
     if (cur.s === 'pair' && !tvTok) startPair(); else stopPair();
     var want = lastKey[cur.s + (cur.a.id || '')], el = want && $('.tvf[data-key="' + want.replace(/"/g, '') + '"]');
-    if (!el) el = $('.tv-main .tvf') || $('.tvf');
+    if (!el) el = (storyFocus && $('.tvrq-card')) || $('.tv-main .tvf') || $('.tvf');
     focus(el, true);
   }
   function go(s, a, replace){
@@ -207,6 +210,7 @@
     if (exitOpen()) { exitClose(); return true; }
     if (qMenuClose()) return true;
     if (playerOpen()) { closePlayer(); return true; }
+    if (reyaView()) { reya().close(); render(); return true; }
     if (!stack.length) { exitAsk(); return true; }
     cur = stack.pop(); render(); return true;
   }
@@ -214,11 +218,18 @@
     if (!el) return;
     var old = $('.tvf.on'); if (old) old.classList.remove('on');
     el.classList.add('on');
-    var k = el.getAttribute('data-key'); if (k && !playerOpen()) lastKey[cur.s + (cur.a.id || '')] = k;
+    var k = el.getAttribute('data-key'); if (k && !playerOpen() && !reyaView()) lastKey[cur.s + (cur.a.id || '')] = k;
     if (!playerOpen() && el.getAttribute('data-act') === 'play') warm(el);
     try {
       var main = $('#tvmain');
-      if (main && !playerOpen()) {
+      if (main && !playerOpen() && !reyaView()) {
+        var list = el.closest('.tvrq-list');
+        if (list) {
+          var itemBox = el.getBoundingClientRect(), listBox = list.getBoundingClientRect(), pad = 12;
+          if (itemBox.top < listBox.top + pad) list.scrollTop -= listBox.top + pad - itemBox.top;
+          else if(itemBox.bottom > listBox.bottom - pad) list.scrollTop += itemBox.bottom - listBox.bottom + pad;
+        }
+        if (cur.s === 'reyah') return;
         var rail = el.closest('.tv-rail');
         if (rail) { var rr = rail.getBoundingClientRect(), er = el.getBoundingClientRect(); rail.scrollLeft += (er.left + er.width / 2) - (rr.left + rr.width / 2); }
         var mr = main.getBoundingClientRect(), r2 = el.getBoundingClientRect();
@@ -239,9 +250,10 @@
   }
   function vis(el){ return el.offsetParent !== null || el.getClientRects().length; }
   function move(dir){
-    var scope = exitOpen() ? $('#tvexit') : playerOpen() ? $('#tvplayer') : root;
+    var scope = exitOpen() ? $('#tvexit') : playerOpen() ? $('#tvplayer') : reyaView() || root;
     var all = [].slice.call(scope.querySelectorAll('.tvf')).filter(vis);
     var c = $('.tvf.on'); if (!c || all.indexOf(c) < 0) { focus(all[0]); return; }
+    if (scope === root && cur.s === 'reyah' && moveReyah(dir,c)) return;
     var r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, best = null, bs = 1e9;
     all.forEach(function(el){
       if (el === c) return;
@@ -257,6 +269,33 @@
     if (best) focus(best);
   }
 
+  function moveReyah(dir,c){
+    var list=$('.tvrq-list'); if(!list) return false;
+    var cards=[].slice.call(list.querySelectorAll('.tvrq-card'));
+    var i=cards.indexOf(c), cols=cards.length>1 && Math.abs(cards[0].offsetTop-cards[1].offsetTop)<4?2:1;
+    if(i>=0){
+      var next=i;
+      if(dir==='up'){
+        if(i>=cols)next=i-cols;
+        else {focus($('[data-act="rq-filter"].pri') || $('.tvrq-filters .tvf'));return true;}
+      } else if(dir==='down')next=i+cols;
+      else {
+        var rtl=getComputedStyle(list).direction==='rtl', delta=(dir==='right'?1:-1)*(rtl?-1:1);
+        if(cols===2 && Math.floor(i/cols)===Math.floor((i+delta)/cols))next=i+delta;
+      }
+      if(cards[next]&&next!==i)focus(cards[next]);
+      return true;
+    }
+    if(c.getAttribute('data-act')==='rq-filter' && dir==='down' && cards.length){
+      var x=c.getBoundingClientRect().left+c.offsetWidth/2;
+      var first=cards[0], other=cols===2?cards[1]:null;
+      var dist=function(e){return Math.abs(e.getBoundingClientRect().left+e.offsetWidth/2-x);};
+      focus(other&&dist(other)<dist(first)?other:first);
+      return true;
+    }
+    return false;
+  }
+
   // ---------- actions ----------
   function act(el){
     var a = el.getAttribute('data-act'), id = el.getAttribute('data-id');
@@ -264,10 +303,12 @@
     if (a === 'p-qset') { qSet(id); return; }
     if (a === 'ex-no') { exitClose(); return; }
     if (a === 'ex-yes') { exitApp(); return; }
+    if (!a) return;
+    if (a.indexOf('rq-') === 0) { if (reya()) reya().act(el, render, function(){ delete lastKey.reyah; }); return; }
     if (a === 'play') openPlayer(id);
     else if (a === 'series') go('sp', { id: id });
     else if (a === 'season') go('sp', { id: id, n: +el.getAttribute('data-n') }, true);
-    else if (a === 'nav') { stack = []; if (id === 'home') cur = { s: 'home', a: {} }; else if (id === 'series') cur = { s: 'series', a: {} }; else if (id === 'all') cur = { s: 'all', a: {} }; else if (id === 'prot') cur = { s: 'prot', a: {} }; else cur = { s: 'pair', a: {} }; render(); }
+    else if (a === 'nav') { if (id === 'reyah') { if (cur.s !== 'reyah') go('reyah'); return; } stack = []; if (id === 'home') cur = { s: 'home', a: {} }; else if (id === 'series') cur = { s: 'series', a: {} }; else if (id === 'all') cur = { s: 'all', a: {} }; else if (id === 'prot') cur = { s: 'prot', a: {} }; else cur = { s: 'pair', a: {} }; render(); }
     else if (a === 'skip') { localStorage.setItem('ek-tv-skip', '1'); stack = []; cur = { s: 'home', a: {} }; render(); }
     else if (a === 'unlink') {
       rpc('tv_unlink', { p_token: tvTok }).catch(function(){});
@@ -504,7 +545,7 @@
     setTimeout(function(){ s.classList.add('on'); if (old) { old.classList.remove('on'); setTimeout(function(){ if (old.parentNode) old.parentNode.removeChild(old); }, 1600); } }, 60);
   }
   function idleStart(){
-    if (IDLE.on || P || $('#pblock') || document.hidden) return;
+    if (IDLE.on || P || reyaView() || $('#pblock') || document.hidden) return;
     IDLE.list = idleItems(); if (!IDLE.list.length) return;
     IDLE.on = true; IDLE.i = 0;
     var el = document.createElement('div'); el.id = 'tvidle';
@@ -520,7 +561,7 @@
     document.documentElement.classList.remove('tv-idle');
     if (IDLE.el && IDLE.el.parentNode) IDLE.el.parentNode.removeChild(IDLE.el); IDLE.el = null;
   }
-  setInterval(function(){ if (!IDLE.on && !P && Date.now() - IDLE.last > IDLE.ms) idleStart(); }, 5000);
+  setInterval(function(){ if (!IDLE.on && !P && !reyaView() && Date.now() - IDLE.last > IDLE.ms) idleStart(); }, 5000);
   document.addEventListener('keydown', function(e){
     IDLE.last = Date.now();
     if (IDLE.on) { idleStop(); e.preventDefault(); e.stopImmediatePropagation(); }
@@ -535,6 +576,8 @@
     if ($('#pblock') && !isBack(e)) return; // parental PIN overlay handles its own keys
     var k = e.keyCode, d = k === 37 ? 'left' : k === 38 ? 'up' : k === 39 ? 'right' : k === 40 ? 'down' : null;
     if (isBack(e)) { if (back()) e.preventDefault(); return; }
+    if (reyaView() && (k === 413 || e.key === 'MediaStop')) { reya().close(); render(); e.preventDefault(); return; }
+    if (reyaView() && reya().keydown(e)) { e.preventDefault(); return; }
     if (P) {
       if (k === 415 || k === 19 || k === 179 || e.key === 'MediaPlayPause' || e.key === 'MediaPlay' || e.key === 'MediaPause') { togglePlay(); showOv(); e.preventDefault(); return; }
       if (k === 417 || e.key === 'MediaFastForward') { seekBy(30); showOv(); e.preventDefault(); return; }
@@ -557,11 +600,11 @@
     if (k === 13 || k === 32) { var el = $('.tvf.on'); if (el) { act(el); e.preventDefault(); } }
   });
   root.addEventListener('click', function(e){ var el = e.target.closest('.tvf'); if (el) { focus(el); act(el); } });
-  document.addEventListener('click', function(e){ var ex = e.target.closest('#tvexit .tvf'); if (ex) { focus(ex); act(ex); return; } var el = e.target.closest('#tvplayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
-  root.addEventListener('mouseover', function(e){ var el = e.target.closest('.tvf'); if (el && !el.classList.contains('on')) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
+  document.addEventListener('click', function(e){ var ex = e.target.closest('#tvexit .tvf'); if (ex) { focus(ex); act(ex); return; } var el = e.target.closest('#tvplayer .tvf, #tvrqPlayer .tvf'); if (el) { focus(el); act(el); } else if (P && e.target.closest('#tvplayer')) { if (ovShown()) { togglePlay(); } showOv(); } });
+  document.addEventListener('mouseover', function(e){ var el = e.target.closest('#tv .tvf, #tvrqPlayer .tvf'); if (el && !el.classList.contains('on')) { var old = $('.tvf.on'); if (old) old.classList.remove('on'); el.classList.add('on'); } });
   try { if (window.tizen && tizen.tvinputdevice) ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop', 'MediaFastForward', 'MediaRewind'].forEach(function(k){ try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); } catch (e) {}
 
-  window.EKTV = { render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P; }, closePlayer: function(){ closePlayer(); } };
+  window.EKTV = { render: function(){ render(); }, toast: toast, focus: focus, player: function(){ return P || (reyaView() ? {vid:reya().media()} : null); }, closePlayer: function(){ if (reyaView()) { reya().close(); render(); } else closePlayer(); } };
 
   // ---------- boot ----------
   try { if (/Web0S|webOS|NetCast|SmartTV/i.test(navigator.userAgent)) document.documentElement.classList.add('tv-os'); } catch (e) {}
@@ -569,7 +612,8 @@
   function boot(){
     if (booted) return; booted = true;
     var s = location.hash.replace('#', '');
-    if (!tvTok && !localStorage.getItem('ek-tv-skip')) cur = { s: 'pair', a: {} };
+    if (s === 'reyah' && reya()) { stack.push(cur); cur = {s:'reyah',a:{}}; }
+    else if (!tvTok && !localStorage.getItem('ek-tv-skip')) cur = { s: 'pair', a: {} };
     render();
     if (tvTok) pull(false).then(function(ch){ if (ch && !P) render(); });
   }

@@ -1,6 +1,6 @@
 // Elaf Kids service worker v2: network-first for pages/scripts, cache fallback.
 // Videos and long-form audio are streamed from the network.
-const CACHE = 'elafkids-shell-v217';
+const CACHE = 'elafkids-shell-v218';
 const SHELL = [
   './', './index.html', './home-stories.css', './home-stories.js', './home-install.js', './home-install.css', './watch.html', './shorts.html', './live.html', './ytshorts.html', './ytseries.html', './quran.html', './tour.html', './tour.js', './vendor/three.min.js', './quran.js', './quran-data.js', './ytseries.js', './ytseries-data.js', './quiz.html', './quiz.js', './quiz-data.js', './quiz-en-data.js', './quiz3d-data.js', './quiz3d/lion.webp',
   './quiz3d/sun.webp',
@@ -11,6 +11,9 @@ const SHELL = [
   './quiz3d/turtle.webp',
   './quiz3d/carrot.webp',
   './quiz3d/cake.webp',
+  './quiz3d/kitten.webp',
+  './quiz3d/pear.webp',
+  './quiz3d/pineapple.webp',
   './style.css', './studio.html', './studio.js', './catalog.js', './voice.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './parent-history.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './games.html', './memory.html', './memory.js', './puzzle.html', './puzzle.js', './colors.html', './colors.js', './coloring.html', './coloring.js', './drawing.html', './drawing.js', './run.html', './run.js', './learn.html', './learn.js', './bedtime.html', './ui.js', './gate.js', './nosleep.mp4', './i18n.js', './avatar.js', './welcome.js', './welcome-elaf6.mp3', './welcome-fireworks.mp3', './welcome-fireworks-elaf.mp3', './welcome-fireworks-elaf-v272.mp3', './thumbs/elaf-avatar.jpg',
   './splash.js', './pair.html', './pair.js', './tv.js', './tv-reyah-data.js', './tv-reyah.js', './idleframes.js', './tv-protect.js', './tv.css', './qr.js', './tv/index.html', './thumbs/series-elaf.jpg', './splash-logo.webp', './manifest.webmanifest', './icon-192.png', './favicon-48.png', './icon-512.png'
 ];

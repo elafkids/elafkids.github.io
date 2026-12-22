@@ -448,5 +448,125 @@
    "Apple"
   ],
   "done": true
+ },
+ {
+  "id": "kitten",
+  "prompt_subject": "friendly ginger kitten",
+  "ar": "قطة",
+  "en": "Cat",
+  "ar_wrong": [
+   "أرنب",
+   "بطة"
+  ],
+  "en_wrong": [
+   "Rabbit",
+   "Duck"
+  ],
+  "done": true
+ },
+ {
+  "id": "octopus",
+  "prompt_subject": "friendly purple octopus",
+  "ar": "أخطبوط",
+  "en": "Octopus",
+  "ar_wrong": [
+   "سمكة",
+   "سلحفاة"
+  ],
+  "en_wrong": [
+   "Fish",
+   "Turtle"
+  ],
+  "done": false
+ },
+ {
+  "id": "pear",
+  "prompt_subject": "one whole green pear",
+  "ar": "كمثرى",
+  "en": "Pear",
+  "ar_wrong": [
+   "تفاحة",
+   "موزة"
+  ],
+  "en_wrong": [
+   "Apple",
+   "Banana"
+  ],
+  "done": true
+ },
+ {
+  "id": "pineapple",
+  "prompt_subject": "one whole golden pineapple",
+  "ar": "أناناس",
+  "en": "Pineapple",
+  "ar_wrong": [
+   "برتقالة",
+   "بطيخة"
+  ],
+  "en_wrong": [
+   "Orange",
+   "Watermelon"
+  ],
+  "done": true
+ },
+ {
+  "id": "helicopter",
+  "prompt_subject": "one toy helicopter with top rotor",
+  "ar": "هليكوبتر",
+  "en": "Helicopter",
+  "ar_wrong": [
+   "طيارة",
+   "قطار"
+  ],
+  "en_wrong": [
+   "Airplane",
+   "Train"
+  ],
+  "done": false
+ },
+ {
+  "id": "bicycle",
+  "prompt_subject": "one bicycle with two wheels and pedals",
+  "ar": "عجلة",
+  "en": "Bicycle",
+  "ar_wrong": [
+   "عربية",
+   "أتوبيس"
+  ],
+  "en_wrong": [
+   "Car",
+   "Bus"
+  ],
+  "done": false
+ },
+ {
+  "id": "umbrella",
+  "prompt_subject": "one open umbrella with curved handle",
+  "ar": "شمسية",
+  "en": "Umbrella",
+  "ar_wrong": [
+   "كورة",
+   "بالونة"
+  ],
+  "en_wrong": [
+   "Ball",
+   "Balloon"
+  ],
+  "done": false
+ },
+ {
+  "id": "toothbrush",
+  "prompt_subject": "one toothbrush with visible bristles",
+  "ar": "فرشة أسنان",
+  "en": "Toothbrush",
+  "ar_wrong": [
+   "شمسية",
+   "كورة"
+  ],
+  "en_wrong": [
+   "Umbrella",
+   "Ball"
+  ],
+  "done": false
  }
 ]

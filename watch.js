@@ -551,7 +551,7 @@ var EKCC = (function(){
     ov.querySelectorAll('.ek-sheet-row').forEach(function(b){ b.addEventListener('click', function(){ ov.remove(); onPick(rows[+b.dataset.i]); }); });
   }
   // ---- real quality renditions: videos/<id>.mp4 (1080p) + -720 / -480 / -360 ----
-  var QH = [720, 480, 360];
+  var QH = v.qualityTop === 480 ? [480, 360] : [720, 480, 360];
   var hasQ = !!v.qualityFiles || /^(https:\/\/videos2?.elafkids.com\/|https:\/\/elafkids.com\/elafkids-videos[34]\/)?videos\/[^\/]+\.mp4$/.test(v.src || '');
   var langBase = v.src;
   var topP = v.qualityTop === 720 ? 720 : /^https:\/\/(videos2\.elafkids\.com|elafkids\.com\/elafkids-videos[34])\//.test(v.src || '') ? 1080 : 720; // real height of the base file
@@ -567,11 +567,11 @@ var EKCC = (function(){
     if (c.saveData) return 360;
     if (et === 'slow-2g' || et === '2g') return 360;
     if (et === '3g') return 480;
-    if (!d) return 720;
-    return d >= 1.2 ? 720 : d >= 0.6 ? 480 : 360;
+    if (!d) return QH[0];
+    return d >= 1.2 ? QH[0] : d >= 0.6 ? 480 : 360;
   }
   var qPref = localStorage.getItem('ek-q') || 'auto', curH = 0;
-  function wantH(){ return qPref === 'auto' ? autoH() : Math.min(+qPref || 720, 720); }
+  function wantH(){ return qPref === 'auto' ? autoH() : Math.min(+qPref || QH[0], QH[0]); }
   function setH(h, keep){
     if (!hasQ || h === curH) return;
     var t = keep ? vid.currentTime : 0, was = !vid.paused, rate = vid.playbackRate;

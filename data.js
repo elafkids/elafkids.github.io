@@ -177,6 +177,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-idris",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 2,
     title: "قصة سيدنا إدريس عليه السلام",
     desc: "نبي كريم وصفه القرآن بالصدّيق والصابر.",
@@ -189,6 +190,23 @@ const VIDEOS = [
     age: "٣-٨ سنوات",
     views: 0,
     published: "2026-12-05"
+  },
+  {
+    id: "prophet-idris-long",
+    qualityTop: 480,
+    qualityFiles: { ar: {480: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-360.mp4"}, en: {480: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 2,
+    title: "قصة سيدنا إدريس عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا إدريس عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-480.mp4",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-idris-long-en-480.mp4",
+    thumb: "thumbs/prophet-idris-long.jpg",
+    dur: "2:39",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-23"
   },
   {
     id: "prophet-nuh",

@@ -477,7 +477,7 @@
    "Fish",
    "Turtle"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "pear",
@@ -522,7 +522,7 @@
    "Airplane",
    "Train"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "bicycle",
@@ -537,7 +537,7 @@
    "Car",
    "Bus"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "umbrella",
@@ -552,7 +552,7 @@
    "Ball",
    "Balloon"
   ],
-  "done": false
+  "done": true
  },
  {
   "id": "toothbrush",

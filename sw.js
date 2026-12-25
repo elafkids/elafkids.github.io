@@ -14,6 +14,10 @@ const SHELL = [
   './quiz3d/kitten.webp',
   './quiz3d/pear.webp',
   './quiz3d/pineapple.webp',
+  './quiz3d/octopus.webp',
+  './quiz3d/helicopter.webp',
+  './quiz3d/bicycle.webp',
+  './quiz3d/umbrella.webp',
   './style.css', './studio.html', './studio.js', './catalog.js', './voice.js', './account.html', './account.js', './sync.js', './parent.html', './parent.js', './parent-settings.js', './parent-history.js', './data.js', './main.js', './watch.js', './shorts.js', './live.js', './games.html', './memory.html', './memory.js', './puzzle.html', './puzzle.js', './colors.html', './colors.js', './coloring.html', './coloring.js', './drawing.html', './drawing.js', './run.html', './run.js', './learn.html', './learn.js', './bedtime.html', './ui.js', './gate.js', './nosleep.mp4', './i18n.js', './avatar.js', './welcome.js', './welcome-elaf6.mp3', './welcome-fireworks.mp3', './welcome-fireworks-elaf.mp3', './welcome-fireworks-elaf-v272.mp3', './thumbs/elaf-avatar.jpg',
   './splash.js', './pair.html', './pair.js', './tv.js', './tv-reyah-data.js', './tv-reyah.js', './idleframes.js', './tv-protect.js', './tv.css', './qr.js', './tv/index.html', './thumbs/series-elaf.jpg', './splash-logo.webp', './manifest.webmanifest', './icon-192.png', './favicon-48.png', './icon-512.png'
 ];

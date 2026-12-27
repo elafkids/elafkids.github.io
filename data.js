@@ -226,6 +226,23 @@ const VIDEOS = [
     published: "2026-12-27"
   },
   {
+    id: "prophet-hud-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-360.mp4"}, en: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-en-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 4,
+    title: "قصة سيدنا هود عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا هود عليه السلام بالمصري والإنجليزي، من القرآن الكريم.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-720.mp4",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-hud-long-en-720.mp4",
+    thumb: "thumbs/prophet-hud-long.jpg",
+    dur: "7:13",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -243,6 +260,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-hud",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 4,
     title: "قصة سيدنا هود عليه السلام",
     desc: "قصة نبي أرسله الله لقوم عاد الأقوياء.",

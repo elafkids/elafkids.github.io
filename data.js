@@ -209,7 +209,25 @@ const VIDEOS = [
     published: "2026-12-23"
   },
   {
+    id: "prophet-nuh-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-360.mp4"}, en: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-en-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 3,
+    title: "قصة سيدنا نوح عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا نوح عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-720.mp4",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-nuh-long-en-720.mp4",
+    thumb: "thumbs/prophet-nuh-long.jpg",
+    dur: "8:53",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-27"
+  },
+  {
     id: "prophet-nuh",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 3,
     title: "قصة سيدنا نوح عليه السلام",
     desc: "قصة نبي صبر ألف سنة إلا خمسين عاماً على دعوة قومه.",

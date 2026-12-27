@@ -12,6 +12,8 @@ const likelb = document.getElementById('likelb');
 const soundic = document.getElementById('soundic');
 const shareic = document.getElementById('shareic');
 const stage = document.getElementById('stage');
+// skip catalogue entries that have no vertical short cut, so the feed never lands on an empty stage
+const SHORTS = VIDEOS.filter(function(v){ return !!v.short; });
 stage.insertAdjacentHTML('beforeend',
   '<div class="ek-progress" id="prog"><div class="fill" id="progfill"></div></div>' +
   '<div class="ek-heartpop" id="heartpop">❤️</div>' +
@@ -53,16 +55,16 @@ let playAttempt = 0;
 function slideH(){ return feed.clientHeight || 600; }
 
 function paintLike(){
-  const id = VIDEOS[cur].id;
+  const id = SHORTS[cur].id;
   document.querySelector('.like').classList.toggle('liked', !!likes[id]);
   likelb.textContent = likes[id] ? 'بحبها ❤' : 'حبيتها';
 }
 function showSlide(i){
   if (i === cur) return;
   cur = i;
-  const v = VIDEOS[i];
+  const v = SHORTS[i];
   // preload the next short (one ahead)
-  const nxt = VIDEOS[(i + 1) % VIDEOS.length];
+  const nxt = SHORTS[(i + 1) % SHORTS.length];
   let pre = document.getElementById('preloader');
   if (!pre) { pre = document.createElement('video'); pre.id = 'preloader'; pre.muted = true; pre.preload = 'auto'; pre.style.display = 'none'; document.body.appendChild(pre); }
   if (!pre.src.endsWith(nxt.short)) pre.src = nxt.short;
@@ -99,7 +101,7 @@ function unlock(){
   window.addEventListener(ev, unlock, {passive:true}));
 
 document.querySelector('.like').addEventListener('click', () => {
-  const id = VIDEOS[cur].id;
+  const id = SHORTS[cur].id;
   likes[id] = !likes[id];
   localStorage.setItem('ek-likes', JSON.stringify(likes));
   paintLike();
@@ -111,7 +113,7 @@ document.querySelector('.sound').addEventListener('click', () => {
   soundic.innerHTML = pv.muted ? soundOff : soundOn;
 });
 document.querySelector('.share').addEventListener('click', function(){
-  const v = VIDEOS[cur];
+  const v = SHORTS[cur];
   if (typeof EK_SHARE !== 'undefined') { EK_SHARE.open(v.id, v.title); return; }
   const url = location.origin + location.pathname.replace('shorts.html','watch.html') + '?v=' + v.id;
   if (navigator.share) navigator.share({title: v.title, url}).catch(()=>{});
@@ -125,7 +127,7 @@ pv.addEventListener('click', function(e){
   var now = Date.now(), near = Math.abs(e.clientX - tapX) < 60 && Math.abs(e.clientY - tapY) < 60;
   if (tapT && now - tapAt < 320 && near) {
     clearTimeout(tapT); tapT = 0;
-    var v = VIDEOS[cur];
+    var v = SHORTS[cur];
     if (v && !likes[v.id]) { document.querySelector('.like').click(); }
     var h = document.createElement('div'); h.className = 'ek-flyheart'; h.textContent = '\u2764\uFE0F';
     h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
@@ -141,7 +143,7 @@ showSlide(0);
 
 // ---- TikTok-style swipe: finger-following drag, spring snap, velocity-aware ----
 (function(){
-  var N = VIDEOS.length;
+  var N = SHORTS.length;
   if (N < 2) return;
   feed.style.overflow = 'hidden';
   var mv = [sblur, pv, stage.querySelector('.ek-smeta'), stage.querySelector('.ek-rail')];
@@ -160,7 +162,7 @@ showSlide(0);
     if (d === dir) return;
     dir = d;
     if (!d) { nbr.classList.remove('on'); return; }
-    var j = (cur + (d > 0 ? 1 : -1) + N) % N, w = VIDEOS[j];
+    var j = (cur + (d > 0 ? 1 : -1) + N) % N, w = SHORTS[j];
     nbBlur.style.backgroundImage = "url('" + w.thumb + "')";
     nbImg.src = w.thumb;
     nbSt.textContent = w.title;

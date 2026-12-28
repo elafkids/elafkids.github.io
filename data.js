@@ -277,6 +277,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-ismail-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-360.mp4"}, en: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-en-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 8,
+    title: "قصة سيدنا إسماعيل عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا إسماعيل عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-720.mp4",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-ismail-long-en-720.mp4",
+    thumb: "thumbs/prophet-ismail-long.jpg",
+    dur: "6:41",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -358,6 +375,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-ismail",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 8,
     title: "قصة سيدنا إسماعيل عليه السلام",
     desc: "النبي الصادق الوعد، ابن سيدنا إبراهيم.",

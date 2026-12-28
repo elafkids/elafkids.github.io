@@ -345,6 +345,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-shuayb-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-shuayb-long-720.mp4?v=350", 480: "https://videos5.elafkids.com/media/prophet-shuayb-long-480.mp4?v=350", 360: "https://videos5.elafkids.com/media/prophet-shuayb-long-360.mp4?v=350"}, en: {720: "https://videos5.elafkids.com/media/prophet-shuayb-long-en-720.mp4?v=350", 480: "https://videos5.elafkids.com/media/prophet-shuayb-long-en-480.mp4?v=350", 360: "https://videos5.elafkids.com/media/prophet-shuayb-long-en-360.mp4?v=350"} },
+    series: "prophets", season: 1, ep: 13,
+    title: "قصة سيدنا شعيب عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا شعيب عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://videos5.elafkids.com/media/prophet-shuayb-long-720.mp4?v=350",
+    srcEn: "https://videos5.elafkids.com/media/prophet-shuayb-long-en-720.mp4?v=350",
+    thumb: "thumbs/prophet-shuayb-long.jpg",
+    dur: "4:53",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -506,6 +523,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-shuayb",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 13,
     title: "قصة سيدنا شعيب عليه السلام",
     desc: "نبي أرسله الله لأهل مدين وعلّمهم الأمانة في الميزان.",

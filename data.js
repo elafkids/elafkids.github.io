@@ -260,6 +260,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-lut-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-360.mp4"}, en: {720: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-en-720.mp4", 480: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-en-480.mp4", 360: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-en-360.mp4"} },
+    series: "prophets", season: 1, ep: 7,
+    title: "قصة سيدنا لوط عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا لوط عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-720.mp4",
+    srcEn: "https://elafkids.com/elafkids-videos4/videos/prophet-lut-long-en-720.mp4",
+    thumb: "thumbs/prophet-lut-long.jpg",
+    dur: "6:14",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -325,6 +342,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-lut",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 7,
     title: "قصة سيدنا لوط عليه السلام",
     desc: "نبي أرسله الله لقومه ليدعوهم إلى الخير.",

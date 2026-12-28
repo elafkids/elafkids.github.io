@@ -362,6 +362,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-harun-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-harun-long-720.mp4?v=351", 480: "https://videos5.elafkids.com/media/prophet-harun-long-480.mp4?v=351", 360: "https://videos5.elafkids.com/media/prophet-harun-long-360.mp4?v=351"}, en: {720: "https://videos5.elafkids.com/media/prophet-harun-long-en-720.mp4?v=351", 480: "https://videos5.elafkids.com/media/prophet-harun-long-en-480.mp4?v=351", 360: "https://videos5.elafkids.com/media/prophet-harun-long-en-360.mp4?v=351"} },
+    series: "prophets", season: 1, ep: 15,
+    title: "قصة سيدنا هارون عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا هارون عليه السلام بالمصري والإنجليزي، أخو سيدنا موسى ووزيره.",
+    src: "https://videos5.elafkids.com/media/prophet-harun-long-720.mp4?v=351",
+    srcEn: "https://videos5.elafkids.com/media/prophet-harun-long-en-720.mp4?v=351",
+    thumb: "thumbs/prophet-harun-long.jpg",
+    dur: "6:45",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -555,6 +572,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-harun",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 15,
     title: "قصة سيدنا هارون عليه السلام",
     desc: "النبي المعين، أخو سيدنا موسى.",

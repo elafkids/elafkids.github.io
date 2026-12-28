@@ -367,7 +367,7 @@ const VIDEOS = [
     qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-harun-long-720.mp4?v=351", 480: "https://videos5.elafkids.com/media/prophet-harun-long-480.mp4?v=351", 360: "https://videos5.elafkids.com/media/prophet-harun-long-360.mp4?v=351"}, en: {720: "https://videos5.elafkids.com/media/prophet-harun-long-en-720.mp4?v=351", 480: "https://videos5.elafkids.com/media/prophet-harun-long-en-480.mp4?v=351", 360: "https://videos5.elafkids.com/media/prophet-harun-long-en-360.mp4?v=351"} },
     series: "prophets", season: 1, ep: 15,
     title: "قصة سيدنا هارون عليه السلام (النسخة الطويلة)",
-    desc: "قصة سيدنا هارون عليه السلام بالمصري والإنجليزي، أخو سيدنا موسى ووزيره.",
+    desc: "قصة سيدنا هارون عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
     src: "https://videos5.elafkids.com/media/prophet-harun-long-720.mp4?v=351",
     srcEn: "https://videos5.elafkids.com/media/prophet-harun-long-en-720.mp4?v=351",
     thumb: "thumbs/prophet-harun-long.jpg",

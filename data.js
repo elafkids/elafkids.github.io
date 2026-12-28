@@ -328,6 +328,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-ayyub-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-ayyub-long-720.mp4?v=349&h=1", 480: "https://videos5.elafkids.com/media/prophet-ayyub-long-480.mp4?v=349&h=1", 360: "https://videos5.elafkids.com/media/prophet-ayyub-long-360.mp4?v=349&h=1"}, en: {720: "https://videos5.elafkids.com/media/prophet-ayyub-long-en-720.mp4?v=349&h=1", 480: "https://videos5.elafkids.com/media/prophet-ayyub-long-en-480.mp4?v=349&h=1", 360: "https://videos5.elafkids.com/media/prophet-ayyub-long-en-360.mp4?v=349&h=1"} },
+    series: "prophets", season: 1, ep: 12,
+    title: "قصة سيدنا أيوب عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا أيوب عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://videos5.elafkids.com/media/prophet-ayyub-long-720.mp4?v=349&h=1",
+    srcEn: "https://videos5.elafkids.com/media/prophet-ayyub-long-en-720.mp4?v=349&h=1",
+    thumb: "thumbs/prophet-ayyub-long.jpg",
+    dur: "4:37",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -473,6 +490,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-ayyub",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 12,
     title: "قصة سيدنا أيوب عليه السلام",
     desc: "نبي الصبر الجميل على المرض والابتلاء.",

@@ -311,6 +311,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-yaqub-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-yaqub-long-720.mp4?v=348", 480: "https://videos5.elafkids.com/media/prophet-yaqub-long-480.mp4?v=348", 360: "https://videos5.elafkids.com/media/prophet-yaqub-long-360.mp4?v=348"}, en: {720: "https://videos5.elafkids.com/media/prophet-yaqub-long-en-720.mp4?v=348", 480: "https://videos5.elafkids.com/media/prophet-yaqub-long-en-480.mp4?v=348", 360: "https://videos5.elafkids.com/media/prophet-yaqub-long-en-360.mp4?v=348"} },
+    series: "prophets", season: 1, ep: 10,
+    title: "قصة سيدنا يعقوب عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا يعقوب عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://videos5.elafkids.com/media/prophet-yaqub-long-720.mp4?v=348",
+    srcEn: "https://videos5.elafkids.com/media/prophet-yaqub-long-en-720.mp4?v=348",
+    thumb: "thumbs/prophet-yaqub-long.jpg",
+    dur: "6:08",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-28"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -424,6 +441,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-yaqub",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 10,
     title: "قصة سيدنا يعقوب عليه السلام",
     desc: "النبي الصابر، أبو سيدنا يوسف.",

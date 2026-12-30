@@ -10,5 +10,17 @@
         "C8:CD:5C:99:7C:DC:AF:14:E3:CE:D0:AA:3F:46:80:EF:4E:70:41:29:BC:88:8D:F5:09:C2:66:51:B1:F2:29:1B"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.elafkids.chat",
+      "sha256_cert_fingerprints": [
+        "9D:F5:D7:DA:87:00:FB:91:BA:79:76:37:5B:82:A0:15:6D:80:1C:8E:9B:5A:F9:19:B9:AB:56:50:96:8D:CC:93"
+      ]
+    }
   }
 ]

@@ -379,6 +379,23 @@ const VIDEOS = [
     published: "2026-12-28"
   },
   {
+    id: "prophet-dawud-long",
+    qualityTop: 720,
+    qualityFiles: { ar: {720: "https://videos5.elafkids.com/media/prophet-dawud-long-720.mp4?v=355", 480: "https://videos5.elafkids.com/media/prophet-dawud-long-480.mp4?v=355", 360: "https://videos5.elafkids.com/media/prophet-dawud-long-360.mp4?v=355"}, en: {720: "https://videos5.elafkids.com/media/prophet-dawud-long-en-720.mp4?v=355", 480: "https://videos5.elafkids.com/media/prophet-dawud-long-en-480.mp4?v=355", 360: "https://videos5.elafkids.com/media/prophet-dawud-long-en-360.mp4?v=355"} },
+    series: "prophets", season: 1, ep: 16,
+    title: "قصة سيدنا داود عليه السلام (النسخة الطويلة)",
+    desc: "قصة سيدنا داود عليه السلام بالمصري والإنجليزي، من القرآن والحديث الصحيح.",
+    src: "https://videos5.elafkids.com/media/prophet-dawud-long-720.mp4?v=355",
+    srcEn: "https://videos5.elafkids.com/media/prophet-dawud-long-en-720.mp4?v=355",
+    thumb: "thumbs/prophet-dawud-long.jpg",
+    dur: "6:58",
+    cat: "قصص الأنبياء",
+    badge: "جديد",
+    age: "٣-٨ سنوات",
+    views: 0,
+    published: "2026-12-31"
+  },
+  {
     id: "prophet-nuh",
     shortOnly: true,
     series: "prophets", season: 1, ep: 3,
@@ -588,6 +605,7 @@ const VIDEOS = [
   },
   {
     id: "prophet-dawud",
+    shortOnly: true,
     series: "prophets", season: 1, ep: 16,
     title: "قصة سيدنا داود عليه السلام",
     desc: "النبي الملك، صاحب الصوت الجميل والزبور.",

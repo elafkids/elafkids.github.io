@@ -20,6 +20,7 @@
         left: 'فاضل',
         cardTitle: 'كل سنة وأنت طيب!',
         cardBody: 'سنة جديدة سعيدة عليك وعلى أهلك',
+        cardBodyEve: 'فاضل شوية على السنة الجديدة.. كل سنة وأنت طيب',
         cardBtn: 'يلا نلعب',
         close: 'إغلاق'
       },
@@ -28,6 +29,7 @@
         left: 'in',
         cardTitle: 'Happy New Year!',
         cardBody: 'Wishing you and your family a lovely year',
+        cardBodyEve: 'The new year is almost here. Happy New Year!',
         cardBtn: "Let's play",
         close: 'Close'
       }
@@ -167,7 +169,8 @@
       var wrap = document.createElement('div');
       wrap.id = 'ek-ny-card';
       wrap.innerHTML = '<div class="ny-box"><div class="ny-big"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.18em"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M18.6 13.8l.85 2.45 2.45.85-2.45.85-.85 2.45-.85-2.45-2.45-.85 2.45-.85z"/><path d="M5.2 14.6l.66 1.9 1.9.66-1.9.66-.66 1.9-.66-1.9-1.9-.66 1.9-.66z"/></svg> ' + s.cardTitle + '</div>'
-        + '<p>' + s.cardBody + '</p><button type="button">' + s.cardBtn + '</button></div>';
+        + '<p>' + ((midnight - new Date()) > 0 ? s.cardBodyEve : s.cardBody) + '</p>'
+        + '<button type="button">' + s.cardBtn + '</button></div>';
       wrap.querySelector('button').addEventListener('click', function () {
         wrap.remove();
         burst(innerWidth / 2, innerHeight * 0.4, 60);
@@ -193,7 +196,7 @@
       } catch (e) {}
       if (eve) {
         if (midnight - new Date() <= 0) greeting();
-        else tickMidnight();
+        else { setTimeout(greeting, 1400); tickMidnight(); }
       } else {
         greeting();
       }

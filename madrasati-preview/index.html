@@ -189,7 +189,7 @@ const CURRICULUM = [
     {id:"religion",name:"تربية دينية", icon:"ic-religion",t1:"school-preview-g4/g4-religion/", t2:null},
     {id:"english", name:"إنجليزي",   icon:"ic-english", t1:"school-preview-g4/g4-english/",  t2:null},
     {id:"math",    name:"رياضيات",   icon:"ic-math",    t1:"school-preview-g4/g4-math/",     t2:null},
-    {id:"science", name:"علوم",      icon:"ic-science", t1:"school-preview-x4/g4-science/",  t2:null},
+    {id:"science", name:"علوم",      icon:"ic-science", t1:"school-preview-x4/g4-science/",  t2:"local:g4-science.html"},
     {id:"social",  name:"دراسات اجتماعية", icon:"ic-social", t1:"school-preview-x4/g4-social/", t2:null},
     {id:"ict",     name:"كمبيوتر",   icon:"ic-ict",     t1:"school-preview-x4/g4-ict/",      t2:null}
   ]},
@@ -4878,6 +4878,150 @@ const MORE6 = {
  }
 };
 Object.keys(MORE6).forEach(g => { BANK[g] = BANK[g] || {}; Object.keys(MORE6[g]).forEach(s => { BANK[g][s] = (BANK[g][s] || []).concat(MORE6[g][s]); }); });
+
+const MORE7 = {
+ "3": {
+  "إنجليزي": [
+   {
+    "t": "«Don't run!» is a:",
+    "k": "mc",
+    "o": [
+     "negative imperative",
+     "question",
+     "noun"
+    ],
+    "a": "negative imperative"
+   },
+   {
+    "t": "You ___ wear a helmet.",
+    "k": "mc",
+    "o": [
+     "must",
+     "mustn't",
+     "can't"
+    ],
+    "a": "must"
+   },
+   {
+    "t": "___ touch the fire! (negative)",
+    "k": "fill",
+    "a": "Don't"
+   },
+   {
+    "t": "Stop! is an imperative sentence.",
+    "k": "tf",
+    "a": "صح"
+   },
+   {
+    "t": "Reflexive pronoun for I:",
+    "k": "mc",
+    "o": [
+     "myself",
+     "yourself",
+     "himself"
+    ],
+    "a": "myself"
+   },
+   {
+    "t": "She hurt ___.",
+    "k": "fill",
+    "a": "herself"
+   },
+   {
+    "t": "The word water is:",
+    "k": "mc",
+    "o": [
+     "uncountable",
+     "countable",
+     "plural"
+    ],
+    "a": "uncountable"
+   },
+   {
+    "t": "Some water is correct English.",
+    "k": "tf",
+    "a": "صح"
+   },
+   {
+    "t": "An apple — apple is:",
+    "k": "mc",
+    "o": [
+     "countable",
+     "uncountable",
+     "a verb"
+    ],
+    "a": "countable"
+   },
+   {
+    "t": "First, he saw the fire. ___, he called for help.",
+    "k": "fill",
+    "a": "Then"
+   },
+   {
+    "t": "I like tea ___ I don't like coffee.",
+    "k": "mc",
+    "o": [
+     "but",
+     "and",
+     "or"
+    ],
+    "a": "but"
+   },
+   {
+    "t": "Robots will help us is in the future.",
+    "k": "tf",
+    "a": "صح"
+   },
+   {
+    "t": "A fish ___ swim.",
+    "k": "mc",
+    "o": [
+     "can",
+     "can't",
+     "must"
+    ],
+    "a": "can"
+   },
+   {
+    "t": "A camel ___ walk in the desert.",
+    "k": "fill",
+    "a": "can"
+   },
+   {
+    "t": "Which word has the /iː/ sound?",
+    "k": "mc",
+    "o": [
+     "meat",
+     "mat",
+     "met"
+    ],
+    "a": "meat"
+   },
+   {
+    "t": "Hop and hope sound the same.",
+    "k": "tf",
+    "a": "خطأ"
+   },
+   {
+    "t": "The word star has the sound:",
+    "k": "mc",
+    "o": [
+     "ar",
+     "or",
+     "oo"
+    ],
+    "a": "ar"
+   },
+   {
+    "t": "Write the opposite of unhealthy: ___",
+    "k": "fill",
+    "a": "healthy"
+   }
+  ]
+ }
+};
+Object.keys(MORE7).forEach(g => { BANK[g] = BANK[g] || {}; Object.keys(MORE7[g]).forEach(s => { BANK[g][s] = (BANK[g][s] || []).concat(MORE7[g][s]); }); });
+
 
 
 

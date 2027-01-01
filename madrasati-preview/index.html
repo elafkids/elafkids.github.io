@@ -1869,6 +1869,15 @@ function fillSubjects(){
 }
 function bankFor(g, subjName){ return (BANK[g] && BANK[g][subjName]) || []; }
 /* اختيار مختلط: كل ورقة تطلع فيها أسئلة اختيار من متعدد + أكمل + صح/خطأ، والنسب بتتغير كل مرة */
+/* في صفحة عربية RTL الأرقام والتعبيرات بتتقلب — بنعزل كل مقطع لاتيني/رقمي في اتجاهه */
+function bidiRuns(t){
+  return String(t).replace(/[\sA-Za-z0-9\u0660-\u0669+\-−×÷=<>/().,%:_]+/g, m=>{
+    if(!/[A-Za-z0-9\u0660-\u0669+\-−×÷=<>/]/.test(m)) return m;
+    const core=m.replace(/^\s+|\s+$/g,""); if(!core) return m;
+    const pre=m.match(/^\s*/)[0], post=m.match(/\s*$/)[0];
+    return pre+'<span dir="ltr" style="direction:ltr;unicode-bidi:isolate-override">'+core+'</span>'+post;
+  });
+}
 function pickMixed(pool, want){
   const total=Math.min(want, pool.length);
   const shuffled=shuffle(pool.slice());
@@ -1917,15 +1926,15 @@ function buildExam(){
   const school=document.getElementById("school").value.trim()||"…………………………";
   const term=document.getElementById("term").value, year=document.getElementById("year").value;
   const qs=picked.map((q,i)=>{
-    let body=`<p class="stem" dir="auto">${ar(i+1)}. ${q.t}</p>`;
-    if(q.k==="mc") body+=`<div class="opts">`+q.o.map((o,j)=>`<span dir="${/[A-Za-z]/.test(o)?"ltr":"rtl"}">${["أ","ب","ج","د"][j]}) ${o}</span>`).join("")+`</div>`;
+    let body=`<p class="stem" dir="auto">${ar(i+1)}. ${bidiRuns(q.t)}</p>`;
+    if(q.k==="mc") body+=`<div class="opts">`+q.o.map((o,j)=>`<span dir="${/[A-Za-z]/.test(o)?"ltr":"rtl"}">${["أ","ب","ج","د"][j]}) ${bidiRuns(o)}</span>`).join("")+`</div>`;
     else if(q.k==="tf") body+=`<div class="opts"><span>أ) صح</span><span>ب) خطأ</span></div>`;
     else body+=`<p class="stem"><span class="blank"></span></p>`;
     return `<div class="q">${body}</div>`;
   }).join("");
   const key=picked.map((q,i)=>{
     let a=q.a; if(q.k==="mc") a=`${["أ","ب","ج","د"][q.o.indexOf(q.a)]||""}) ${q.a}`;
-    return `<li dir="auto">${a}</li>`;
+    return `<li dir="auto">${bidiRuns(a)}</li>`;
   }).join("");
   sheet.hidden=false;
   sheet.innerHTML=`

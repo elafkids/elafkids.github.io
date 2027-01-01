@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مدرستي · إيلاف كيدز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf8f4;--paper:#fff;--pink:#e8896a;--pink-dark:#d4704f;--ink:#1b2430;--muted:#6b7b8a;--line:#e6ddd5;--navy:#0f2233;--mint:#2f8f83;--amber:#b07a00}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.topbar{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.brand .dot{width:34px;height:34px;border-radius:11px;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:18px}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.tabs{display:flex;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px}
+.tabs button{border:0;background:transparent;font-family:inherit;font-weight:800;font-size:15px;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.hero{padding:26px 22px 6px;max-width:1080px;margin:0 auto}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.3}
+.hero p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px);line-height:1.9}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700}
+.stat b{color:var(--pink-dark);font-size:19px;margin-inline-end:6px}
+.wrap{max-width:1080px;margin:18px auto 60px;padding:0 22px}
+.grade{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px;box-shadow:0 8px 24px rgba(27,36,48,.05)}
+.grade h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.grade .sub{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--cream)}
+.chip:hover{border-color:var(--pink);background:#fff}
+.chip.off{opacity:.55;background:#f6f1ec;color:#7d8b97}
+.chip .tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef6f4;color:#1f6b61}
+.chip.off .tag{background:#f0e6dd;color:var(--amber)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(27,36,48,.06)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 7px}
+select,input[type=text]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--cream);font-family:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+select:focus,input:focus{outline:2px solid #f3c3ae;border-color:var(--pink)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:14px 24px;cursor:pointer}
+.btn-main{background:var(--pink);color:#1a0f0a;box-shadow:0 10px 24px rgba(232,137,106,.32)}
+.btn-main:hover{background:var(--pink-dark);color:#fff}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.8}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:0 14px 40px rgba(27,36,48,.08);max-width:860px;margin:18px auto 0}
+.sheet-head{border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:18px}
+.sheet-brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sheet-brand .name{font-weight:900;font-size:20px}
+.sheet-brand .meta{font-size:13px;color:var(--muted);font-weight:700}
+.sheet-title{text-align:center;margin:14px 0 0;font-size:22px;font-weight:900}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:16px;font-size:14px;font-weight:700}
+.fields div{border-bottom:1px dashed #b9c6d1;padding:6px 2px 8px}
+.q{margin:0 0 18px;break-inside:avoid}
+.q .stem{font-size:17px;font-weight:700;line-height:1.9;margin:0 0 8px}
+.q .stem[dir=auto]{unicode-bidi:plaintext}
+.q .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:15px;color:#33465a}
+@media(max-width:640px){.q .opts{grid-template-columns:1fr}}
+.q .opts span{border-bottom:1px dotted #d7e0e8;padding:5px 2px;padding-inline-end:14px}
+.q .opts span[dir=ltr]{unicode-bidi:plaintext;text-align:left}
+.q .opts span[dir=rtl]{unicode-bidi:plaintext;text-align:right}
+.blank{display:inline-block;min-width:130px;border-bottom:1px solid #9fb0bf}
+.key{margin-top:26px;border-top:2px dashed var(--navy);padding-top:16px}
+.key h3{margin:0 0 10px;font-size:17px;font-weight:900}
+.key ol{margin:0;padding-inline-start:22px;font-size:15px;line-height:2}
+.footer-note{margin-top:18px;font-size:12px;color:var(--muted);text-align:center}
+.badge{display:inline-block;background:#eef6f4;color:#1f6b61;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+body.no-key .key{display:none}
+@media print{
+  body{background:#fff}
+  .topbar,.hero,.tabs,.row,.hint,.badge,.print-hide,.grade{display:none!important}
+  .wrap{margin:0;padding:0;max-width:none}
+  .sheet{border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+  @page{size:A4;margin:16mm}
+}
+</style>
+</head>
+<body>
+<div style="background:#fff3cd;border-bottom:1px solid #f0d98a;color:#8a6d1f;font-size:13px;font-weight:800;text-align:center;padding:7px 12px">معاينة خاصة للمراجعة فقط — مش منشورة ومش متوصّلة من الموقع</div>
+
+<header class="topbar">
+  <div class="brand"><span class="dot">✎</span><span>إيلاف كيدز<small>مدرستي</small></span></div>
+  <div class="tabs">
+    <button id="tabExplain" class="on">الشرح</button>
+    <button id="tabExam">الامتحانات</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>مدرستي: المنهج كامل، وامتحان في دقايق</h1>
+  <p>الترم التاني لكل الصفوف وكل المواد: شرح مفصّل لكل مادة، ومعاه بنك أسئلة تعمل منه ورقة امتحان كاملة بالترويسة ونموذج الإجابة. مجاني بالكامل.</p>
+  <div class="stats">
+    <div class="stat"><b id="statGrades">0</b> صفوف</div>
+    <div class="stat"><b id="statSubjects">0</b> مادة</div>
+    <div class="stat"><b id="statQuestions">0</b> سؤال في بنك الامتحانات</div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="paneExplain">
+    <div id="grades"></div>
+    <p class="hint">الشرح بيفتح في صفحة المادة، وكل مادة فيها الدروس بالترتيب مع الشرح والأسئلة. المواد اللي مكتوب عليها «قريب» لسه بتتجهّز.</p>
+  </section>
+
+  <section id="paneExam" hidden>
+    <div class="card">
+      <div class="grid">
+        <div><label class="f" for="grade">الصف</label><select id="grade"></select></div>
+        <div><label class="f" for="subject">المادة</label><select id="subject"></select></div>
+        <div><label class="f" for="count">عدد الأسئلة</label>
+          <select id="count"><option value="5">٥ أسئلة</option><option value="8" selected>٨ أسئلة</option><option value="10">١٠ أسئلة</option><option value="12">١٢ سؤال</option></select>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div><label class="f" for="school">اسم المدرسة (اختياري)</label><input type="text" id="school" placeholder="مدرسة …"></div>
+        <div><label class="f" for="term">الفصل الدراسي</label>
+          <select id="term"><option>الفصل الدراسي الأول</option><option selected>الفصل الدراسي الثاني</option></select></div>
+        <div><label class="f" for="year">العام الدراسي</label><input type="text" id="year" value="٢٠٢٦ / ٢٠٢٧"></div>
+      </div>
+      <div class="row">
+        <button class="btn-main" id="go">اعمل الاختبار</button>
+        <button class="btn-ghost print-hide" id="again">اختبار تاني</button>
+        <button class="btn-ghost print-hide" id="printBtn">طباعة / PDF</button>
+        <label class="print-hide" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)">
+          <input type="checkbox" id="hideKey" style="width:18px;height:18px;accent-color:#e8896a"> اطبع من غير نموذج الإجابة
+        </label>
+        <span class="badge print-hide" id="bankNote"></span>
+      </div>
+      <p class="hint">الأسئلة بتتغيّر كل مرة، ومفيش سؤال بيتكرر في نفس الورقة. بنك الأسئلة بيتملي مادة مادة، والمواد اللي بنكها لسه فاضي بتظهر هنا بعلامة «البنك بيتجهّز».</p>
+    </div>
+    <article class="sheet" id="sheet" hidden></article>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   خريطة المنهج — الترم الثاني
+   status: "ready" (شرح موجود) · "soon" (بيتجهّز)
+   link: صفحة الشرح الموجودة في قسم المدرسة المخفي
+   ========================================================= */
+const BASE = "https://elafkids.com/";
+const CURRICULUM = [
+  {g:"1", name:"الصف الأول الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:"school-preview-g1/g1-arabic/",  status:"ready"},
+    {id:"religion",name:"تربية دينية", link:"school-preview-g1/g1-religion/", status:"ready"},
+    {id:"english", name:"إنجليزي",   link:"school-preview-g1/g1-english/",  status:"ready"},
+    {id:"math",    name:"رياضيات",   link:"school-preview-g1/g1-math/",     status:"ready"}
+  ]},
+  {g:"2", name:"الصف الثاني الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:"school-preview-g2/g2-arabic/",  status:"ready"},
+    {id:"religion",name:"تربية دينية", link:"school-preview-g2/g2-religion/", status:"ready"},
+    {id:"english", name:"إنجليزي",   link:"school-preview-g2/g2-english/",  status:"ready"},
+    {id:"math",    name:"رياضيات",   link:"school-preview-g2/g2-math/",     status:"ready"}
+  ]},
+  {g:"3", name:"الصف الثالث الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:null, status:"soon"},
+    {id:"religion",name:"تربية دينية", link:null, status:"soon"},
+    {id:"english", name:"إنجليزي",   link:null, status:"soon"},
+    {id:"math",    name:"رياضيات",   link:"local:g3-math.html", status:"ready"}
+  ]},
+  {g:"4", name:"الصف الرابع الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:"school-preview-g4/g4-arabic/",  status:"ready"},
+    {id:"religion",name:"تربية دينية", link:"school-preview-g4/g4-religion/", status:"ready"},
+    {id:"english", name:"إنجليزي",   link:"school-preview-g4/g4-english/",  status:"ready"},
+    {id:"math",    name:"رياضيات",   link:"school-preview-g4/g4-math/",     status:"ready"},
+    {id:"science", name:"علوم",      link:"school-preview-x4/g4-science/",  status:"ready"},
+    {id:"social",  name:"دراسات اجتماعية", link:"school-preview-x4/g4-social/", status:"ready"},
+    {id:"ict",     name:"كمبيوتر",   link:"school-preview-x4/g4-ict/",      status:"ready"}
+  ]},
+  {g:"5", name:"الصف الخامس الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:"school-preview-g5/g5-arabic/",  status:"ready"},
+    {id:"religion",name:"تربية دينية", link:"school-preview-g5/g5-religion/", status:"ready"},
+    {id:"english", name:"إنجليزي",   link:"school-preview-g5/g5-english/",  status:"ready"},
+    {id:"math",    name:"رياضيات",   link:"school-preview-g5/g5-math/",     status:"ready"},
+    {id:"science", name:"علوم",      link:"school-preview-g5/g5-science/",  status:"ready"},
+    {id:"social",  name:"دراسات اجتماعية", link:"school-preview-g5/g5-social/", status:"ready"},
+    {id:"ict",     name:"كمبيوتر",   link:"school-preview-g5/g5-ict/",      status:"ready"}
+  ]},
+  {g:"6", name:"الصف السادس الابتدائي", subjects:[
+    {id:"arabic",  name:"لغة عربية", link:"school-preview-g6/g6-arabic/",  status:"ready"},
+    {id:"religion",name:"تربية دينية", link:"school-preview-g6/g6-religion/", status:"ready"},
+    {id:"english", name:"إنجليزي",   link:"school-preview-g6/g6-english/",  status:"ready"},
+    {id:"math",    name:"رياضيات",   link:"school-preview-g6/g6-math/",     status:"ready"},
+    {id:"science", name:"علوم",      link:"school-preview-g6/g6-science/",  status:"ready"},
+    {id:"social",  name:"دراسات اجتماعية", link:"school-preview-x6/g6-social/", status:"ready"},
+    {id:"ict",     name:"كمبيوتر",   link:"school-preview-x6/g6-ict/",      status:"ready"}
+  ]}
+];
+
+const BANK = {
+  "1": {
+    "لغة عربية": [
+      {t:"اكتب الحرف اللي تبدأ بيه كلمة «بطة»:", k:"fill", a:"ب"},
+      {t:"كلمة «شمس» تبدأ بحرف:", k:"mc", o:["ش","س","م"], a:"ش"},
+      {t:"«الولد يلعب في الحديقة» — الكلمة اللي تحتها خط لو كانت «الولد» فهي:", k:"mc", o:["اسم","فعل","حرف"], a:"اسم"},
+      {t:"جمع كلمة «كتاب» هو:", k:"mc", o:["كتب","كاتب","مكتوب"], a:"كتب"},
+      {t:"«ذهب أحمد إلى المدرسة» — الفعل في الجملة هو:", k:"mc", o:["ذهب","أحمد","المدرسة"], a:"ذهب"},
+      {t:"ضد كلمة «كبير» هو:", k:"mc", o:["صغير","طويل","جميل"], a:"صغير"},
+      {t:"نكتب «مــ» في أول كلمة «مدرسة» بـ:", k:"mc", o:["ميم متصلة","ميم منفصلة","ألف"], a:"ميم متصلة"},
+      {t:"أكمل: أنا ___ إلى المدرسة كل يوم.", k:"fill", a:"أذهب"},
+      {t:"كلمة «قلم» عدد حروفها:", k:"mc", o:["٣","٤","٥"], a:"٣"},
+      {t:"«السماء زرقاء» — هل الجملة صحيحة؟", k:"tf", a:"صح"},
+      {t:"«الثلج ساخن» — هل الجملة صحيحة؟", k:"tf", a:"خطأ"},
+      {t:"اكتب اسم شيء في الفصل يبدأ بحرف «ك»:", k:"fill", a:"كرسي"}
+    ],
+    "رياضيات": [
+      {t:"٥ + ٣ =", k:"mc", o:["٧","٨","٩"], a:"٨"},
+      {t:"٩ − ٤ =", k:"mc", o:["٤","٥","٦"], a:"٥"},
+      {t:"العدد اللي بعد ١٩ هو:", k:"mc", o:["١٨","٢٠","٢١"], a:"٢٠"},
+      {t:"٢ + ٢ + ٢ =", k:"mc", o:["٤","٦","٨"], a:"٦"},
+      {t:"أكبر عدد في دول:", k:"mc", o:["١٢","٢١","١٤"], a:"٢١"},
+      {t:"أكمل: ١٠ − ___ = ٦", k:"fill", a:"٤"},
+      {t:"الشكل اللي عنده ٣ أضلاع اسمه مثلث.", k:"tf", a:"صح"},
+      {t:"٧ + ٠ =", k:"mc", o:["٠","٧","٧٧"], a:"٧"},
+      {t:"عدد أصابع اليد الواحدة:", k:"mc", o:["٤","٥","٦"], a:"٥"},
+      {t:"١٥ أكبر من ٩.", k:"tf", a:"صح"},
+      {t:"أكمل: ٣ + ___ = ١٠", k:"fill", a:"٧"},
+      {t:"نص العشرة:", k:"mc", o:["٤","٥","٦"], a:"٥"}
+    ],
+    "علوم": [
+      {t:"الكائن الحي محتاج عشان يعيش:", k:"mc", o:["هوا وميه وأكل","لعب بس","نور بس"], a:"هوا وميه وأكل"},
+      {t:"النبات بياخد الميه من:", k:"mc", o:["الجذر","الورقة","الزهرة"], a:"الجذر"},
+      {t:"الشمس بتطلع من:", k:"mc", o:["الشرق","الغرب","الشمال"], a:"الشرق"},
+      {t:"الحاجة اللي بتذوب في الميه:", k:"mc", o:["السكر","الرمل","الحجر"], a:"السكر"},
+      {t:"السمكة بتتنفس بـ:", k:"mc", o:["الخياشيم","الرئتين","الجلد"], a:"الخياشيم"},
+      {t:"الميه بتتحول لثلج لما:", k:"mc", o:["تبرد جدًا","تسخن","تتحرك"], a:"تبرد جدًا"},
+      {t:"القطة من الحيوانات الأليفة.", k:"tf", a:"صح"},
+      {t:"الشجرة كائن حي.", k:"tf", a:"صح"},
+      {t:"أكمل: الحاجة اللي بنشم بيها هي ___", k:"fill", a:"الأنف"},
+      {t:"النهار فيه شمس، والليل فيه:", k:"mc", o:["قمر","مطر","برق"], a:"قمر"},
+      {t:"الأسد بياكل لحمة، فهو:", k:"mc", o:["آكل لحوم","آكل نبات","مش بياكل"], a:"آكل لحوم"},
+      {t:"أكمل: النبات محتاج ___ عشان ينمو.", k:"fill", a:"ميه"}
+    ]
+  },
+  "2": {
+    "لغة عربية": [
+      {t:"مفرد كلمة «أقلام» هو:", k:"mc", o:["قلم","قالم","قليم"], a:"قلم"},
+      {t:"«كتب التلميذ الدرس» — الفاعل هو:", k:"mc", o:["التلميذ","الدرس","كتب"], a:"التلميذ"},
+      {t:"ضد كلمة «نظيف»:", k:"mc", o:["وسخ","جميل","هادئ"], a:"وسخ"},
+      {t:"جمع «باب» هو:", k:"mc", o:["أبواب","بوب","بيبان"], a:"أبواب"},
+      {t:"«في الحديقة أزهار جميلة» — نوع الجملة:", k:"mc", o:["اسمية","فعلية","استفهامية"], a:"اسمية"},
+      {t:"أكمل: ذهبنا ___ السوق.", k:"fill", a:"إلى"},
+      {t:"كلمة «مدرسة» تبدأ بـ:", k:"mc", o:["ميم","نون","باء"], a:"ميم"},
+      {t:"«الطالب المجتهد ينجح» — الصفة هي:", k:"mc", o:["المجتهد","الطالب","ينجح"], a:"المجتهد"},
+      {t:"أكمل: أمي ___ الطعام في المطبخ.", k:"fill", a:"تطبخ"},
+      {t:"الهمزة في كلمة «أحمد» همزة قطع.", k:"tf", a:"صح"},
+      {t:"«لكن» حرف جر.", k:"tf", a:"خطأ"},
+      {t:"اكتب كلمة فيها حرف «غ»:", k:"fill", a:"غزال"}
+    ],
+    "رياضيات": [
+      {t:"٢٤ + ١٥ =", k:"mc", o:["٣٩","٣٨","٤٩"], a:"٣٩"},
+      {t:"٥٠ − ٢٣ =", k:"mc", o:["٢٧","٣٣","٣٧"], a:"٢٧"},
+      {t:"٣ × ٤ =", k:"mc", o:["١٢","١٤","٧"], a:"١٢"},
+      {t:"٦ × ٢ =", k:"mc", o:["١٢","٨","١٠"], a:"١٢"},
+      {t:"عدد الأيام في الأسبوع:", k:"mc", o:["٥","٧","١٠"], a:"٧"},
+      {t:"أكمل: ١٠٠ − ___ = ٦٥", k:"fill", a:"٣٥"},
+      {t:"نصف ٢٠:", k:"mc", o:["٥","١٠","١٥"], a:"١٠"},
+      {t:"٤٥ + ٥ =", k:"mc", o:["٥٠","٤٠","٤٩"], a:"٥٠"},
+      {t:"المثلث عنده ٤ أضلاع.", k:"tf", a:"خطأ"},
+      {t:"٣ × ٣ = ٩", k:"tf", a:"صح"},
+      {t:"أكمل: ٧ × ___ = ٢١", k:"fill", a:"٣"},
+      {t:"٨٠ + ٢٠ =", k:"mc", o:["٩٠","١٠٠","١١٠"], a:"١٠٠"}
+    ],
+    "علوم": [
+      {t:"مراحل نمو النبات بالترتيب:", k:"mc", o:["بذرة ← نبات صغير ← نبات كامل","نبات كامل ← بذرة","زهرة ← بذرة"], a:"بذرة ← نبات صغير ← نبات كامل"},
+      {t:"الحاسة اللي بنعرف بيها الطعم:", k:"mc", o:["التذوق","الشم","السمع"], a:"التذوق"},
+      {t:"الميه بتتبخر لما:", k:"mc", o:["تسخن","تبرد","تتجمد"], a:"تسخن"},
+      {t:"الحشرة اللي بتعمل عسل:", k:"mc", o:["النحلة","النملة","الفراشة"], a:"النحلة"},
+      {t:"العضو اللي بيضخ الدم:", k:"mc", o:["القلب","المعدة","الرئة"], a:"القلب"},
+      {t:"أكمل: الهوا اللي بنتنفسه فيه ___.", k:"fill", a:"أكسجين"},
+      {t:"القمر بيدور حوالين الأرض.", k:"tf", a:"صح"},
+      {t:"الصخرة كائن حي.", k:"tf", a:"خطأ"},
+      {t:"الحيوان اللي بيبيض:", k:"mc", o:["الدجاجة","القطة","الكلب"], a:"الدجاجة"},
+      {t:"أكمل: بنشرب الميه عشان ___.", k:"fill", a:"نعيش"},
+      {t:"أشعة الشمس بتدينا:", k:"mc", o:["ضوء وحرارة","ميه","هوا"], a:"ضوء وحرارة"},
+      {t:"النبات بيطلع أكسجين.", k:"tf", a:"صح"}
+    ]
+  },
+  "3": {
+    "لغة عربية": [
+      {t:"«العصفور يغرد» — نوع الفعل «يغرد»:", k:"mc", o:["مضارع","ماضٍ","أمر"], a:"مضارع"},
+      {t:"مثنى «تلميذ»:", k:"mc", o:["تلميذان","تلاميذ","تلميذة"], a:"تلميذان"},
+      {t:"جمع «حديقة»:", k:"mc", o:["حدائق","حدايق","حدق"], a:"حدائق"},
+      {t:"«اكتب درسك» — نوع الأسلوب:", k:"mc", o:["أمر","نهي","استفهام"], a:"أمر"},
+      {t:"ضد «قوي»:", k:"mc", o:["ضعيف","شديد","كبير"], a:"ضعيف"},
+      {t:"أكمل: لم ___ المدرسة اليوم.", k:"fill", a:"أذهب"},
+      {t:"«الولد نشيط» — المبتدأ هو:", k:"mc", o:["الولد","نشيط","لا يوجد"], a:"الولد"},
+      {t:"مفرد «أصدقاء»:", k:"mc", o:["صديق","صادق","صدقة"], a:"صديق"},
+      {t:"أكمل: نحن ___ إلى النادي.", k:"fill", a:"نذهب"},
+      {t:"الفعل «كتب» فعل ماضٍ.", k:"tf", a:"صح"},
+      {t:"«هل» أداة استفهام.", k:"tf", a:"صح"},
+      {t:"اكتب كلمة جمعها «مدارس»:", k:"fill", a:"مدرسة"}
+    ],
+    "رياضيات": [
+      {t:"١٢٣ + ٢٤٥ =", k:"mc", o:["٣٦٨","٣٥٨","٤٦٨"], a:"٣٦٨"},
+      {t:"٣٠٠ − ١٧٥ =", k:"mc", o:["١٢٥","١٣٥","٢٢٥"], a:"١٢٥"},
+      {t:"٦ × ٧ =", k:"mc", o:["٤٢","٤٨","٣٦"], a:"٤٢"},
+      {t:"٢٤ ÷ ٤ =", k:"mc", o:["٦","٨","٤"], a:"٦"},
+      {t:"المحيط مربع طول ضلعه ٥ سم:", k:"mc", o:["٢٠ سم","١٠ سم","٢٥ سم"], a:"٢٠ سم"},
+      {t:"أكمل: ٩ × ___ = ٨١", k:"fill", a:"٩"},
+      {t:"الكسر اللي بيساوي نص:", k:"mc", o:["١/٢","١/٣","١/٤"], a:"١/٢"},
+      {t:"٤٥ ÷ ٥ =", k:"mc", o:["٩","٨","٧"], a:"٩"},
+      {t:"٢٥ × ٤ =", k:"mc", o:["١٠٠","٩٠","١١٠"], a:"١٠٠"},
+      {t:"أكمل: ١٠٠٠ − ___ = ٢٥٠", k:"fill", a:"٧٥٠"},
+      {t:"كل زوايا المربع قائمة.", k:"tf", a:"صح"},
+      {t:"٣/٤ أكبر من ١/٢.", k:"tf", a:"صح"}
+    ],
+    "علوم": [
+      {t:"وظيفة الجذور:", k:"mc", o:["تثبيت النبات وامتصاص الميه","صنع الغذاء","حمل الأزهار"], a:"تثبيت النبات وامتصاص الميه"},
+      {t:"عملية صنع النبات لغذائه:", k:"mc", o:["البناء الضوئي","التنفس","التبخر"], a:"البناء الضوئي"},
+      {t:"الحالات الثلاث للمادة:", k:"mc", o:["صلبة وسائلة وغازية","ساخنة وباردة","ثقيلة وخفيفة"], a:"صلبة وسائلة وغازية"},
+      {t:"العضو اللي بيخلص الجسم من الفضلات:", k:"mc", o:["الكليتين","القلب","الرئتين"], a:"الكليتين"},
+      {t:"القوة اللي بتجذب الأجسام ناحية الأرض:", k:"mc", o:["الجذب الأرضي","الاحتكاك","المغناطيس"], a:"الجذب الأرضي"},
+      {t:"أكمل: النبات بياخد غاز ___ من الهوا.", k:"fill", a:"ثاني أكسيد الكربون"},
+      {t:"الهيكل العظمي بيحمي الأعضاء الداخلية.", k:"tf", a:"صح"},
+      {t:"الصوت بينتقل في الفراغ.", k:"tf", a:"خطأ"},
+      {t:"الحيوان اللي بيمر بمرحلة الشرنقة:", k:"mc", o:["الفراشة","الضفدع","السمكة"], a:"الفراشة"},
+      {t:"أكمل: المغناطيس بيجذب ___.", k:"fill", a:"الحديد"},
+      {t:"التبخر بيتحول فيه السائل إلى غاز.", k:"tf", a:"صح"},
+      {t:"الجهاز اللي بيتبادل الغازات:", k:"mc", o:["التنفسي","الهضمي","العصبي"], a:"التنفسي"}
+    ]
+  }
+};
+
+
+
+/* =========================================================
+   بنوك إضافية — تربية دينية وإنجليزي (أولى وتانية)
+   كل الأسئلة مكتوبة عندنا من منهج الترم الثاني.
+   ========================================================= */
+const EXTRA = {
+  "1": {
+    "تربية دينية": [
+      {t:"عدد أركان الإسلام:", k:"mc", o:["ثلاثة","خمسة","سبعة"], a:"خمسة"},
+      {t:"أول أركان الإسلام:", k:"mc", o:["الصلاة","الشهادتان","الصوم"], a:"الشهادتان"},
+      {t:"نصلي في اليوم:", k:"mc", o:["ثلاث صلوات","خمس صلوات","سبع صلوات"], a:"خمس صلوات"},
+      {t:"نتوضأ قبل:", k:"mc", o:["الصلاة","الأكل","النوم"], a:"الصلاة"},
+      {t:"أول سورة في القرآن:", k:"mc", o:["الفاتحة","الناس","الإخلاص"], a:"الفاتحة"},
+      {t:"نقول قبل الأكل:", k:"mc", o:["بسم الله","الحمد لله","سبحان الله"], a:"بسم الله"},
+      {t:"الله خالق كل شيء.", k:"tf", a:"صح"},
+      {t:"نقول «الحمد لله» بعد الأكل.", k:"tf", a:"صح"},
+      {t:"شهر الصيام هو:", k:"mc", o:["رمضان","شعبان","رجب"], a:"رمضان"},
+      {t:"أكمل: نقول عند العطس ___.", k:"fill", a:"الحمد لله"},
+      {t:"بر الوالدين من أعمال:", k:"mc", o:["الخير","الشر","اللهو"], a:"الخير"},
+      {t:"نقول الصدق ونبتعد عن:", k:"mc", o:["الكذب","القراءة","اللعب"], a:"الكذب"}
+    ],
+    "إنجليزي": [
+      {t:"Which letter comes after A?", k:"mc", o:["B","C","D"], a:"B"},
+      {t:"The word “Cat” starts with the letter:", k:"mc", o:["C","K","T"], a:"C"},
+      {t:"The colour of the sun is:", k:"mc", o:["yellow","blue","green"], a:"yellow"},
+      {t:"The number after three is:", k:"mc", o:["four","five","two"], a:"four"},
+      {t:"An apple is a:", k:"mc", o:["fruit","animal","colour"], a:"fruit"},
+      {t:"We say “Good morning” in the:", k:"mc", o:["morning","night","evening"], a:"morning"},
+      {t:"How many days are in a week?", k:"mc", o:["five","seven","ten"], a:"seven"},
+      {t:"We use a book to:", k:"mc", o:["read","eat","drink"], a:"read"},
+      {t:"The colour of grass is:", k:"mc", o:["green","red","black"], a:"green"},
+      {t:"One, two, ___", k:"fill", a:"three"},
+      {t:"The opposite of “big” is:", k:"mc", o:["small","tall","hot"], a:"small"},
+      {t:"A dog says:", k:"mc", o:["woof","meow","moo"], a:"woof"}
+    ]
+  },
+  "2": {
+    "تربية دينية": [
+      {t:"عدد الصلوات المفروضة في اليوم:", k:"mc", o:["ثلاث","خمس","ست"], a:"خمس"},
+      {t:"عدد ركعات صلاة الفجر:", k:"mc", o:["ركعتان","ثلاث","أربع"], a:"ركعتان"},
+      {t:"صلاة المغرب عدد ركعاتها:", k:"mc", o:["اثنتان","ثلاث","أربع"], a:"ثلاث"},
+      {t:"من أركان الوضوء:", k:"mc", o:["غسل الوجه","غسل القدم فقط","المشي"], a:"غسل الوجه"},
+      {t:"سورة الفاتحة نقرأها في:", k:"mc", o:["كل صلاة","صلاة الفجر فقط","رمضان فقط"], a:"كل صلاة"},
+      {t:"نبدأ الوضوء بـ:", k:"mc", o:["غسل الكفين","غسل القدمين","غسل الشعر"], a:"غسل الكفين"},
+      {t:"زكاة الفطر تكون في شهر:", k:"mc", o:["رمضان","محرم","شوال"], a:"رمضان"},
+      {t:"بر الوالدين واجب.", k:"tf", a:"صح"},
+      {t:"الكذب حرام.", k:"tf", a:"صح"},
+      {t:"أكمل: القرآن كتاب ___.", k:"fill", a:"الله"},
+      {t:"نقول «بسم الله» قبل:", k:"mc", o:["الأكل","النوم فقط","اللعب فقط"], a:"الأكل"},
+      {t:"من آداب المسجد:", k:"mc", o:["الهدوء","الكلام بصوت عالٍ","الجري"], a:"الهدوء"}
+    ],
+    "إنجليزي": [
+      {t:"The plural of “book” is:", k:"mc", o:["books","bookes","book"], a:"books"},
+      {t:"I ___ a student.", k:"mc", o:["am","is","are"], a:"am"},
+      {t:"The colour of the sky is:", k:"mc", o:["blue","brown","pink"], a:"blue"},
+      {t:"“Seven” comes after:", k:"mc", o:["six","eight","five"], a:"six"},
+      {t:"Which one is a vegetable?", k:"mc", o:["carrot","banana","apple"], a:"carrot"},
+      {t:"She ___ my sister.", k:"mc", o:["is","am","are"], a:"is"},
+      {t:"When someone says “Thank you”, you say:", k:"mc", o:["You are welcome","Goodbye","Hello"], a:"You are welcome"},
+      {t:"The opposite of “hot” is:", k:"mc", o:["cold","warm","big"], a:"cold"},
+      {t:"We ___ to school every day.", k:"mc", o:["go","goes","going"], a:"go"},
+      {t:"How many months are in a year?", k:"fill", a:"twelve"},
+      {t:"A mother is a member of the:", k:"mc", o:["family","school","shop"], a:"family"},
+      {t:"“Cat” and “dog” are:", k:"mc", o:["animals","colours","numbers"], a:"animals"}
+    ]
+  }
+};
+Object.keys(EXTRA).forEach(g => { BANK[g] = BANK[g] || {}; Object.assign(BANK[g], EXTRA[g]); });
+
+/* ---------- الشرح ---------- */
+function renderGrades(){
+  document.getElementById("grades").innerHTML = CURRICULUM.map(gr => {
+    const chips = gr.subjects.map(s => {
+      const on = s.status === "ready" && s.link;
+      const tag = on ? `<span class="tag">شرح كامل</span>` : `<span class="tag">قريب</span>`;
+      const href = on ? (s.link.startsWith("local:") ? s.link.slice(6) : `${BASE}${s.link}`) : null;
+      return href
+        ? `<a class="chip" href="${href}" target="_blank" rel="noopener">${s.name}${tag}</a>`
+        : `<span class="chip off">${s.name}${tag}</span>`;
+    }).join("");
+    return `<div class="grade"><h2>${gr.name}</h2><div class="sub">الترم الثاني · ${gr.subjects.length} مواد</div><div class="chips">${chips}</div></div>`;
+  }).join("");
+}
+
+/* ---------- الامتحانات ---------- */
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const ar = n => String(n).replace(/\d/g, d => AR_DIGITS[+d]);
+const shuffle = a => { const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+
+const gradeSel=document.getElementById("grade"), subjSel=document.getElementById("subject"),
+      countSel=document.getElementById("count"), sheet=document.getElementById("sheet"),
+      bankNote=document.getElementById("bankNote");
+
+function fillGrades(){
+  gradeSel.innerHTML = CURRICULUM.map(gr=>`<option value="${gr.g}">${gr.name}</option>`).join("");
+  fillSubjects();
+}
+function fillSubjects(){
+  const gr = CURRICULUM.find(x=>x.g===gradeSel.value);
+  subjSel.innerHTML = gr.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+  updateNote();
+}
+function bankFor(g, subjName){ return (BANK[g] && BANK[g][subjName]) || []; }
+function updateNote(){
+  const gr = CURRICULUM.find(x=>x.g===gradeSel.value);
+  const s = gr.subjects.find(x=>x.id===subjSel.value);
+  const n = bankFor(gr.g, s.name).length;
+  bankNote.textContent = n ? `${ar(n)} سؤال جاهز` : "البنك بيتجهّز — الشرح متاح";
+}
+function updateStats(){
+  let subs=0; CURRICULUM.forEach(g=>subs+=g.subjects.length);
+  let q=0; for(const g in BANK) for(const s in BANK[g]) q+=BANK[g][s].length;
+  document.getElementById("statGrades").textContent = ar(CURRICULUM.length);
+  document.getElementById("statSubjects").textContent = ar(subs);
+  document.getElementById("statQuestions").textContent = ar(q);
+}
+
+function buildExam(){
+  const gr = CURRICULUM.find(x=>x.g===gradeSel.value);
+  const s  = gr.subjects.find(x=>x.id===subjSel.value);
+  const pool = bankFor(gr.g, s.name);
+  if(!pool.length){
+    sheet.hidden=false;
+    sheet.innerHTML = `<div class="sheet-head"><div class="sheet-brand"><div class="name">إيلاف كيدز · مدرستي</div></div>
+      <h2 class="sheet-title">${s.name} — ${gr.name}</h2></div>
+      <p class="hint">بنك أسئلة ${s.name} لسه بيتجهّز. تقدر تفتح صفحة الشرح من تاب «الشرح» وتذاكر منها دلوقتي.</p>`;
+    sheet.scrollIntoView({behavior:"smooth",block:"start"}); return;
+  }
+  const want=+countSel.value;
+  const picked=shuffle(pool).slice(0,Math.min(want,pool.length));
+  const school=document.getElementById("school").value.trim()||"…………………………";
+  const term=document.getElementById("term").value, year=document.getElementById("year").value;
+  const qs=picked.map((q,i)=>{
+    let body=`<p class="stem" dir="auto">${ar(i+1)}. ${q.t}</p>`;
+    if(q.k==="mc") body+=`<div class="opts">`+q.o.map((o,j)=>`<span dir="${/[A-Za-z]/.test(o)?"ltr":"rtl"}">${["أ","ب","ج","د"][j]}) ${o}</span>`).join("")+`</div>`;
+    else if(q.k==="tf") body+=`<div class="opts"><span>أ) صح</span><span>ب) خطأ</span></div>`;
+    else body+=`<p class="stem"><span class="blank"></span></p>`;
+    return `<div class="q">${body}</div>`;
+  }).join("");
+  const key=picked.map((q,i)=>{
+    let a=q.a; if(q.k==="mc") a=`${["أ","ب","ج","د"][q.o.indexOf(q.a)]||""}) ${q.a}`;
+    return `<li dir="auto">${a}</li>`;
+  }).join("");
+  sheet.hidden=false;
+  sheet.innerHTML=`
+    <div class="sheet-head">
+      <div class="sheet-brand"><div class="name">إيلاف كيدز · مدرستي</div><div class="meta">${term} · ${year}</div></div>
+      <h2 class="sheet-title">اختبار ${s.name} — ${gr.name}</h2>
+      <div class="fields"><div>المدرسة: ${school}</div><div>الاسم: ………………………</div><div>الفصل: ……………</div></div>
+    </div>
+    ${qs}
+    <div class="key"><h3>نموذج الإجابة</h3><ol>${key}</ol></div>
+    <div class="footer-note">إيلاف كيدز · مدرستي — أسئلة مكتوبة عندنا من المنهج المصري، مجانية للاستخدام في البيت والمدرسة.</div>`;
+  sheet.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- التابات ---------- */
+const paneE=document.getElementById("paneExplain"), paneX=document.getElementById("paneExam");
+document.getElementById("tabExplain").addEventListener("click",()=>{
+  paneE.hidden=false; paneX.hidden=true;
+  document.getElementById("tabExplain").classList.add("on");
+  document.getElementById("tabExam").classList.remove("on");
+});
+document.getElementById("tabExam").addEventListener("click",()=>{
+  paneE.hidden=true; paneX.hidden=false;
+  document.getElementById("tabExam").classList.add("on");
+  document.getElementById("tabExplain").classList.remove("on");
+});
+gradeSel.addEventListener("change",fillSubjects);
+subjSel.addEventListener("change",updateNote);
+document.getElementById("go").addEventListener("click",buildExam);
+document.getElementById("again").addEventListener("click",buildExam);
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("hideKey").addEventListener("change",e=>document.body.classList.toggle("no-key",e.target.checked));
+
+renderGrades(); fillGrades(); updateStats();
+</script>
+</body>
+</html>
